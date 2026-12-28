@@ -37,23 +37,22 @@ function classify(c:ConceptProjection){
 }
 
 /**
- * Rebuild derived progress from append-only review events. Historic correctness
- * is preserved; only current question+concept revisions can qualify as current evidence.
- * Review schedules for historical revisions are checked against the same model,
- * never regraded from a revised answer key.
+ * Internal streaming replay cursor for synthetic simulation and full replay.
+ * Same validation and reducer for every event. The catalog is fixed for the
+ * cursor lifetime; rebuild after content changes. Snapshot copies cannot
+ * mutate its state. This is not a trusted persisted checkpoint or database.
  */
-export function projectStudy(catalog:Catalog,events:readonly ReviewEvent[]):StudyProjection{
-  if(!Array.isArray(events))historyError("Historiken måste vara en lista.");
+export function createStudyReplayCursor(catalog:Catalog){
   const qs:Record<string,QuestionProjection>=Object.create(null),cs:Record<string,ConceptProjection>=Object.create(null);
   for(const [id,q] of catalog.questions)qs[id]={questionId:id,conceptId:q.conceptId,questionRevision:q.revision,conceptRevision:catalog.concepts.get(q.conceptId)!.revision,status:"unseen",schedule:null,totalAttempts:0};
   for(const id of catalog.concepts.keys())cs[id]=initConcept(catalog,id);
   const eventIds=new Set<string>(),presentationIds=new Set<string>(),ordinals=new Map<string,number>(),schedules=new Map<string,Schedule>();
   const lastQuestionRevision=new Map<string,number>(),lastConceptRevision=new Map<string,number>();
-  let lastTime:number|null=null,lastContentVersion:string|null=null;
-  for(let i=0;i<events.length;i++){
-    const raw=events[i];validateEventShape(raw);
+  let lastTime:number|null=null,lastContentVersion:string|null=null,eventCount=0;
+  function append(raw:ReviewEvent){
+    validateEventShape(raw);
     const e=structuredClone(raw);
-    if(e.sequence!==i+1)historyError("Historikens sekvenser måste vara sammanhängande.");
+    if(e.sequence!==eventCount+1)historyError("Historikens sekvenser måste vara sammanhängande.");
     if(eventIds.has(e.eventId)||presentationIds.has(e.presentationId))historyError("Duplicerat event eller presentation.");
     const ordinal=(ordinals.get(e.sessionId)||0)+1;
     if(e.sessionOrdinal!==ordinal)historyError("Sessionsordningen är inte sammanhängande.");
@@ -61,9 +60,7 @@ export function projectStudy(catalog:Catalog,events:readonly ReviewEvent[]):Stud
     if(lastContentVersion!==null&&compareVersion(e.contentVersion,lastContentVersion)<0)historyError("Innehållsversionen går bakåt inom historiken.");
     if(lastTime!==null&&(e.answeredAtMs<lastTime||e.presentedAtMs<lastTime))throw new StudyError("clock-rollback","Historikens klocka eller presentationsordning går bakåt.");
     if(e.questionRevision<(lastQuestionRevision.get(e.questionId)||0)||e.conceptRevision<(lastConceptRevision.get(e.conceptId)||0))historyError("Postrevisionen går bakåt inom historiken.");
-    eventIds.add(e.eventId);presentationIds.add(e.presentationId);ordinals.set(e.sessionId,ordinal);
-    lastTime=e.answeredAtMs;lastContentVersion=e.contentVersion;
-    lastQuestionRevision.set(e.questionId,e.questionRevision);lastConceptRevision.set(e.conceptId,e.conceptRevision);
+
 
     const q=catalog.questions.get(e.questionId),c=catalog.concepts.get(e.conceptId);
     if(!q&&!catalog.retiredQuestionIds.has(e.questionId))historyError("Historiken refererar till ett okänt fråge-ID.");
@@ -77,6 +74,11 @@ export function projectStudy(catalog:Catalog,events:readonly ReviewEvent[]):Stud
     const key=keyOf(e),previous=schedules.get(key)||null;
     const after=advanceSchedule(previous,e.correct,e.answeredAtMs);
     if(canonical(e.previousSchedule)!==canonical(previous)||canonical(e.nextSchedule)!==canonical(after))historyError("Sparat schematillstånd kan inte reproduceras.");
+    // Commit cursor bookkeeping only after all fallible validations.
+    eventIds.add(e.eventId);presentationIds.add(e.presentationId);ordinals.set(e.sessionId,ordinal);
+    lastTime=e.answeredAtMs;lastContentVersion=e.contentVersion;
+    lastQuestionRevision.set(e.questionId,e.questionRevision);lastConceptRevision.set(e.conceptId,e.conceptRevision);
+    eventCount++;
     schedules.set(key,after);
     const current=!!q&&!!c&&e.questionRevision===q.revision&&e.conceptRevision===c.revision;
     if(q){
@@ -84,18 +86,18 @@ export function projectStudy(catalog:Catalog,events:readonly ReviewEvent[]):Stud
       if(current){state.status="scheduled";state.schedule=after;}
       else if(!state.schedule)state.status="revision-review";
     }
-    if(!c)continue;
+    if(!c)return;
     const state=cs[c.conceptId],prior=state.lastEvent;
     state.totalAttempts++;
     if(!state.introduced){state.introduced=true;state.firstEventId=e.eventId;state.firstSessionId=e.sessionId;}
     state.lastEvent=e;
-    if(!current){state.revisionInvalidatedEvidence=true;continue;}
+    if(!current){state.revisionInvalidatedEvidence=true;classify(state);return;}
     state.currentAttempts++;
     state.lastCurrentEvent=e;
     if(!e.correct){
       // A failure invalidates the accumulated independent evidence for
       // current mastery, without deleting any review event.
-      state.currentErrors++;state.lastErrorEvent=e;state.evidence=[];continue;
+      state.currentErrors++;state.lastErrorEvent=e;state.evidence=[];classify(state);return;
     }
     const delayed=!!prior&&e.logicalStudyDay!==prior.logicalStudyDay&&e.answeredAtMs-prior.answeredAtMs>=DAY_MS;
     if(!prior||delayed){
@@ -104,9 +106,24 @@ export function projectStudy(catalog:Catalog,events:readonly ReviewEvent[]):Stud
       state.evidence=state.evidence.filter(x=>x.questionId!==e.questionId);
       state.evidence.push(evidence);
     }
+    classify(state);
   }
-  for(const c of Object.values(cs))classify(c);
-  return {packId:catalog.packId,contentVersion:catalog.contentVersion,schedulerVersion:STUDY_MODEL_VERSION,eventCount:events.length,lastAnsweredAtMs:lastTime,questions:qs,concepts:cs};
+  function snapshot():StudyProjection{
+    // Copy nested state including schedules and evidence. Keep null-prototype ID maps.
+    const questions=Object.assign(Object.create(null),structuredClone(qs));
+    const concepts=Object.assign(Object.create(null),structuredClone(cs));
+    return {packId:catalog.packId,contentVersion:catalog.contentVersion,schedulerVersion:STUDY_MODEL_VERSION,eventCount,lastAnsweredAtMs:lastTime,questions,concepts};
+  }
+  return {append,snapshot};
+}
+
+/** Rebuild derived progress from append-only review events using the same
+ * validator/reducer as streaming replay. Historic correctness stays intact. */
+export function projectStudy(catalog:Catalog,events:readonly ReviewEvent[]):StudyProjection{
+  if(!Array.isArray(events))historyError("Historiken måste vara en lista.");
+  const cursor=createStudyReplayCursor(catalog);
+  for(const event of events)cursor.append(event);
+  return cursor.snapshot();
 }
 
 /** Descriptive counts, never estimated recall probabilities. */

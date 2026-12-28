@@ -6,6 +6,7 @@ import { STUDY_MODEL_VERSION, StudyError } from "./types.ts";
 import type { AnswerInput, AnswerResult, CandidateReason, Catalog, ConceptProjection, Feedback, Presentation, ReviewEvent, SessionPlan, SessionStats, StudyProjection, StudySettings } from "./types.ts";
 import type { Question } from "../content/types.ts";
 
+export const STUDY_SELECTION_VERSION="patate-selection-2c";
 export const DEFAULT_STUDY_SETTINGS:Readonly<StudySettings>=Object.freeze({questionLimit:null,newConceptLimit:null,continuePractice:true});
 /** Two intervening presentations from other concepts can permit a short
  * recovery variant, but never turn it into delayed mastery evidence. */
@@ -50,7 +51,8 @@ function pickFirst(catalog:Catalog,ids:readonly string[]):string|undefined{
   const order=(q:Readonly<Question>)=>q.variantKind==="definition"?0:q.variantKind==="terminology"?1:2;
   return [...ids].sort((a,b)=>order(catalog.questions.get(a)!)-order(catalog.questions.get(b)!)||asciiCompare(a,b))[0];
 }
-function nextWithProjection(catalog:Catalog,events:readonly ReviewEvent[],projection:StudyProjection,sessionId:string,nowMs:number,logicalStudyDay:string,settings:StudySettings):SessionPlan{
+/** @internal: requires a verified projection of exactly these events. */
+export function nextWithProjection(catalog:Catalog,events:readonly ReviewEvent[],projection:StudyProjection,sessionId:string,nowMs:number,logicalStudyDay:string,settings:StudySettings):SessionPlan{
   if(!validId(sessionId))throw new StudyError("invalid-session","Ogiltigt sessions-ID.");
   requireTime(nowMs,"Nu");assertLogicalDay(logicalStudyDay,nowMs);
   settings=normalizedSettings(settings);
@@ -165,6 +167,18 @@ function feedbackFor(catalog:Catalog,event:ReviewEvent):Feedback|undefined{
   const explanation=q.options.find(o=>o.optionId===event.selectedOptionId)?.misconceptionExplanation;
   return {correct:event.correct,correctOptionId:q.correctOptionId,rationale:q.rationale,...(!event.correct&&explanation?{misconceptionExplanation:explanation}:{})};
 }
+/** @internal: only call after validating the exact offered plan, answer identity and timestamps.
+ * Synthetic simulation cross-checks this path against normal public submission. */
+export function eventFromVerifiedOffer(catalog:Catalog,projection:StudyProjection,input:AnswerInput):ReviewEvent{
+  const p=input.presentation;
+  const q=catalog.questions.get(p.questionId)!;
+  if(!q.options.some(o=>o.optionId===input.selectedOptionId))throw new StudyError("invalid-answer","Alternativet finns inte i frågan.");
+  const previousSchedule=projection.questions[q.questionId].schedule,correct=input.selectedOptionId===q.correctOptionId;
+  const event:ReviewEvent={eventId:input.eventId,sequence:projection.eventCount+1,presentationId:p.presentationId,sessionId:p.sessionId,sessionOrdinal:p.sessionOrdinal,packId:catalog.packId,contentVersion:catalog.contentVersion,schedulerVersion:STUDY_MODEL_VERSION,
+    questionId:p.questionId,questionRevision:p.questionRevision,conceptId:p.conceptId,conceptRevision:p.conceptRevision,variantKind:p.variantKind,optionOrder:p.options.map(o=>o.optionId),selectedOptionId:input.selectedOptionId,correct,presentedAtMs:p.presentedAtMs,answeredAtMs:input.answeredAtMs,logicalStudyDay:input.logicalStudyDay,
+    previousSchedule:previousSchedule?structuredClone(previousSchedule):null,nextSchedule:advanceSchedule(previousSchedule,correct,input.answeredAtMs)};
+  return event;
+}
 /**
  * Idempotent answer submission. Returns a new ledger + projection.
  * A storage adapter must commit the event using unique IDs and compare-and-swap
@@ -188,12 +202,7 @@ export function submitAnswer(catalog:Catalog,events:readonly ReviewEvent[],input
   // Re-run the exact plan at the original offer time, not the later answer time.
   const expected=nextWithProjection(catalog,events,projection,p.sessionId,p.presentedAtMs,p.offeredLogicalStudyDay,p.settings);
   if(expected.kind!=="question"||canonical(expected.presentation)!==canonical(p))throw new StudyError("invalid-presentation","Presentationen matchar inte den aktuella studieplanen.");
-  const q=catalog.questions.get(p.questionId)!;
-  if(!q.options.some(o=>o.optionId===input.selectedOptionId))throw new StudyError("invalid-answer","Alternativet finns inte i frågan.");
-  const previousSchedule=projection.questions[q.questionId].schedule,correct=input.selectedOptionId===q.correctOptionId;
-  const event:ReviewEvent={eventId:input.eventId,sequence:events.length+1,presentationId:p.presentationId,sessionId:p.sessionId,sessionOrdinal:p.sessionOrdinal,packId:catalog.packId,contentVersion:catalog.contentVersion,schedulerVersion:STUDY_MODEL_VERSION,
-    questionId:p.questionId,questionRevision:p.questionRevision,conceptId:p.conceptId,conceptRevision:p.conceptRevision,variantKind:p.variantKind,optionOrder:p.options.map(o=>o.optionId),selectedOptionId:input.selectedOptionId,correct,presentedAtMs:p.presentedAtMs,answeredAtMs:input.answeredAtMs,logicalStudyDay:input.logicalStudyDay,
-    previousSchedule:previousSchedule?structuredClone(previousSchedule):null,nextSchedule:advanceSchedule(previousSchedule,correct,input.answeredAtMs)};
+  const event=eventFromVerifiedOffer(catalog,projection,input);
   const nextEvents=[...events,event],nextProjection=projectStudy(catalog,nextEvents);
   return {status:"recorded",event,events:nextEvents,projection:nextProjection,feedback:feedbackFor(catalog,event)};
 }

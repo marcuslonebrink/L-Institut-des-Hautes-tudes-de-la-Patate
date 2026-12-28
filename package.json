@@ -12,6 +12,7 @@
     "test:schema": "python3 tests/schema-check.py",
     "study:demo": "node core/study/demo.ts",
     "study:benchmark": "node tests/study-benchmark.ts",
-    "validate:pilot": "node core/content/validate-cli.ts --mode release content/packs/gastronomy-core/pack.json"
+    "validate:pilot": "node core/content/validate-cli.ts --mode release content/packs/gastronomy-core/pack.json",
+    "study:simulate": "node tests/simulation/run.ts"
   }
 }
