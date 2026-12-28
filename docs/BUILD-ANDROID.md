@@ -37,7 +37,7 @@ cd ..
 python3 tests/verify-android-apk.py
 ```
 
-På Windows körs `gradlew.bat` från `android/`. Linux kan behöva Playwrights webbläsarberoenden (`playwright install --with-deps chromium --only-shell`). `npm run android:debug` är en Unix-genväg till synkronisering och debugbygge. I GitHub används separata jobb för domän-/webb och Androidbyggkontroll. CI laddar **inte** upp någon APK eller signeringsnyckel; versionslåsta actions och endast läsbehörighet. Tredjepartsnotis för Capacitor-mallen finns i `android/licenses/`. Det är inte en licens för Institutets egen kod eller kunskapsbank.
+På Windows körs `gradlew.bat` från `android/`. Linux kan behöva Playwrights webbläsarberoenden (`playwright install --with-deps chromium --only-shell`). `npm run android:debug` är en Unix-genväg till synkronisering och debugbygge. I GitHub används separata jobb för domän-/webb och Androidbyggkontroll. Runnern installerar explicit Android Command-line Tools 19.0 från Googles officiella arkiv med SHA-256 (första CI-körningen visade att sdkmanager inte fanns på PATH). CI laddar **inte** upp någon APK eller signeringsnyckel; versionslåsta actions och endast läsbehörighet. Tredjepartsnotis för Capacitor-mallen finns i `android/licenses/`. Det är inte en licens för Institutets egen kod eller kunskapsbank.
 
 Androids `app/src/main/assets/public`, Capacitors genererade konfigurationsfiler, `dist`, Gradle-buildmappar och APK-filer skapas lokalt vid build/sync och ska inte versionshanteras. Under 3A kördes bygget med officiella SDK-/JDK-paket och temporär truststore för utvecklingsmiljöns förinstallerade proxy-CA; TLS-verifiering var på. Ingen proxykonfiguration, certifikatfil, SDK, JDK eller lokal nyckel ska ligga i repositoryt.
 

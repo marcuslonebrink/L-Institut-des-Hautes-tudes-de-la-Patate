@@ -39,3 +39,7 @@ Ingen APK, debugnyckel, testdata, SDK, proxycertifikat eller byggartefakt public
 - 3D: verifierad installerbar testversion efter godkänt enhetstest och lämpligt licens-/signeringsbeslut. GitHub CI-körning och eventuell skillnad mellan byggmiljöer följs upp.
 
 **Grindbeslut:** teknisk bygggrund godkänd; går vidare till 3B. Ingen påstådd Android-runtime eller installerbar användarrelease.
+
+## Första GitHub CI-körningen
+
+Första pushen startade båda jobben. Core-/webbjobbet blev godkänt inklusive produktionsbundle och webbläsartester. Androidjobbet nådde godkänd checkout, Node-/Java-installation och `npm ci`, men stoppades före byggning eftersom runnerns `sdkmanager` saknades i PATH (exit 127). Arbetsflödet ändrades därför till explicit installation av samma verifierade Android Command-line Tools 19.0-arkiv som fungerade lokalt, med SHA-256 och kontrollerad SDK-paketinstallation. Den lokala Androidkompileringen förblir godkänd. Den ändrade CI-körningen måste också observeras innan CI kallas verifierad.
