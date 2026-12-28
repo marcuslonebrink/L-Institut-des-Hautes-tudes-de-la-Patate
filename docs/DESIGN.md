@@ -46,3 +46,7 @@ React-vyn i `app/` använder samma skoggröna, elfenbensfärgade och serifbasera
 ## Vertikal studiecykel 3B
 
 Den verkliga Androidvyn använder samma färg- och typografifamilj: studiesida, fyra semantiska radioalternativ, explicit bekräftelse, facit med motivering och frivilligt avslut. Ämnesrubrik, rätt svar och avslöjande bildtext döljs före sparning. Visa neutral alternativtext på frågebilden och förklarande bildtext först efter svar. Startsidan skiljer förfall, antal besvarade och första fördröjda svar från bankklassificering. Visa inte prestationsprocent när observationer saknas. Kontroll är frivillig och visar bara tillgänglig faktisk evidens. Ett obekräftat sparbesked låser valen och erbjuder ny kontroll av samma svar, inte en extra registrering. Bibliotek, full progression, inställningar och enhets-/TalkBack-acceptans är ännu kommande arbete.
+
+## Launcherikon – Patate qui fait un bisou
+
+På användarens begäran ersätts P-monogrammet i Androids launcher och startskärm av ett originalgenererat potatisporträtt: glansiga, vattniga ögon och pussmun. Porträttet är avsiktligt humoristiskt, medan studiegränssnittet behåller den akademiska identiteten. Skogsgrönt (#173B32) är ikonens bakgrund. Porträttet ligger inom mittområdet i en 108 dp adaptiv ikon (432 px källa för xxxhdpi); separat 48 dp/192 px transparenslager används för äldre Androids fyrkantiga och runda launchers. Ingen tredjepartsbild, inget textinnehåll i ikonen. Visuell förhandskontroll vid 48 px och rund form; faktiskt launcherutseende på fysisk telefon återstår.
