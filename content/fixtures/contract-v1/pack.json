@@ -1,0 +1,234 @@
+{
+  "packId": "pack.contract-fixture",
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "locale": "sv-SE",
+  "purpose": "fixture",
+  "publicationStatus": "draft",
+  "topics": [
+    {
+      "topicId": "topic.fixture-a",
+      "revision": 1,
+      "title": "Testämne A",
+      "requiresSafetyReview": false
+    },
+    {
+      "topicId": "topic.fixture-b",
+      "revision": 1,
+      "title": "Testämne B",
+      "parentTopicId": "topic.fixture-a",
+      "requiresSafetyReview": false
+    }
+  ],
+  "concepts": [
+    {
+      "conceptId": "concept.fixture-a",
+      "revision": 1,
+      "topicIds": [
+        "topic.fixture-a"
+      ],
+      "title": "Testkoncept A",
+      "aliases": [
+        "Testterm A"
+      ],
+      "originalTerms": [
+        {
+          "text": "Terme de test a",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Demonstrera kontraktet, inte lära ut gastronomi.",
+      "explanation": "Syntetiskt innehåll, får aldrig skeppas i en produktionsbank.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.fixture"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "draft"
+    },
+    {
+      "conceptId": "concept.fixture-b",
+      "revision": 1,
+      "topicIds": [
+        "topic.fixture-b"
+      ],
+      "title": "Testkoncept B",
+      "aliases": [
+        "Testterm B"
+      ],
+      "originalTerms": [
+        {
+          "text": "Terme de test b",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Demonstrera kontraktet, inte lära ut gastronomi.",
+      "explanation": "Syntetiskt innehåll, får aldrig skeppas i en produktionsbank.",
+      "prerequisiteIds": [
+        "concept.fixture-a"
+      ],
+      "sourceIds": [
+        "source.fixture"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "draft"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "question.fixture-a-1",
+      "revision": 1,
+      "conceptId": "concept.fixture-a",
+      "variantKind": "definition",
+      "prompt": "Syntetisk fråga A-1: vilket testalternativ är markerat som rätt?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Testalternativ A"
+        },
+        {
+          "optionId": "option.b",
+          "text": "Testalternativ B"
+        },
+        {
+          "optionId": "option.c",
+          "text": "Testalternativ C"
+        },
+        {
+          "optionId": "option.d",
+          "text": "Testalternativ D"
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Endast en strukturell fixture: korrekt alternativ-ID måste finnas bland alternativen.",
+      "sourceIds": [
+        "source.fixture"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "draft"
+    },
+    {
+      "questionId": "question.fixture-a-2",
+      "revision": 1,
+      "conceptId": "concept.fixture-a",
+      "variantKind": "application",
+      "prompt": "Syntetisk fråga A-2: vilket testalternativ är markerat som rätt?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Testalternativ A"
+        },
+        {
+          "optionId": "option.b",
+          "text": "Testalternativ B"
+        },
+        {
+          "optionId": "option.c",
+          "text": "Testalternativ C"
+        },
+        {
+          "optionId": "option.d",
+          "text": "Testalternativ D"
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Endast en strukturell fixture: korrekt alternativ-ID måste finnas bland alternativen.",
+      "sourceIds": [
+        "source.fixture"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "draft"
+    },
+    {
+      "questionId": "question.fixture-b-1",
+      "revision": 1,
+      "conceptId": "concept.fixture-b",
+      "variantKind": "definition",
+      "prompt": "Syntetisk fråga B-1: vilket testalternativ är markerat som rätt?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Testalternativ A"
+        },
+        {
+          "optionId": "option.b",
+          "text": "Testalternativ B"
+        },
+        {
+          "optionId": "option.c",
+          "text": "Testalternativ C"
+        },
+        {
+          "optionId": "option.d",
+          "text": "Testalternativ D"
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Endast en strukturell fixture: korrekt alternativ-ID måste finnas bland alternativen.",
+      "sourceIds": [
+        "source.fixture"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "draft"
+    },
+    {
+      "questionId": "question.fixture-b-2",
+      "revision": 1,
+      "conceptId": "concept.fixture-b",
+      "variantKind": "application",
+      "prompt": "Syntetisk fråga B-2: vilket testalternativ är markerat som rätt?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Testalternativ A"
+        },
+        {
+          "optionId": "option.b",
+          "text": "Testalternativ B"
+        },
+        {
+          "optionId": "option.c",
+          "text": "Testalternativ C"
+        },
+        {
+          "optionId": "option.d",
+          "text": "Testalternativ D"
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Endast en strukturell fixture: korrekt alternativ-ID måste finnas bland alternativen.",
+      "sourceIds": [
+        "source.fixture"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "draft"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "source.fixture",
+      "revision": 1,
+      "title": "Syntetisk testkälla – inte gastronomisk referens",
+      "publisher": "Kontraktstest",
+      "editionOrDate": "Testrevision 1",
+      "section": "Testdata",
+      "kind": "synthetic",
+      "url": "https://example.invalid/fixture",
+      "reviewStatus": "draft"
+    }
+  ],
+  "assets": [],
+  "retiredIds": {
+    "topicIds": [],
+    "conceptIds": [],
+    "questionIds": [],
+    "sourceIds": [],
+    "assetIds": []
+  }
+}

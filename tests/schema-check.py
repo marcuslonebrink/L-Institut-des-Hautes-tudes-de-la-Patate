@@ -1,0 +1,24 @@
+"""Independent JSON Schema meta-schema/fixture checks; requires jsonschema (test-only)."""
+import json
+from pathlib import Path
+from copy import deepcopy
+from jsonschema import Draft202012Validator, FormatChecker
+root=Path(__file__).resolve().parents[1]
+schema=json.loads((root/"content/schema/content-pack.v1.schema.json").read_text())
+fixture=json.loads((root/"content/fixtures/contract-v1/pack.json").read_text())
+Draft202012Validator.check_schema(schema)
+v=Draft202012Validator(schema,format_checker=FormatChecker())
+assert v.is_valid(fixture), list(v.iter_errors(fixture))
+mutations=[
+ lambda p:p["questions"][0]["options"].pop(),
+ lambda p:p["questions"][0].pop("rationale"),
+ lambda p:p.update(locale="en-US"),
+ lambda p:p.update(schemaVersion=2),
+ lambda p:p.update(publishDate="2026-02-30"),
+ lambda p:p["concepts"][0].update(revision=0),
+ lambda p:p["questions"][0].update(questionId="bad id"),
+ lambda p:p.update(unexpected=True),
+]
+for mutate in mutations:
+ p=deepcopy(fixture); mutate(p); assert not v.is_valid(p)
+print(f"PASS: Draft 2020-12 meta-schema, fixture and {len(mutations)} invalid structural variants.")

@@ -1,0 +1,12 @@
+{
+  "name": "institut-patate",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "validate:fixture": "node core/content/validate-cli.ts --mode fixture content/fixtures/contract-v1/pack.json",
+    "test:schema": "python3 tests/schema-check.py"
+  }
+}

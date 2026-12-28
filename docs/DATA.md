@@ -1,6 +1,6 @@
 # Kunskapsbank, innehåll och datamodell
 
-Revision 0.1 · Kontraktsförslag; maskinläsbart schema i etapp 2A.
+Revision 0.2 · Maskinläsbart innehållskontrakt färdigt i etapp 2A. Se [CONTENT-CONTRACT-v1.md](CONTENT-CONTRACT-v1.md) för det faktiska v1-formatet, valideringslägen och ID-policy. Studietillstånd och importlagring är fortfarande design.
 
 ## Första kursplanen
 
@@ -20,13 +20,13 @@ Revision 0.1 · Kontraktsförslag; maskinläsbart schema i etapp 2A.
 
 | Entitet | Fält och relationer |
 |---|---|
-| ContentPack | packId, schemaVersion, contentVersion, locale, publishDate, concepts, questions, sources, assets. |
-| Topic | topicId, svenskt namn, valfri överordnad topicId. |
-| Concept | conceptId, revision, topicIds, title, aliases, originalTerms (text + språk), learningObjective, explanation, prerequisiteIds, sourceIds, assetIds, reviewStatus. |
-| Question | questionId, revision, conceptId, variantKind, prompt, exactlyFourOptions, correctOptionId, rationale, sourceIds, optionalAssetId, shuffleAllowed, reviewStatus. |
+| ContentPack | packId, schemaVersion, contentVersion, locale, purpose, publicationStatus, publishDate, topics, concepts, questions, sources, assets, retiredIds. |
+| Topic | topicId, revision, svenskt namn, valfri överordnad topicId, requiresSafetyReview. |
+| Concept | conceptId, revision, topicIds, title, aliases, originalTerms (text + språk), learningObjective, explanation, prerequisiteIds, sourceIds, assetIds, safetyCritical, safetyReview vid behov, reviewStatus, reviewedOn. |
+| Question | questionId, revision, conceptId, variantKind, prompt, options (exakt fyra), correctOptionId, rationale, sourceIds, assetId vid behov, shuffleAllowed, safetyCritical, safetyReview vid behov, reviewStatus, reviewedOn. |
 | Option | optionId, text, valfri förklaring av vanlig missuppfattning. |
-| Asset | assetId, relativ sökväg/content hash, mediaType, neutralAltText, detaljbeskrivning efter svar, origin, rights/license, source URL, attribution, verificationStatus. |
-| Source | sourceId, bibliografisk identitet/URL, ansvarig utgivare, utgåva eller datum, granskningsdatum, relevanta avsnitt. |
+| Asset | assetId, revision, path, sha256, mediaType, neutralAltText, postAnswerDescription, origin, rights (status, basis, licenseOrPermission, attribution), sourceUrl, verificationStatus, verifiedOn. |
+| Source | sourceId, revision, title, publisher, editionOrDate, section, url, kind, reviewStatus, reviewedOn. |
 | ReviewEvent | unikt eventId, questionId/revision, conceptId/revision, optionId, korrekthet, timestampUTC, sessionId, logicalStudyDay, contentVersion, schedulerVersion samt föregående/nästa schemastatus. |
 | QuestionStudyState | questionId, conceptId, schedulerVersion, phase, lastReviewUtc, dueUtc, interval, reviewCount, lapses. |
 | ConceptStudyState | conceptId, classification, computedAt, statusReason, evidence-referenser till ReviewEvent, schedulerVersion. |
@@ -52,7 +52,7 @@ Stabila externa ID:n ska vara språkoberoende. Revisionsnummer ändras vid sak- 
 6. Faktagranska sakuppgifter, källans relevans, kulturell kontext, svarsalternativens entydighet och varje bildmotiv/rättighet. För livsmedelssäkerhet krävs aktuell auktoritativ källa.
 7. Validator och separat redaktionellt godkännande. Publicera endast status 'approved'.
 
-## Validator (etapp 2A)
+## Validator (implementerad i etapp 2A)
 
 - Maskinläsbart schema, obligatoriska fält, format, unika ID:n, giltiga revisioner.
 - Fyra distinkta alternativ, exakt korrekt alternativ-ID, korrekt koncept- och källrelation.

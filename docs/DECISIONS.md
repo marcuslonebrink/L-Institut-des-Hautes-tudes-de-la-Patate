@@ -49,3 +49,7 @@ Kontrollerad förstudie av arbetsmiljön: Git, Node.js, Python och Java finns. C
 - Licens för källkod och innehåll, separat bildrättighetspolicy. Offentligt repository innebär inte automatisk rätt till fri vidareanvändning.
 - Study spacing-parametrar och arbetsbelastning: fastställ och simulera i 2B/2D.
 - Androidsignering, säker förvaring av nycklar och uppdateringar: innan första distribuerade APK; nycklar får aldrig committas.
+
+## ADR-006 – Innehållskontrakt (implementerat i 2A)
+
+JSON Schema Draft 2020-12 för kompletta snapshots, med en separat TypeScript-validator för referensintegritet, gransknings-/bildregler och versionsövergångar. Återanvänd samma runtime i kommande app, med injicerad läsning av bundlade bildbytes. Node 24 kan köra de erasable TypeScript-filerna direkt; produktionens fulla TypeScript-verktygskedja och byggintegration är ännu inte installerad/verifierad. Se [CONTENT-CONTRACT-v1.md](CONTENT-CONTRACT-v1.md) och [verifiering](VALIDATION-STAGE-2A.md). Inga externa npm-beroenden ännu.

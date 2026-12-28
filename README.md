@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 1: förstudie dokumenterad, visuell granskning kvarstår. Ingen installerbar version finns ännu. Nästa moment är 2A: datakontrakt och innehållsvalidering.
+Etapp 2A: innehållskontrakt och validator implementerade och testade. Ingen installerbar version finns ännu. Nästa moment är 2B: repetitionsmotor. Visuell acceptans av förstudien kvarstår.
 
 ## Dokumentation
 
@@ -16,12 +16,24 @@ Etapp 1: förstudie dokumenterad, visuell granskning kvarstår. Ingen installerb
 - [Produkt- och kravspecifikation](docs/REQUIREMENTS.md)
 - [Pedagogik och repetitionsmodell](docs/LEARNING.md)
 - [Datamodell och innehåll](docs/DATA.md)
+- [Innehållskontrakt v1](docs/CONTENT-CONTRACT-v1.md)
+- [Verifiering av etapp 2A](docs/VALIDATION-STAGE-2A.md)
 - [Designsystem](docs/DESIGN.md)
 - [Tekniska beslut](docs/DECISIONS.md)
 - [Verifiering av etapp 1](docs/VALIDATION-STAGE-1.md)
 - [Visuell studieprototyp](design/study-prototype.html) (öppnas lokalt i webbläsare)
 
-Projektets källkod, tester och innehållspaket kommer att tillkomma i senare etapper.
+## Utveckling
+
+Node.js 24+ krävs för den fristående innehållsvalidatorn och domäntesterna (inga externa npm-beroenden ännu).
+
+```bash
+npm test
+npm run validate:fixture
+node core/content/validate-cli.ts --mode release path/to/pack.json
+```
+
+Fixturepaketet är syntetiskt och får aldrig ingå i produktionsinnehåll. Repetitionsmotorn, verklig pilotbank och Androidskal tillkommer i följande etapper.
 
 ## Integritet och rättigheter
 
