@@ -1,6 +1,6 @@
 # Projektfärdplan
 
-L'Institut des Hautes Études de la Patate · revision 0.2 · 2026-12-28
+L'Institut des Hautes Études de la Patate · revision 0.3 · 2026-12-28
 
 Målet är en seriös utbildning i praktisk gastronomi och matkultur, med en återhållsamt humoristisk akademiidentitet. Android först, webb på sikt. Appen och innehållet är på svenska med gastronomiska originaltermer.
 
@@ -21,9 +21,9 @@ Arbetet utförs i mindre verifierbara moment. Vid varje övergång ska resultat,
 ## Etapp 2: delmoment
 
 - **2A – Datakontrakt (genomfört):** maskinläsbart schema, ID-policy, exempeldata, validator och felhantering; se [verifiering](VALIDATION-STAGE-2A.md).
-- **2B – Studie-/repetitionsmotor:** rena funktioner, lagringsoberoende API, deterministiska tester inklusive missade dagar och fellärda koncept.
+- **2B – Studie-/repetitionsmotor (genomfört):** rena funktioner, lagringsoberoende API, deterministiska tester inklusive missade dagar och fellärda koncept; se [verifiering](VALIDATION-STAGE-2B.md).
 - **2C – Pilotinnehåll:** redaktionell metod, omkring 20 koncept och 60–80 förklarade frågor som granskas innan de inkluderas i appen.
 - **2D – Simulering:** virtuella studier över tid, variation, undvikande av överlast, uppföljning av kunskap på ny variant; dokumenterad begränsning av modellen.
 - **2E – Beslutspunkt:** verifiera datakontrakt, motor och prototyp av innehåll tillsammans. Gå inte till Androidskalet innan grunden är stabil.
 
-Nästa konkreta moment: 2B.
+Nästa konkreta moment: 2C.

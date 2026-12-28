@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 2A: innehållskontrakt och validator implementerade och testade. Ingen installerbar version finns ännu. Nästa moment är 2B: repetitionsmotor. Visuell acceptans av förstudien kvarstår.
+Etapp 2B: innehållskontrakt, validator och fristående studie-/repetitionsmotor implementerade och testade. Ingen installerbar version finns ännu. Nästa moment är 2C: sakgranskad pilotbank. Visuell acceptans av förstudien kvarstår.
 
 ## Dokumentation
 
@@ -18,6 +18,8 @@ Etapp 2A: innehållskontrakt och validator implementerade och testade. Ingen ins
 - [Datamodell och innehåll](docs/DATA.md)
 - [Innehållskontrakt v1](docs/CONTENT-CONTRACT-v1.md)
 - [Verifiering av etapp 2A](docs/VALIDATION-STAGE-2A.md)
+- [Repetitionsmotorn v1](docs/STUDY-ENGINE-v1.md)
+- [Verifiering av etapp 2B](docs/VALIDATION-STAGE-2B.md)
 - [Designsystem](docs/DESIGN.md)
 - [Tekniska beslut](docs/DECISIONS.md)
 - [Verifiering av etapp 1](docs/VALIDATION-STAGE-1.md)
@@ -30,10 +32,12 @@ Node.js 24+ krävs för den fristående innehållsvalidatorn och domäntesterna 
 ```bash
 npm test
 npm run validate:fixture
+npm run study:demo
+npm run study:benchmark
 node core/content/validate-cli.ts --mode release path/to/pack.json
 ```
 
-Fixturepaketet är syntetiskt och får aldrig ingå i produktionsinnehåll. Repetitionsmotorn, verklig pilotbank och Androidskal tillkommer i följande etapper.
+Fixturepaketet är syntetiskt och får aldrig ingå i produktionsinnehåll. Motorn är en ren deterministisk baslinje; verklig pilotbank, effektiv projektion för lång historik, persistent lagring och Androidskal tillkommer i följande etapper.
 
 ## Integritet och rättigheter
 

@@ -1,6 +1,6 @@
 # Kunskapsbank, innehåll och datamodell
 
-Revision 0.2 · Maskinläsbart innehållskontrakt färdigt i etapp 2A. Se [CONTENT-CONTRACT-v1.md](CONTENT-CONTRACT-v1.md) för det faktiska v1-formatet, valideringslägen och ID-policy. Studietillstånd och importlagring är fortfarande design.
+Revision 0.3 · Maskinläsbart innehållskontrakt färdigt i 2A, studieprojektion implementerad i 2B. Se [CONTENT-CONTRACT-v1.md](CONTENT-CONTRACT-v1.md) för det faktiska v1-formatet, valideringslägen och ID-policy. Se [STUDY-ENGINE-v1.md](STUDY-ENGINE-v1.md) för tillstånds- och reviewkontrakt. Importlagring är fortfarande design.
 
 ## Första kursplanen
 
@@ -27,10 +27,10 @@ Revision 0.2 · Maskinläsbart innehållskontrakt färdigt i etapp 2A. Se [CONTE
 | Option | optionId, text, valfri förklaring av vanlig missuppfattning. |
 | Asset | assetId, revision, path, sha256, mediaType, neutralAltText, postAnswerDescription, origin, rights (status, basis, licenseOrPermission, attribution), sourceUrl, verificationStatus, verifiedOn. |
 | Source | sourceId, revision, title, publisher, editionOrDate, section, url, kind, reviewStatus, reviewedOn. |
-| ReviewEvent | unikt eventId, questionId/revision, conceptId/revision, optionId, korrekthet, timestampUTC, sessionId, logicalStudyDay, contentVersion, schedulerVersion samt föregående/nästa schemastatus. |
-| QuestionStudyState | questionId, conceptId, schedulerVersion, phase, lastReviewUtc, dueUtc, interval, reviewCount, lapses. |
-| ConceptStudyState | conceptId, classification, computedAt, statusReason, evidence-referenser till ReviewEvent, schedulerVersion. |
-| StudySettings | lokala inställningar: sessionsstorlek, nya koncept, ämnesval, aktuellt språk. |
+| ReviewEvent | unikt eventId, sequence, presentationId, sessionId/sessionOrdinal, packId, contentVersion, schedulerVersion, questionId/revision, conceptId/revision, variantKind, optionOrder, selectedOptionId, correct, presentedAtMs/answeredAtMs (UTC), logicalStudyDay, previousSchedule/nextSchedule. |
+| QuestionProjection / Schedule | questionId, conceptId, revisioner, status, totalAttempts, schema: phase, level, intervalMs, dueAtMs, lastAnsweredAtMs, lastOutcome, reviewCount, incorrectCount, lapses. |
+| ConceptProjection | conceptId, conceptRevision, classification, reason, introduced, firstEventId, firstSessionId, senaste händelser och fel, räknare, revisionssignal och kvalificerade evidensobservationer. |
+| StudySettings | questionLimit, newConceptLimit (ämnesval och språkstyrning tillkommer i appskiktet). |
 
 Stabila externa ID:n ska vara språkoberoende. Revisionsnummer ändras vid sak- eller pedagogiska ändringar; en ny fråga med ändrat kunskapsmål behöver nytt ID. Rätt svar lagras som alternativets ID, aldrig skärmpositionen.
 

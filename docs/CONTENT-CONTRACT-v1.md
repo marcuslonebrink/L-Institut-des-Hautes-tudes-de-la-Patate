@@ -72,4 +72,4 @@ Koden i [schema-validator.ts](../core/content/schema-validator.ts) hanterar en a
 
 ## Nästa etapp
 
-2B bygger en ren repetitionsmotor mot detta kontrakt. ReviewEvent, QuestionStudyState och ConceptStudyState samt den faktiska SQLite-importen är separata från kunskapsbanken och ännu inte implementerade. Sakgranskad produktionsbank, bildrättigheter och källverifiering tillkommer i etapp 2C och senare.
+2B har byggt en fristående [repetitionsmotor](STUDY-ENGINE-v1.md) mot detta kontrakt. ReviewEvent, Schedule och härledda QuestionProjection / ConceptProjection är separata från kunskapsbanken och implementerade i core/study; faktisk SQLite-import och persistent historik återstår. Sakgranskad produktionsbank, bildrättigheter och källverifiering tillkommer i etapp 2C och senare.

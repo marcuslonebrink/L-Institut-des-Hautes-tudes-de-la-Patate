@@ -53,3 +53,7 @@ Kontrollerad förstudie av arbetsmiljön: Git, Node.js, Python och Java finns. C
 ## ADR-006 – Innehållskontrakt (implementerat i 2A)
 
 JSON Schema Draft 2020-12 för kompletta snapshots, med en separat TypeScript-validator för referensintegritet, gransknings-/bildregler och versionsövergångar. Återanvänd samma runtime i kommande app, med injicerad läsning av bundlade bildbytes. Node 24 kan köra de erasable TypeScript-filerna direkt; produktionens fulla TypeScript-verktygskedja och byggintegration är ännu inte installerad/verifierad. Se [CONTENT-CONTRACT-v1.md](CONTENT-CONTRACT-v1.md) och [verifiering](VALIDATION-STAGE-2A.md). Inga externa npm-beroenden ännu.
+
+## ADR-007 – Studie- och repetitionsmotor (implementerad i 2B)
+
+Patate-baseline-1 använder 10 min återinlärning och fasta dagintervall 1/3/7/14/30/60/90/120/180, med skilda frågor och verklig 24 h fördröjd evidens i konceptstatus. Det är ett justerbart, versionsbundet heuristiskt första val. Explicit kalenderdag + UTC-epoch-ms. Pure-funktioner, append-only events, återuppbyggbar projektion, idempotent submission och verifierat studiepass. Före Androidpersistens krävs transaktionell append med unika event/presentation-ID:n + logghuvudkontroll. [Studie- och repetitionsmotor v1](STUDY-ENGINE-v1.md), [verifiering](VALIDATION-STAGE-2B.md). Lång replaysvarstid ska adresseras genom verifierbar cache/checkpoints och mobilmätning inför mogen app.
