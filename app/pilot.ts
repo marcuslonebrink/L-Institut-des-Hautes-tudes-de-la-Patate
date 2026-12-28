@@ -1,5 +1,7 @@
 import pack from "../content/packs/gastronomy-core/pack.json";
 import { makeStudyCatalog } from "../core/study/catalog.ts";
+import { openStudyRuntime } from "../core/study/runtime.ts";
+import { openAndroidStudyStore } from "./android-store.ts";
 import type { AssetReader } from "../core/content/types.ts";
 
 // Only the release pilot and its local images are bundled. Never load a pack
@@ -22,4 +24,21 @@ export const readBundledAsset: AssetReader = async (path) => {
 };
 export function openBundledPilot() {
   return makeStudyCatalog(pack, { mode: "release", readAsset: readBundledAsset });
+}
+
+export function bundledImage(assetId: string): { url: string; alt: string; description: string } | undefined {
+  const item = pack.assets.find(asset => asset.assetId === assetId);
+  if (!item) return undefined;
+  const url = bundledAssetUrl(item.path);
+  return url ? { url, alt: item.neutralAltText, description: item.postAnswerDescription } : undefined;
+}
+
+
+/** Validate the actual bundled images before opening a persistent ledger.
+ * Runtime validates again and privately owns the catalog. No web fallback. */
+export async function openBundledStudy() {
+  const catalog = await openBundledPilot();
+  const store = await openAndroidStudyStore({ packId: catalog.packId, contentVersion: catalog.contentVersion });
+  const runtime = await openStudyRuntime(pack, { store, readAsset: readBundledAsset });
+  return { runtime, concepts: catalog.concepts.size, questions: catalog.questions.size, contentVersion: catalog.contentVersion };
 }

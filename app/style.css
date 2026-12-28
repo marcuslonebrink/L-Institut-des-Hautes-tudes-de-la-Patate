@@ -22,3 +22,56 @@ dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom
 dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 footer { margin-top: 1.5rem; color: #d4dbc9; font-size: .8rem; text-align: center; }
 @media (min-width: 640px) { main { padding-top: 3rem; } .panel { padding: 1.75rem; } }
+
+/* Vertical study flow: original quiet institute design, no timed quota. */
+.identity.compact { margin: .25rem 0 1.4rem; }
+.panel + .panel { margin-top: 1rem; }
+.subtle { color: #52665a; font-size: .88rem; }
+button { font: 600 .98rem/1.4 system-ui, sans-serif; min-height: 48px; border-radius: .6rem; padding: .7rem 1rem; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #9a6f2b; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; opacity: .58; }
+.primary, .secondary { width: 100%; margin-top: 1rem; }
+.primary { color: var(--paper); background: #173b32; border: 1px solid #173b32; }
+.primary:not(:disabled):hover { background: #244a3c; }
+.secondary { color: #173b32; background: transparent; border: 1px solid #9ea99d; }
+.secondary:not(:disabled):hover { background: #e6e9db; }
+.session-bar { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1.2rem; }
+.session-mode { display: block; font-size: .9rem; font-weight: 650; color: var(--gold); }
+.session-count { display: block; font-size: .84rem; color: var(--paper); font-variant-numeric: tabular-nums; }
+.exit { min-height: 44px; padding: .45rem .7rem; color: var(--paper); background: transparent; border: 1px solid #759083; font-size: .85rem; flex-shrink: 0; }
+.question-title { overflow-wrap: anywhere; font-size: clamp(1.4rem, 5vw, 1.75rem); }
+.question-title:focus, .feedback h3:focus { outline: none; }
+fieldset { border: 0; min-width: 0; padding: 0; margin: 1.15rem 0 0; }
+legend { color: #52665a; font-size: .84rem; padding: 0; margin-bottom: .35rem; }
+.option { background: #fff9ed; border: 1px solid #b9bca9; border-radius: .65rem; margin: .5rem 0; padding: .8rem .85rem; display: flex; align-items: flex-start; gap: .7rem; min-height: 54px; cursor: pointer; }
+.option input { flex: 0 0 1.1rem; width: 1.1rem; height: 1.1rem; margin: .23rem 0 0; accent-color: #173b32; }
+.option.selected { box-shadow: inset 0 0 0 1px #173b32; border-color: #173b32; background: #e5ebe0; }
+.option-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.option-state { display: block; font-weight: 650; font-size: .8rem; margin-top: .2rem; }
+.option.right { border-color: #216446; background: #dce9db; box-shadow: none; }
+.option.right .option-state { color: #216446; }
+.option.wrong { border-color: #9a3c39; background: #f8e6e2; box-shadow: none; }
+.option.wrong .option-state { color: #9a3c39; }
+fieldset:disabled .option { cursor: default; }
+fieldset:disabled .option input { opacity: 1; }
+.question-image { background: #fff9ed; border: 1px solid #c9c7b5; border-radius: .65rem; padding: .7rem; margin: 1rem 0 0; }
+.question-image img { display: block; width: 100%; height: auto; max-height: 18rem; object-fit: contain; }
+figcaption { font-size: .85rem; color: #52665a; margin-top: .4rem; }
+.feedback { border-top: 1px solid #c9c7b5; padding-top: 1rem; margin-top: 1.25rem; }
+.feedback h3 { font: 600 1rem/1.4 system-ui, sans-serif; margin: 0; color: #216446; }
+.feedback.incorrect h3 { color: #9a3c39; }
+.feedback p { margin-top: .45rem; }
+.saved { color: #52665a; font-size: .83rem; }
+.notice { padding: .75rem; border: 1px solid #c9c7b5; margin-top: .8rem; border-radius: .55rem; }
+.notice p:first-child { margin-top: 0; }
+.problem { background: #fff1e0; color: #58332a; border-color: #c59787; }
+.problem .primary { margin-top: .7rem; }
+.summary { text-align: center; }
+.summary h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); }
+.summary-score { font: 3.2rem/1.15 Georgia, "Times New Roman", serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.summary-score span { font-size: .65em; color: #52665a; }
+.study-stats { margin-bottom: 0; }
+.study-stats dd { text-align: right; overflow-wrap: anywhere; }
+.stats-panel h2 { font-size: 1.4rem; }
+@media (max-width: 350px) { main { padding-left: .75rem; padding-right: .75rem; } .panel { padding: 1rem; } .brand { font-size: .95rem; } .session-bar { gap: .3rem; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

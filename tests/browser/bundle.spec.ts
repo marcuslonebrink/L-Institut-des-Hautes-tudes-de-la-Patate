@@ -19,7 +19,8 @@ test("production bundle validates the real pilot and both local image assets", a
   await expect(page.getByText("Det lokala pilotpaketet är tekniskt validerat.")).toBeVisible();
   await expect(page.getByText("62", { exact: true })).toBeVisible();
   await expect(page.getByText("20", { exact: true })).toBeVisible();
-  await expect(page.getByText("Studiepass och beständig historik kopplas in i nästa utvecklingsmoment.")).toBeVisible();
+  await expect(page.getByText("Beständig studielagring kräver Androidversionen. Webbversionen tillkommer senare.")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Börja träna|Fortsätt träna/ })).toHaveCount(0);
   expect([...new Set(images)].length).toBe(2);
   expect(unexpected).toEqual([]);
   expect(pageErrors).toEqual([]);

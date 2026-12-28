@@ -1,0 +1,301 @@
+import { expect, test as base, type Page } from "@playwright/test";
+import { readFile, mkdtemp, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { openNodeSqliteStore } from "../../core/storage/node-sqlite.ts";
+import { makeStudyCatalog, planNextQuestion, submitAnswer, DAY_MS } from "../../core/study/index.ts";
+import type { ReviewEvent } from "../../core/study/types.ts";
+import type { StorageAppend, StudyScope } from "../../core/study/store.ts";
+import { StudyError } from "../../core/study/types.ts";
+import type { ContentPack } from "../../core/content/types.ts";
+
+const directory = new URL("../../content/packs/gastronomy-core/", import.meta.url);
+const pack: ContentPack = JSON.parse(await readFile(new URL("pack.json", directory), "utf8"));
+const catalog = await makeStudyCatalog(pack, { mode: "release", readAsset: path => readFile(new URL(path, directory)) });
+const scope = { packId: catalog.packId, contentVersion: catalog.contentVersion };
+const t0 = Date.UTC(2026, 0, 3, 10);
+const startTime = new Date(t0);
+
+type BridgeParams = Partial<StorageAppend> & { scope: StudyScope };
+
+class Harness {
+  readonly appendInputs: StorageAppend[] = [];
+  failNext: "before" | "after" | "delay" | "compete" | null = null;
+  failOpen = false;
+  constructor(readonly database: string) {}
+  async rows(): Promise<readonly ReviewEvent[]> {
+    if (!existsSync(this.database)) return [];
+    const store = openNodeSqliteStore(this.database, scope);
+    try { return (await store.read()).events; } finally { store.close(); }
+  }
+  async call(pluginName: string, method: string, params: BridgeParams) {
+    try {
+      if (pluginName !== "PatateStudyStore") throw new Error("Unexpected bridge call");
+      if (params.scope.packId !== scope.packId || params.scope.contentVersion !== scope.contentVersion || this.failOpen)
+        throw new StudyError("storage-scope-mismatch", "Synthetic scope error");
+      if (method !== "open" && !existsSync(this.database)) throw new StudyError("invalid-storage", "Missing test database");
+      const store = openNodeSqliteStore(this.database, scope);
+      try {
+        if (method === "open" || method === "readHead") return { ok: true, value: await store.readHead() };
+        if (method === "read") return { ok: true, value: await store.read() };
+        if (method !== "append" || !params.expected || !params.event) throw new Error("Unexpected bridge call");
+        const input = { expected: params.expected, event: params.event };
+        this.appendInputs.push(structuredClone(input));
+        const fault = this.failNext; this.failNext = null;
+        if (fault === "before") throw new Error("Synthetic pre-commit failure");
+        if (fault === "delay") await new Promise(resolve => setTimeout(resolve, 800));
+        if (fault === "compete") {
+          const saved = await store.read();
+          const time = input.event.presentedAtMs;
+          const day = input.event.logicalStudyDay;
+          const p = planNextQuestion(catalog, saved.events, { sessionId: "competing-test-session", nowMs: time, logicalStudyDay: day });
+          if (p.kind !== "question") throw new Error("Expected competing question");
+          const result = submitAnswer(catalog, saved.events, {
+            eventId: "competing-test-event", presentation: p.presentation, selectedOptionId: catalog.questions.get(p.presentation.questionId)!.correctOptionId,
+            answeredAtMs: time, logicalStudyDay: day,
+          });
+          await store.append({ expected: saved.head, event: result.event });
+        }
+        const result = await store.append(input);
+        if (fault === "after") throw new Error("Synthetic lost acknowledgement after durable commit");
+        return { ok: true, value: result };
+      } finally { store.close(); }
+    } catch (error) {
+      return { ok: false, code: error instanceof StudyError ? error.code : "storage-error" };
+    }
+  }
+}
+
+// The production bundle itself is unchanged: Playwright stands in for
+// Capacitor's Android native bridge using the real Node SQLite reference on
+// disk. No fake bridge, data endpoint or web fallback is bundled.
+const test = base.extend<{ native: Harness }>({
+  native: async ({ page }, use) => {
+    const dir = await mkdtemp(join(tmpdir(), "patate-browser-"));
+    const harness = new Harness(join(dir, "synthetic.db"));
+    await page.exposeFunction("patateTestNativeCall", (plugin: string, method: string, params: BridgeParams) => harness.call(plugin, method, params));
+    await page.addInitScript(() => {
+      const w = window as unknown as {
+        androidBridge: object;
+        Capacitor: object;
+        patateTestNativeCall: (plugin: string, method: string, params: unknown) =>
+          Promise<{ ok: boolean; value?: unknown; code?: string }>;
+      };
+      w.androidBridge = {};
+      w.Capacitor = {
+        PluginHeaders: [{ name: "PatateStudyStore",
+          methods: ["open", "readHead", "read", "append"].map(name => ({ name, rtype: "promise" })) }],
+        nativePromise: async (pluginName: string, method: string, params: unknown) => {
+          const response = await w.patateTestNativeCall(pluginName, method, params);
+          if (!response.ok) throw Object.assign(new Error("Synthetic bridge failure"), { code: response.code });
+          return response.value;
+        },
+      };
+    });
+    await page.clock.setFixedTime(startTime);
+    try { await use(harness); } finally { await page.close(); await rm(dir, { recursive: true, force: true }); }
+  },
+});
+
+function historyCount(page: Page) {
+  return page.locator("dl.study-stats > div").filter({ has: page.getByText("Besvarade frågor", { exact: true }) }).locator("dd");
+}
+async function home(page: Page, count: number) {
+  await page.goto("/");
+  await expect(historyCount(page)).toHaveText(String(count));
+}
+async function start(page: Page) {
+  await page.getByRole("button", { name: /^(Börja|Fortsätt) träna$/ }).click();
+  await expect(page.locator("form").getByRole("radio")).toHaveCount(4);
+  await expect(page.locator("form").getByRole("radio").first()).toBeEnabled();
+}
+async function currentQuestion(page: Page) {
+  await expect(page.locator("form").getByRole("radio").first()).toBeEnabled();
+  const title = await page.locator("h2.question-title").innerText();
+  const image = page.locator(".question-image img");
+  const alt = await image.count() ? await image.getAttribute("alt") : null;
+  const question = pack.questions.find(q => q.prompt === title && (q.assetId
+    ? pack.assets.find(a => a.assetId === q.assetId)?.neutralAltText === alt : alt === null));
+  if (!question) throw Error("Real pilot question not found");
+  return question;
+}
+async function choose(page: Page, correct: boolean) {
+  const question = await currentQuestion(page);
+  const option = question.options.find(o => (o.optionId === question.correctOptionId) === correct)!;
+  await page.locator("form").getByRole("radio", { name: option.text, exact: true }).check();
+  await expect(page.getByRole("button", { name: "Bekräfta svar" })).toBeEnabled();
+  return { question, option };
+}
+async function answer(page: Page, correct = true) {
+  const result = await choose(page, correct);
+  await page.getByRole("button", { name: "Bekräfta svar" }).click();
+  await expect(page.getByRole("heading", { name: correct ? "Rätt svar." : "Inte riktigt.", exact: true })).toBeVisible();
+  await expect(page.getByText("Svaret är sparat.", { exact: true })).toBeVisible();
+  await expect(page.getByText(result.question.rationale, { exact: true })).toBeVisible();
+  return result;
+}
+
+test("complete cycle, explicit correct/wrong feedback, voluntary exit and persisted history after page restart", async ({ page, native }, testInfo) => {
+  await home(page, 0);
+  await page.screenshot({path: testInfo.outputPath("home.png")});
+  await start(page);
+  await page.screenshot({path: testInfo.outputPath("question.png")});
+  await expect(page.getByRole("button", { name: "Bekräfta svar" })).toBeDisabled();
+  await expect(page.getByText("Rätt alternativ", { exact: true })).toHaveCount(0);
+  await answer(page, true);
+  await page.screenshot({path: testInfo.outputPath("feedback.png")});
+  await page.getByRole("button", { name: "Nästa fråga" }).click();
+  await expect(page.locator("form").getByRole("radio")).toHaveCount(4);
+  await expect(page.locator("form").getByRole("radio").first()).toBeEnabled();
+  await answer(page, false);
+  await page.getByRole("button", { name: "Avsluta passet" }).click();
+  await expect(page.getByRole("heading", { name: "Passet är avslutat." })).toBeVisible();
+  await expect(page.locator(".summary-score")).toHaveText("1 / 2");
+  await page.getByRole("button", { name: "Till startsidan" }).click();
+  await expect(historyCount(page)).toHaveText("2");
+  await home(page, 2);
+  const rows = await native.rows();
+  expect(rows.map(event => event.correct)).toEqual([true, false]);
+  await start(page);
+  await choose(page, true); // selection is not confirmation
+  await page.reload();
+  await expect(historyCount(page)).toHaveText("2");
+  expect(await native.rows()).toEqual(rows);
+});
+
+test("double submit while bridge is slow saves one event, no feedback before acknowledgement", async ({ page, native }) => {
+  await home(page, 0);
+  await start(page);
+  await choose(page, true);
+  native.failNext = "delay";
+  await page.locator("form").evaluate(node => {
+    (node as HTMLFormElement).requestSubmit(); (node as HTMLFormElement).requestSubmit();
+  });
+  await expect(page.getByText("Sparar svaret…")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Rätt svar." })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Rätt svar." })).toBeVisible();
+  expect((await native.rows()).length).toBe(1);
+  expect(native.appendInputs.length).toBe(1);
+});
+
+for (const stage of ["before", "after"] as const) {
+  test(`uncertain save ${stage} commit preserves the exact retry and cannot double-register`, async ({ page, native }) => {
+    await home(page, 0);
+    await start(page);
+    await choose(page, true);
+    native.failNext = stage;
+    await page.getByRole("button", { name: "Bekräfta svar" }).click();
+    await expect(page.getByRole("alert")).toContainText("Sparstatus är inte bekräftad");
+    await expect(page.getByRole("heading", { name: "Rätt svar." })).toHaveCount(0);
+    await expect(page.getByRole("radio").first()).toBeDisabled();
+    expect((await native.rows()).length).toBe(stage === "before" ? 0 : 1);
+    await page.getByRole("button", { name: "Kontrollera sparningen igen" }).click();
+    await expect(page.getByRole("heading", { name: "Rätt svar." })).toBeVisible();
+    expect((await native.rows()).length).toBe(1);
+    expect(native.appendInputs.length).toBe(stage === "before" ? 2 : 1);
+    if (stage === "before") expect(native.appendInputs[1]).toEqual(native.appendInputs[0]);
+    await page.getByRole("button", { name: "Avsluta passet" }).click();
+    await expect(page.locator(".summary-score")).toHaveText("1 / 1");
+  });
+}
+
+test("concurrent valid writer conflicts; stale offer is not retried as a new answer", async ({ page, native }) => {
+  await home(page, 0);
+  await start(page);
+  await choose(page, true);
+  native.failNext = "compete";
+  await page.getByRole("button", { name: "Bekräfta svar" }).click();
+  await expect(page.getByRole("alert")).toContainText("Historiken ändrades");
+  await page.getByRole("button", { name: "Kontrollera sparningen igen" }).click();
+  await expect(page.getByRole("alert")).toContainText("Frågan är inte längre aktuell");
+  expect((await native.rows()).map(row => row.eventId)).toEqual(["competing-test-event"]);
+  await page.getByRole("button", { name: "Hämta ny fråga" }).click();
+  await expect(page.locator("form").getByRole("radio")).toHaveCount(4);
+  await expect(page.locator("form").getByRole("radio").first()).toBeEnabled();
+  await answer(page, true);
+  expect((await native.rows()).length).toBe(2);
+});
+
+test("unknown acknowledgement may be abandoned without falsely counting it; reopening recovers committed history", async ({ page, native }) => {
+  await home(page, 0);
+  await start(page);
+  await choose(page, true);
+  native.failNext = "after";
+  await page.getByRole("button", { name: "Bekräfta svar" }).click();
+  await expect(page.getByRole("alert")).toContainText("Sparstatus är inte bekräftad");
+  await page.getByRole("button", { name: "Avsluta passet" }).click();
+  await expect(page.getByText("Inga bekräftade svar i passet.")).toBeVisible();
+  await expect(page.getByText(/Det senaste svarets sparstatus kunde inte bekräftas/)).toBeVisible();
+  await page.getByRole("button", { name: "Till startsidan" }).click();
+  await expect(historyCount(page)).toHaveText("1");
+  expect((await native.rows()).length).toBe(1);
+});
+
+test("voluntary delayed control requires elapsed time, selects an unanswered variant and reports only actual evidence", async ({ page, native }) => {
+  await home(page, 0);
+  await page.getByRole("button", { name: "Starta kunskapskontroll" }).click();
+  await expect(page.getByRole("heading", { name: "Inga kontrollfrågor just nu" })).toBeVisible();
+  await page.getByRole("button", { name: "Avsluta passet" }).click();
+  await page.getByRole("button", { name: "Till startsidan" }).click();
+  await start(page);
+  const first = await answer(page);
+  await page.getByRole("button", { name: "Avsluta passet" }).click();
+  await page.getByRole("button", { name: "Till startsidan" }).click();
+  await expect(historyCount(page)).toHaveText("1");
+  await page.getByRole("button", { name: "Starta kunskapskontroll" }).click();
+  await expect(page.getByRole("heading", { name: "Inga kontrollfrågor just nu" })).toBeVisible();
+  await page.getByRole("button", { name: "Avsluta passet" }).click();
+  await page.getByRole("button", { name: "Till startsidan" }).click();
+  await page.clock.setFixedTime(new Date(t0 + DAY_MS + 1000));
+  await home(page, 1);
+  await expect(page.getByText("1 koncept kan kontrolleras nu.")).toBeVisible();
+  await page.getByRole("button", { name: "Starta kunskapskontroll" }).click();
+  const second = await answer(page);
+  expect(second.question.conceptId).toBe(first.question.conceptId);
+  expect(second.question.questionId).not.toBe(first.question.questionId);
+  await page.getByRole("button", { name: "Nästa fråga" }).click();
+  await expect(page.getByRole("heading", { name: "Inga kontrollfrågor just nu" })).toBeVisible();
+  await page.getByRole("button", { name: "Avsluta passet" }).click();
+  await page.getByRole("button", { name: "Till startsidan" }).click();
+  await expect(page.locator("dl.study-stats > div").filter({ hasText: "Första fördröjda svar" }).locator("dd")).toHaveText("1 av 1 rätt");
+  expect((await native.rows()).length).toBe(2);
+});
+
+test("unlimited 70-answer pass includes the two image questions with neutral alt text", async ({ page, native }, testInfo) => {
+  test.setTimeout(120_000);
+  await home(page, 0);
+  await start(page);
+  const seenImages = new Set<string>();
+  for (let i = 0; i < 70; i++) {
+    await expect(page.locator("form").getByRole("radio")).toHaveCount(4);
+    await expect(page.locator("form").getByRole("radio").first()).toBeEnabled();
+    const question = await currentQuestion(page);
+    if (question.assetId) {
+      const asset = pack.assets.find(a => a.assetId === question.assetId)!;
+      await expect(page.getByRole("img", { name: asset.neutralAltText, exact: true })).toBeVisible();
+      await expect(page.getByText(asset.postAnswerDescription, { exact: true })).toHaveCount(0);
+      await expect.poll(() => page.locator(".question-image img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      if (!seenImages.has(asset.assetId)) await page.screenshot({path: testInfo.outputPath(`image-${seenImages.size}.png`), fullPage: true});
+      seenImages.add(asset.assetId);
+      await answer(page);
+      await expect(page.getByText(asset.postAnswerDescription, { exact: true })).toBeVisible();
+    } else await answer(page);
+    if (i !== 69) await page.getByRole("button", { name: "Nästa fråga" }).click();
+  }
+  expect(seenImages.size).toBe(2);
+  await expect(page.locator(".session-count")).toHaveText("70 besvarade frågor");
+  await page.getByRole("button", { name: "Avsluta passet" }).click();
+  await expect(page.locator(".summary-score")).toHaveText("70 / 70");
+  expect((await native.rows()).length).toBe(70);
+});
+
+test("scope failure fails closed, no synthetic empty ledger or start action", async ({ page, native }) => {
+  await home(page, 0);
+  await start(page); await answer(page);
+  native.failOpen = true;
+  await page.reload();
+  await expect(page.getByRole("alert")).toContainText("Studiehistoriken tillhör en annan innehållsversion");
+  await expect(page.getByRole("button", { name: /^(Börja|Fortsätt) träna$/ })).toHaveCount(0);
+  expect((await native.rows()).length).toBe(1);
+});

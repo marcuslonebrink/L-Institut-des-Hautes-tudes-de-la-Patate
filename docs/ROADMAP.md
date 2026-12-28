@@ -1,6 +1,6 @@
 # Projektfärdplan
 
-L'Institut des Hautes Études de la Patate · revision 0.6 · 2026-12-28
+L'Institut des Hautes Études de la Patate · revision 0.7 · 2026-12-28
 
 Målet är en seriös utbildning i praktisk gastronomi och matkultur, med en återhållsamt humoristisk akademiidentitet. Android först, webb på sikt. Appen och innehållet är på svenska med gastronomiska originaltermer.
 
@@ -29,8 +29,8 @@ Arbetet utförs i mindre verifierbara moment. Vid varje övergång ska resultat,
 ## Etapp 3: Android 0.1
 
 - **3A – Bygggrund (genomfört på byggnivå):** låst React/Vite/TypeScript/Capacitor, strikt typkontroll, verkligt webbläsartest och lyckad lokal Android debugkompilering inklusive Androidtest-APK. Egen native SQLite-brygga vald, diagnostiskt minnesprov kompilerat (ej kört på Android). Se [3A-verifiering](VALIDATION-STAGE-3A.md) och [byggguide](BUILD-ANDROID.md). Ingen distribuerad APK eller verifierad Androidruntime.
-- **3B – Vertikal studiecykel:** koppla verklig pilotbank, validering, runtime och Androidadapter; först säker skrivning, sedan feedback; visa frivillig kontroll, förfall och fria studier enligt 2E.
+- **3B – Vertikal studiecykel (genomfört på implementations- och byggnivå):** riktig pilotbank, validerad runtime och appprivat Android-SQLite; först sparning, sedan feedback; fri träning, frivillig kontroll, förfall och passresultat. Native adapter och instrumenterade tester kompilerade. Se [3B-verifieringen](VALIDATION-STAGE-3B.md).
 - **3C – Enhet och innehåll:** beständighet i flygplansläge, appavslut och omstart, dubbla händelser och avbruten sparning, bilder, TalkBack och visuell acceptans. Oberoende sakgranskning (särskilt säkerhetskritiska frågor) och licensbeslut innan distribution.
 - **3D – Verifierad första test-APK:** reproducerbar byggkedja och installera uppdatering med bibehållen historik. Ge en tydligt märkt testversion först efter godkända kontroller. Migration vid nytt innehåll kräver separat verifiering.
 
-Nästa konkreta moment: 3B – verklig vertikal studiecykel med beständig Androidadapter. 3A verifierar byggkedjan, inte körning/installation eller en användarrelease.
+Nästa konkreta moment: 3C – faktisk Androidkörning, enhetsacceptans och innehållsgrind. 3B verifierar integration i browser med testbrygga och lokal byggkedja, inte körning av Androidadapter eller en användarrelease.

@@ -7,6 +7,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(PatateSQLiteProbePlugin.class);
+        registerPlugin(PatateStudyStorePlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

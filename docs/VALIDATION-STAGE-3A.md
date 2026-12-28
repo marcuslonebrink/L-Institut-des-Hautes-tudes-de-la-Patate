@@ -43,3 +43,7 @@ Ingen APK, debugnyckel, testdata, SDK, proxycertifikat eller byggartefakt public
 ## Första GitHub CI-körningen
 
 Första pushen startade båda jobben. Core-/webbjobbet blev godkänt inklusive produktionsbundle och webbläsartester. Androidjobbet nådde godkänd checkout, Node-/Java-installation och `npm ci`, men stoppades före byggning eftersom runnerns `sdkmanager` saknades i PATH (exit 127). Arbetsflödet ändrades därför till explicit installation av samma verifierade Android Command-line Tools 19.0-arkiv som fungerade lokalt, med SHA-256 och kontrollerad SDK-paketinstallation. Den lokala Androidkompileringen förblir godkänd. Den ändrade CI-körningen måste också observeras innan CI kallas verifierad.
+
+### Uppföljning vid inledningen av 3B
+
+Den korrigerade CI-körningen [52376935806](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52376935806) avslutades med success för både core/webb och Androidbyggkontroll. Detta verifierar byggkontrollen, fortfarande inte Androidinstallation eller instrumentering.

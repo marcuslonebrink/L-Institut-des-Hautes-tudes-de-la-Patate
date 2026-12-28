@@ -42,3 +42,7 @@ Startvyn prioriterar **Fortsätt träna** utan dagkvot och gör **Kunskapskontro
 ## Byggskal 3A
 
 React-vyn i `app/` använder samma skoggröna, elfenbensfärgade och serifbaserade identitet. Den visar en tydligt märkt utvecklingsstatus för det faktiska lokalt validerade pilotpaketet; inga skenbart fungerande studieknappar före vertikal integration. Nativeprojektet har egen enkel P-monogramikon och skoggrön splash. Startvyn har provats och inspekterats i 390 px bred Chrome-vy; Androidlayout, verklig launcherikon och tillgänglighet på enhet återstår.
+
+## Vertikal studiecykel 3B
+
+Den verkliga Androidvyn använder samma färg- och typografifamilj: studiesida, fyra semantiska radioalternativ, explicit bekräftelse, facit med motivering och frivilligt avslut. Ämnesrubrik, rätt svar och avslöjande bildtext döljs före sparning. Visa neutral alternativtext på frågebilden och förklarande bildtext först efter svar. Startsidan skiljer förfall, antal besvarade och första fördröjda svar från bankklassificering. Visa inte prestationsprocent när observationer saknas. Kontroll är frivillig och visar bara tillgänglig faktisk evidens. Ett obekräftat sparbesked låser valen och erbjuder ny kontroll av samma svar, inte en extra registrering. Bibliotek, full progression, inställningar och enhets-/TalkBack-acceptans är ännu kommande arbete.

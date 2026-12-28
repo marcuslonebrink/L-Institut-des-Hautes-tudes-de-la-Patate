@@ -1,61 +1,71 @@
-import { StrictMode, useEffect, useState } from "react";
+import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Capacitor } from "@capacitor/core";
-import { openBundledPilot } from "./pilot.ts";
-import { probeNativeSQLite } from "./sqlite-probe.ts";
+import { openBundledPilot, openBundledStudy } from "./pilot.ts";
+import { Identity, StudyApp } from "./study-app.tsx";
+import { StudyError } from "../core/study/types.ts";
 import "./style.css";
 
-type PilotState =
+type Boot =
   | { kind: "checking" }
-  | { kind: "ready"; concepts: number; questions: number; contentVersion: string }
-  | { kind: "failed" };
+  | { kind: "ready"; study: Awaited<ReturnType<typeof openBundledStudy>> }
+  | { kind: "web"; concepts: number; questions: number; version: string }
+  | { kind: "failed"; message: string };
+
+async function boot(): Promise<Boot> {
+  try {
+    if (Capacitor.getPlatform() === "android") return { kind: "ready", study: await openBundledStudy() };
+    const pilot = await openBundledPilot();
+    return { kind: "web", concepts: pilot.concepts.size, questions: pilot.questions.size, version: pilot.contentVersion };
+  } catch (error) {
+    const code = error instanceof StudyError ? error.code : "";
+    const message = code === "invalid-catalog" ?
+      "Kunskapspaketet kunde inte verifieras. Studier kan inte startas." :
+      code === "storage-scope-mismatch" ?
+      "Studiehistoriken tillhör en annan innehållsversion. Den har bevarats. En migrering krävs innan du kan fortsätta." :
+      "Institutet kunde inte öppna den lokala studiehistoriken. Ingen historik har nollställts.";
+    return { kind: "failed", message };
+  }
+}
 
 function App() {
-  const [pilot, setPilot] = useState<PilotState>({ kind: "checking" });
-  const [sqlite, setSQLite] = useState<string | null>(null);
-  const [sqliteFailed, setSqliteFailed] = useState(false);
+  const [state, setState] = useState<Boot>({ kind: "checking" });
+  const [attempt, setAttempt] = useState(0);
+  const opening = useRef<Promise<Boot> | null>(null);
   useEffect(() => {
     let active = true;
-    void openBundledPilot().then((catalog) => {
-      if (active) setPilot({
-        kind: "ready", concepts: catalog.concepts.size,
-        questions: catalog.questions.size, contentVersion: catalog.contentVersion,
-      });
-    }, () => {
-      if (active) setPilot({ kind: "failed" });
-    });
-    void probeNativeSQLite().then(version => { if (active) setSQLite(version); }, () => { if (active) setSqliteFailed(true); });
+    // StrictMode effect replay must not race two database initializations.
+    opening.current ??= boot();
+    void opening.current.then(result => { if (active) setState(result); });
     return () => { active = false; };
-  }, []);
-  return (
-    <main>
-      <header className="identity">
-        <span className="seal" aria-hidden="true">P</span>
-        <span className="brand">L'Institut des Hautes Études<span>de la Patate</span></span>
-      </header>
+  }, [attempt]);
+
+  return <main>
+    {state.kind === "ready" ? <StudyApp runtime={state.study.runtime}/> : <>
+      <Identity/>
       <h1>Välkommen till köket.</h1>
       <p className="intro">Förstå råvarorna, behärska teknikerna och fördjupa din gastronomiska bildning.</p>
       <section className="panel" aria-live="polite">
-        <h2>Utvecklingsversion</h2>
-        {pilot.kind === "checking" && <p>Kontrollerar det lokala kunskapspaketet…</p>}
-        {pilot.kind === "failed" && <p role="alert">Kunskapspaketet kunde inte verifieras. Studier kan inte startas.</p>}
-        {pilot.kind === "ready" && <>
+        {state.kind === "checking" && <><h2>Öppnar Institutet</h2><p>Kontrollerar det lokala kunskapspaketet och studiehistoriken…</p></>}
+        {state.kind === "failed" && <>
+          <h2>Institutet kunde inte öppnas</h2>
+          <p role="alert">{state.message}</p>
+          <button className="secondary" onClick={() => { opening.current = null; setState({ kind: "checking" }); setAttempt(n => n + 1); }}>Försök igen</button>
+        </>}
+        {state.kind === "web" && <>
+          <h2>Androidversionen</h2>
           <p>Det lokala pilotpaketet är tekniskt validerat.</p>
-          <dl>
-            <div><dt>Koncept</dt><dd>{pilot.concepts}</dd></div>
-            <div><dt>Frågor</dt><dd>{pilot.questions}</dd></div>
-            <div><dt>Innehållsversion</dt><dd>{pilot.contentVersion}</dd></div>
-          </dl>
-          {sqlite && <p>Android SQLite {sqlite}: transaktionskontroll i minnet godkänd.</p>}
-          {sqliteFailed && <p role="alert">Androids SQLite-kontroll misslyckades.</p>}
-          <p>Studiepass och beständig historik kopplas in i nästa utvecklingsmoment.</p>
+          <dl className="study-stats"><div><dt>Koncept</dt><dd>{state.concepts}</dd></div>
+            <div><dt>Frågor</dt><dd>{state.questions}</dd></div>
+            <div><dt>Innehållsversion</dt><dd>{state.version}</dd></div></dl>
+          <p>Beständig studielagring kräver Androidversionen. Webbversionen tillkommer senare.</p>
         </>}
       </section>
-      <footer>{Capacitor.getPlatform() === "android" ? "Android" : "Webb"} · Bygggrund 3A</footer>
-    </main>
-  );
+    </>}
+    <footer>Institut de la Patate · Utvecklingsversion 3B</footer>
+  </main>;
 }
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing app root");
-createRoot(root).render(<StrictMode><App /></StrictMode>);
+createRoot(root).render(<StrictMode><App/></StrictMode>);

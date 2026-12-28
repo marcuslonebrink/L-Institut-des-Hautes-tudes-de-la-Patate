@@ -1,4 +1,4 @@
-# Bygggrund för Android (3A)
+# Bygggrund för Android (3A–3B)
 
 ## Fastlagd första byggkombination
 
@@ -13,7 +13,7 @@
 | Android Gradle Plugin / Gradle | 8.13.0 / 8.14.3 |
 | Android SDK | min 24, compile/target 36; Build-Tools 35.0.0 (AGP:s val) och 36.0.0 (verifieringsverktyg) |
 | Paket-ID | `se.institutpatate.app`, lokalt utvecklingsval |
-| Appversion | `0.1.0-dev.0`, versionCode 1 (endast utvecklingsskal) |
+| Appversion | `0.1.0-dev.1`, versionCode 2 (vertikal utvecklingsversion) |
 | SQLite | Androids inbyggda SQLite via egen liten Capacitor-Java-brygga; inget extra SQLite-plugin |
 
 Npm-beroenden har exakta direkta versioner och innehållsintegritet/transitiva versioner i `package-lock.json`. Gradle-wrappern anger distributionens SHA-256; wrapper-JAR kontrollerades mot den officiella checksumman. Versionsriktningen 8.x och API 36 följer [Capacitor 8:s Android-dokumentation](https://capacitorjs.com/docs/v8/android/setting-target-sdk). Använd [SDK Manager](https://developer.android.com/tools/sdkmanager) för Android SDK; installera **JDK**, inte endast JRE. Appen bygger mot minSdk 24, men kräver dessutom modern, uppdaterad system-WebView (Vite-target Chrome 111; faktisk äldsta stödda WebView ska enhetstestas). Det är inte ett löfte om fungerande app på alla Android 7-enheter.
@@ -41,14 +41,25 @@ På Windows körs `gradlew.bat` från `android/`. Linux kan behöva Playwrights 
 
 Androids `app/src/main/assets/public`, Capacitors genererade konfigurationsfiler, `dist`, Gradle-buildmappar och APK-filer skapas lokalt vid build/sync och ska inte versionshanteras. Under 3A kördes bygget med officiella SDK-/JDK-paket och temporär truststore för utvecklingsmiljöns förinstallerade proxy-CA; TLS-verifiering var på. Ingen proxykonfiguration, certifikatfil, SDK, JDK eller lokal nyckel ska ligga i repositoryt.
 
-## Det avgränsade skalet
+## Det avgränsade skalet (3A) och studiecykeln (3B)
 
 Appen startar React-vyn med Institutets färger och öppnar det bundlade pilotpaketet med ordinarie releasevalidator och lokala bildbytes. UI visar teknisk godkännandestatus endast efter lyckad validering. Felaktig bild eller paket stoppar aktivering. Bundlingen importerar inte fixturepaket, Node SQLite-adapter eller externa nätbilder. Nativeprojektet har egen enkel P-monogramikon (legacy- och adaptive-resurser) och skoggrön splash, inte Capacitors standardsymbol. Visuell acceptans av Androidikonen och systemfält på riktig enhet återstår.
 
-Ännu finns inget klickbart låtsasstudiepass, ingen testdata i användardatabas och ingen påstådd fungerande beständig lagring. Debug-APK:n är en intern byggartefakt, inte en användarversion; ingen APK publiceras före faktisk installation och godkända releasegrindar. Androidmanifestet har avstängd appbackup och cleartext, inget Firebase-/Google Services-beroende eller onödig FileProvider. Capacitors Internet-behörighet finns kvar för WebView-kompatibilitet; appen gör inga externa anrop i produktionspaketets testade startflöde. Detta är inte ett påstående om nätverksisolering på alla enheter.
+3B kopplar in riktig fri träning och frivillig kunskapskontroll. Den ordinarie appen innehåller ingen testbrygga, testdata i användardatabas, alternativ webblagring eller skenbart fungerande studiepass utan native SQLite. Enhetsverifiering av beständigheten återstår. Debug-APK:n är en intern byggartefakt, inte en användarversion; ingen APK publiceras före faktisk installation och godkända releasegrindar. Androidmanifestet har avstängd appbackup och cleartext, inget Firebase-/Google Services-beroende eller onödig FileProvider. Capacitors Internet-behörighet finns kvar för WebView-kompatibilitet; appen gör inga externa anrop i produktionspaketets testade startflöde. Detta är inte ett påstående om nätverksisolering på alla enheter.
 
-## SQLite-plan
+## SQLite-integration
 
 3A introducerar ett **diagnostiskt minnesprov**, `PatateSQLiteProbe`: native `SQLiteDatabase.create(null)`, en commit med syntetisk rad, en avsiktlig rollback och kontroll av resultatet. Bryggan returnerar endast SQLite-version om kontrollen lyckas. Den har ingen åtkomst till study events och skapar ingen beständig fil. Instrumenterade tester för paket-ID och SQLite-provet kompileras. De har inte körts på emulator/enhet i 3A.
 
-3B implementerar den riktiga `StudyEventStore`-adaptern enligt [transaktionskontraktet](RUNTIME-STORAGE-v1.md) med en atomär native-metod per append. Skicka inte BEGIN/INSERT/COMMIT som separata JS-anrop. Använd appprivat databas, unika presentation/event-ID:n, scope och logghuvud-CAS i samma native-transaktion. Kontrollera fel och bevara historik; återanvänd de syntetiska scenarierna från Node-referensen. Androids äldre SQLite-versioner kan sakna STRICT-tabeller; implementera kompatibla CHECK-/unika constraints och explicit validering i stället för att anta Node SQLite 3.54.1. Verifiera transaktioner, omstart, offline, timeout, återhämtning och kompatibilitet på Android innan distribution.
+3B implementerade den riktiga `StudyEventStore`-adaptern enligt [transaktionskontraktet](RUNTIME-STORAGE-v1.md) med en atomär native-metod per append. Skicka inte BEGIN/INSERT/COMMIT som separata JS-anrop. Använd appprivat databas, unika presentation/event-ID:n, scope och logghuvud-CAS i samma native-transaktion. Kontrollera fel och bevara historik; återanvänd de syntetiska scenarierna från Node-referensen. Androids äldre SQLite-versioner kan sakna STRICT-tabeller; implementera kompatibla CHECK-/unika constraints och explicit validering i stället för att anta Node SQLite 3.54.1. Verifiera transaktioner, omstart, offline, timeout, återhämtning och kompatibilitet på Android innan distribution.
+
+Den implementerade bryggan `PatateStudyStore` och `StudyDatabase` skapar databasen `patate-study-v1.db` i appens privata databaskatalog. Endast scope, konsekvent huvud/snapshot och atomär append exponeras; inga generella SQL-anrop. Källfilerna finns i `android/app/src/main/java/se/institutpatate/app/`. Instrumenterade syntetiska tester i `android/app/src/androidTest/` täcker även konkurrerande skrivningar, rollback, saknad/skadad databas och återöppning. Totalt elva Androidtestfall är kompilerade, inte körda här.
+
+När emulator eller Androidenhet finns tillgänglig körs de på Android:
+```bash
+adb devices -l
+cd android
+./gradlew --no-daemon :app:connectedDebugAndroidTest
+```
+
+Därefter ska appen installeras och studier faktiskt köras offline samt efter processavslut och omstart. Ingen distributions- eller uppdateringssigneringsnyckel är beslutad ännu. Se [3B-verifieringen](VALIDATION-STAGE-3B.md).
