@@ -60,3 +60,8 @@ Stabila externa ID:n ska vara språkoberoende. Revisionsnummer ändras vid sak- 
 - Kontroll av saknade eller cykliska förkunskaper; dubbletter som varningssignal.
 - Inga opublicerade utkast, omarkerade säkerhetsråd eller olösta rättigheter i releasepaket.
 - Testfixtures för giltiga och ogiltiga paket; sanningshalt, tydlighet och bildprecision kräver mänsklig/redaktionell granskning utöver automatiken.
+
+
+## Transaktionell referenslagring (2E)
+
+Se [RUNTIME-STORAGE-v1.md](RUNTIME-STORAGE-v1.md). Beständig Node SQLite-referens med versionsbundet scope, unika presentationer och events och atomär jämförelse av logghuvud vid append. Projektion, inklusive fördröjda första svar, rekonstrueras ur samma review-eventformat. Android-/webbadapter, uppdatering av aktivt innehållsscope och export/återställning behöver separata verifierade implementationer.

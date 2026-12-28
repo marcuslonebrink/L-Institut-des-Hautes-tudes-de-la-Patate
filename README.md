@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 2D: innehållskontrakt, validator, fristående studie-/repetitionsmotor och första pilotbanken (20 koncept, 62 frågor, 16 källor och två originalillustrationer) implementerade och tekniskt testade. Obegränsat studiepass är standard, med extraövning när andra frågor inte är valbara. Pilotens AI-redaktionella granskning behöver kompletteras med oberoende sakgranskning före installerbar release. Långtidssimulering med 13 profiler (två omgångar à 49 682 svar, totalt 99 364) har påvisat och avhjälpt en rekursiv återinlärningsslinga. Begränsningar i oberoende evidens, överföring och lång historik är dokumenterade. Ingen installerbar version finns ännu. Nästa moment är 2E: samlad kvalitets- och beslutspunkt. Visuell acceptans av förstudien kvarstår.
+Etapp 2E: domänkärnan och pilotbanken (20 koncept, 62 frågor, 16 källor och två originalillustrationer) är tekniskt validerade. Obegränsad fri träning kvarstår, med frivillig fördröjd kunskapskontroll på tidigare obesvarade varianter. Träningsresultat skiljs från bankstatus och faktisk evidens; ingen verifierad praktisk kompetens påstås. Appnära runtime och verkliga SQLite-transaktioner har testats med Node 24, inklusive avbruten sparning, omstart och samtidiga skrivningar. Androidadapter, verktygskedja, typkontroll och oberoende sakgranskning återstår. Ingen installerbar version finns ännu. Nästa moment: 3A, verifierad Android- och bygggrund. Visuell acceptans av förstudien kvarstår.
 
 ## Dokumentation
 
@@ -23,6 +23,8 @@ Etapp 2D: innehållskontrakt, validator, fristående studie-/repetitionsmotor oc
 - [Pilotbank och redaktionell metod](docs/PILOT-CONTENT.md)
 - [Verifiering av etapp 2C](docs/VALIDATION-STAGE-2C.md)
 - [Verifiering av etapp 2D](docs/VALIDATION-STAGE-2D.md)
+- [Verifiering av etapp 2E](docs/VALIDATION-STAGE-2E.md)
+- [Runtime och transaktionskontrakt](docs/RUNTIME-STORAGE-v1.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)
 - [Designsystem](docs/DESIGN.md)
 - [Tekniska beslut](docs/DECISIONS.md)
@@ -42,10 +44,11 @@ npm run study:demo
 npm run study:benchmark
 npm run study:simulate -- --out simulation-result.json
 npm run study:api-benchmark
+npm run study:runtime-benchmark
 node core/content/validate-cli.ts --mode release path/to/pack.json
 ```
 
-Fixturepaketet är syntetiskt och får aldrig ingå i produktionsinnehåll. Motorn är en ren deterministisk baslinje; det faktiska [pilotpaketet](content/packs/gastronomy-core/pack.json) är separat. Simuleringen använder samma reducer med en intern inkrementell replaycursor, men appens säkra plan-/svarsväg med beständig lagringsadapter och Androidskal tillkommer i följande etapper.
+Fixturepaketet är syntetiskt och får aldrig ingå i produktionsinnehåll. Motorn är en ren deterministisk baslinje; det faktiska [pilotpaketet](content/packs/gastronomy-core/pack.json) är separat. Simuleringen och den appnära runtimen använder samma reducer. En Node SQLite-referensadapter verifierar beständig lagring; Android/webb behöver var sin kompatibla adapter.
 
 ## Integritet och rättigheter
 

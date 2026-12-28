@@ -24,7 +24,7 @@ function validateEventShape(e:ReviewEvent){
 }
 
 function initConcept(catalog:Catalog,conceptId:string):ConceptProjection{
-  return {conceptId,conceptRevision:catalog.concepts.get(conceptId)!.revision,classification:"new",reason:"unseen",introduced:false,firstEventId:null,firstSessionId:null,lastEvent:null,lastCurrentEvent:null,lastErrorEvent:null,totalAttempts:0,currentAttempts:0,currentErrors:0,revisionInvalidatedEvidence:false,evidence:[]};
+  return {conceptId,conceptRevision:catalog.concepts.get(conceptId)!.revision,classification:"new",reason:"unseen",introduced:false,firstEventId:null,firstSessionId:null,lastEvent:null,lastCurrentEvent:null,lastErrorEvent:null,totalAttempts:0,currentAttempts:0,currentErrors:0,revisionInvalidatedEvidence:false,evidence:[],novelChecks:{attempted:0,correct:0,latest:null}};
 }
 function classify(c:ConceptProjection){
   if(!c.introduced){c.classification="new";c.reason="unseen";return;}
@@ -80,6 +80,7 @@ export function createStudyReplayCursor(catalog:Catalog){
     eventCount++;
     schedules.set(key,after);
     const current=!!q&&!!c&&e.questionRevision===q.revision&&e.conceptRevision===c.revision;
+    const firstAnswer=!!q&&qs[q.questionId].totalAttempts===0;
     if(q){
       const state=qs[q.questionId];state.totalAttempts++;
       if(current){state.status="scheduled";state.schedule=after;}
@@ -91,6 +92,14 @@ export function createStudyReplayCursor(catalog:Catalog){
     if(!state.introduced){state.introduced=true;state.firstEventId=e.eventId;state.firstSessionId=e.sessionId;}
     state.lastEvent=e;
     if(!current){state.revisionInvalidatedEvidence=true;classify(state);return;}
+    // First recorded answer to this ID, after prior current-revision study.
+    // Time is measured at offer, so dwelling on an item cannot manufacture delay.
+    // A prior unrecorded preview cannot be ruled out; this is not a blind test.
+    if(firstAnswer&&state.lastCurrentEvent&&prior&&e.logicalStudyDay!==prior.logicalStudyDay&&e.presentedAtMs-prior.answeredAtMs>=DAY_MS){
+      state.novelChecks.attempted++;
+      if(e.correct)state.novelChecks.correct++;
+      state.novelChecks.latest={questionId:e.questionId,answeredAtMs:e.answeredAtMs,correct:e.correct};
+    }
     state.currentAttempts++;
     state.lastCurrentEvent=e;
     if(!e.correct){

@@ -71,3 +71,10 @@ Baslinjeurvalet kunde fastna vid nästan ständiga fel: efter tre introducerade 
 2D:s inkrementella cursor delar reducer med full replay och används för den syntetiska simulatorn. Den är inte ett nytt produktionsgränssnitt som kringgår planrevalidering eller lagringstransaktion; en säker snabb väg för verklig app, transaktion och återuppbyggnad måste avgränsas i 2E/3. Androidprestanda ännu omätt.
 
 Välj inte mer tillåtande kunskapsgräns endast därför att en perfekt intensiv simulerad profil saknar fördröjd oberoende evidens. Separera träningsmängd, klassificering i frågebank och eventuell oberoende kontroll. Frågememorerarprofilen är ett konkret motexempel mot att tolka "befäst" som praktisk kunskap. 2E ska ta beslut om pedagogiskt ärlig visning och eventuell separat kontrollbank, med bibehållna obegränsade studier. Se [2D-verifieringen](VALIDATION-STAGE-2D.md).
+
+
+## ADR-010 – Ärlig kontroll och transaktionell runtime (2E)
+
+Behåll historiska scheman och urvalsordningen för fri träning. Namnge befäst som bankklassificering, separat från räknade första fördröjda svar och frivillig kontroll på tidigare obesvarade varianter. Reservera inte frågor från den lilla pilotbanken; säg tydligt att kontroll saknas när banken är uttömd. Det är inte en blind oberoende examination. Behovet av separat ny kontrollbank för pedagogisk validering kvarstår. Urvalsversion `patate-selection-2e`; sparformat oförändrat.
+
+Välj det validerande, serialiserade runtime-API:t och adapterkontraktet i [RUNTIME-STORAGE-v1.md](RUNTIME-STORAGE-v1.md). En diskbaserad Node SQLite-referens visar transaktion och återöppning, inte mobilkompatibilitet. Androidadapter/test och strikt bygg-/typkontroll är nästa steg. Dokumentera den avgränsade 2E-grinden i [VALIDATION-STAGE-2E.md](VALIDATION-STAGE-2E.md).

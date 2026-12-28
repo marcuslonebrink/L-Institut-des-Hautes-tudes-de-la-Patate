@@ -1,6 +1,6 @@
 # Projektfärdplan
 
-L'Institut des Hautes Études de la Patate · revision 0.4 · 2026-12-28
+L'Institut des Hautes Études de la Patate · revision 0.5 · 2026-12-28
 
 Målet är en seriös utbildning i praktisk gastronomi och matkultur, med en återhållsamt humoristisk akademiidentitet. Android först, webb på sikt. Appen och innehållet är på svenska med gastronomiska originaltermer.
 
@@ -24,6 +24,13 @@ Arbetet utförs i mindre verifierbara moment. Vid varje övergång ska resultat,
 - **2B – Studie-/repetitionsmotor (genomfört):** rena funktioner, lagringsoberoende API, deterministiska tester inklusive missade dagar och fellärda koncept; se [verifiering](VALIDATION-STAGE-2B.md).
 - **2C – Pilotinnehåll (genomfört på prototypnivå):** 20 koncept, 62 frågor, 16 källor och två originalillustrationer. Obegränsat studiepass och kontroll av pilotpaketet; [verifiering](VALIDATION-STAGE-2C.md). AI-redaktionell granskning, oberoende sakkunniggranskning kvarstår.
 - **2D – Simulering (genomfört):** 13 syntetiska profiler, 49 682 svar per omgång, två omgångar. Återinlärningsslinga korrigerad; evidensgränser, förfallskö och prestanda kartlagda. Se [2D-verifiering](VALIDATION-STAGE-2D.md).
-- **2E – Beslutspunkt:** verifiera datakontrakt, motor och pilot tillsammans. Avgör hur fri träning, oberoende kunskapskontroll och ärliga statusetiketter skiljs åt; säkerställ säker snabb väg för plan/svar med återuppbyggbar historik och transaktionskontrakt. Redovisa sakgranskning och bygg-/typkontroll som återstår. Gå inte till Androidskalet innan grunden är stabil.
+- **2E – Beslutspunkt (genomfört på prototypnivå):** frivillig fördröjd kontroll, separat status och kontrollnämnare, säker appnära runtime och transaktionskontrakt med Node SQLite-referens. Samlad [2E-verifiering](VALIDATION-STAGE-2E.md). Fri träning är oförändrad. Kvarstående externa godkännanden nedan.
 
-Nästa konkreta moment: 2E.
+## Etapp 3: Android 0.1
+
+- **3A – Bygggrund:** kontrollera tillgänglig Android/CI-miljö, välj kompatibla och låsta React-/Capacitor-/SQLite-beroenden och verifiera strikt TypeScript- och produktionsbygge. Ingen APK kallas verifierad före faktiskt bygge.
+- **3B – Vertikal studiecykel:** koppla verklig pilotbank, validering, runtime och Androidadapter; först säker skrivning, sedan feedback; visa frivillig kontroll, förfall och fria studier enligt 2E.
+- **3C – Enhet och innehåll:** beständighet i flygplansläge, appavslut och omstart, dubbla händelser och avbruten sparning, bilder, TalkBack och visuell acceptans. Oberoende sakgranskning (särskilt säkerhetskritiska frågor) och licensbeslut innan distribution.
+- **3D – Verifierad första test-APK:** reproducerbar byggkedja och installera uppdatering med bibehållen historik. Ge en tydligt märkt testversion först efter godkända kontroller. Migration vid nytt innehåll kräver separat verifiering.
+
+Nästa konkreta moment: 3A. 2E ger tekniskt klartecken att påbörja bygggrund, inte att publicera en färdig app.

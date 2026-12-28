@@ -40,7 +40,7 @@ Inget dagstak, passmål eller nykonceptstak är förvalt. När förfallna och no
 - **Nytt:** inget självständigt svar.
 - **Under inlärning:** tidig eller begränsad evidens.
 - **Behöver övas:** aktuell felrespons, otillräcklig variation eller annan uppföljningssignal.
-- **Befäst (i frågebanken):** uppfyller i modellen kriterierna ovan; status kan ändras efter ny observation. Observera att 2D:s syntetiska frågememorerare klarade 95,6 % av tidigare sedda frågor men 28,6 % av första osedda uppföljningsvarianterna och ändå slutade med 14/20 befästa koncept enligt modellen. Etiketten får därför inte tolkas som verifierad praktisk kompetens. Utvärdera en blind kontrollvariant som hålls utanför träningen eller en separat kontrollbank i 2E; ingen ny bedömningsregel har införts i 2D.
+- **Befäst (i frågebanken):** uppfyller i modellen kriterierna ovan; status kan ändras efter ny observation. Observera att 2D:s syntetiska frågememorerare klarade 95,6 % av tidigare sedda frågor men 28,6 % av första osedda uppföljningsvarianterna och ändå slutade med 14/20 befästa koncept enligt modellen. Etiketten får därför inte tolkas som verifierad praktisk kompetens. 2E gör etiketten viktigare genom att skilja den från faktisk kontrollstatistik; se nedan.
 
 Indikatorer för enskilda områden måste visa hur många koncept som faktiskt har studerats. Kunskapsnivå får inte definieras av antalet klick eller avklarade frågor.
 
@@ -57,3 +57,12 @@ Behåll rå review-historik, versionsnummer och ett abstrakt scheduler-gränssni
 - Syntetiska profiler: stabil kunskap, ofta fel, periodvis osäker, frånvaro i flera veckor, nya koncept efter stor kö.
 - Kvalitativ pilot: pröva ny variant, fördröjd uppföljning och praktiska uppgifter som inte är ordagrant lika frågan. Ge möjlighet till återkoppling på felaktig eller tvetydig fråga.
 - Ett senare fälttest kan uppskatta faktisk retention, missklassificering efter gissningar och upplevd studiebörda. En simulerad profil bevisar inte en människas inlärning.
+
+
+## Frivillig kunskapskontroll (2E)
+
+Fri träning förblir obegränsad. En separat kontroll kan väljas när ett aktuellt koncept tidigare har besvarats och minst 24 verkliga timmar gått sedan senaste registrerade svaret på konceptet samt studiedagen har ändrats. Kontrollen väljer endast fråge-ID:n som aldrig har besvarats. Efter ett svar behövs nytt tidsavstånd för nästa kontroll på samma koncept. Den korta spärren i fria träningspass är inte en kvot.
+
+Visa **Befäst i frågebanken**, antal svar och förfall separat från **Första fördröjda svar: x av y korrekta**. Den sista kvantiteten räknas vid replay på aktuella revisioner och omfattar också kvalificerande fria träningssvar: första registrerade svar på fråge-ID:t, efter tidigare aktuell konceptexponering och ≥24 h räknat vid presentation, inte efter att användaren väntat på svarsskärmen. Fel räknas också. Visa antal observationer; 0/0 är frånvaro av observation, inte 0 % skicklighet. Kontroller får ändra schemat precis som övriga svar.
+
+Kontrollen har ingen reserverad bank i 2E: tidigare visning utan svar registreras inte, alla varianter är öppna för fri träning och kan ta slut. Inget osäkert resultat ersätts med en uppfunnen kontrollfråga; visa om det finns frågor att kontrollera senare eller om fler obesvarade varianter saknas. Detta minskar en mätförväxling men varken mäter praktisk kompetens eller utgör ett blint transferprov. En uppsättning nya, oberoende sak- och pedagogiskt granskade kontrollvarianter och verklig validering mot tillämpning är ett senare innehållsarbete.

@@ -4,3 +4,7 @@ export * from "./catalog.ts";
 export * from "./schedule.ts";
 export { presentationId, projectStudy, summarizeStudy } from "./ledger.ts";
 export { STUDY_SELECTION_VERSION, DEFAULT_STUDY_SETTINGS, planNextQuestion, submitAnswer } from "./session.ts";
+export { KNOWLEDGE_CHECK_SETTINGS } from "./session.ts";
+export { describeStudyProgress, controlAvailability } from "./progress.ts";
+export * from "./store.ts";
+export { openStudyRuntime } from "./runtime.ts";

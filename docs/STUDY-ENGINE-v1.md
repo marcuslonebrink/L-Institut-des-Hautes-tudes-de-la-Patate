@@ -1,6 +1,6 @@
 # Repetitions- och studiemotor v1
 
-Etapp 2B–2D · 2026-12-28 · Schemat och evidensmodellen `patate-baseline-1`, urvalsregler `patate-selection-2d`
+Etapp 2B–2E · 2026-12-28 · Schemat och evidensmodellen `patate-baseline-1`, urvalsregler `patate-selection-2e`
 
 Detta är en transparent, deterministisk baslinje för fyralternativsfrågor. Intervall och kunskapskriterier är ingen kalibrerad modell av mänskligt minne och inga utlovade retentionstal. Den forskningsmässiga motiveringen finns i [LEARNING.md](LEARNING.md). Den verkliga pedagogiska effekten måste undersökas senare.
 
@@ -43,7 +43,7 @@ Frågeschema och konceptklassificering hålls åtskilda. En fråga kan vara för
 | Nytt | Inga tidigare svar på konceptet (inte ens en gammal version). |
 | Under inlärning | Någon observation men ännu otillräcklig oberoende evidens. |
 | Behöver övas | Senaste kunskapsbedömning har nedgraderats av fel, eller äldre evidens är inaktuell efter ändring/pensionering. |
-| Befäst | Minst två olika aktuella fråge-ID:n med kvalificerande korrekta observationer på minst två studiedagar. Den senaste kvalificerande observationen måste vara fördröjd och oberoende enligt nedan. |
+| Befäst i frågebanken | Minst två olika aktuella fråge-ID:n med kvalificerande korrekta observationer på minst två studiedagar. Den senaste kvalificerande observationen måste vara fördröjd och oberoende enligt nedan. |
 
 - Den första rätta observationen får vara ett startbevis. En senare rätt observation kvalificerar sig bara om minst 24 riktiga timmar (UTC-elapsed) gått sedan föregående exponering för **konceptet** och studiedagen skiljer sig. Detta skyddar mot direkt facitminne, upprepade klick och midnatt/zonbyten. En kort återinlärningsrepetition är träning, inte ett nytt oberoende bevis.
 - Behåll senaste kvalificerade observation per distinkt fråge-ID. Frågor i exempelvis teori och tillämpning prioriteras som olika varianter där det finns sådana. Motorn kan inte själv avgöra om två språkligt olika frågor verkligen prövar olika hypoteser – detta kräver redaktionell granskning.
@@ -119,4 +119,9 @@ Kärnan återspelar hela eventloggen vid planering/svar för enkel deterministis
 
 2D har genomfört två reproducerbara omgångar mot pilot och större syntetisk fixture. En intern replaycursor återanvänder exakt samma reducer och validering i simulationsvägen; snapshot är en isolerad kopia och korrupt append avvisas innan cursortillståndet ändras. Den ordinarie publika API-vägen kör fortfarande full replay och exakt planrevalidering. Detta är inte en persistent checkpoint, transaktionsadapter eller färdig snabb produktions-API-väg. Se [2D-verifiering](VALIDATION-STAGE-2D.md) för mätningar.
 
-Ingen faktisk användardata, SQLite-transaktion, backup, frontend eller Androidintegration ingår. Intensivstudier under 24-timmarsavstånd kan fördröja/frånhålla oberoende kontroll även vid perfekta svar; fråga-memorering kan ge status befäst i banken utan överföring till ny variant. Syntetisk funktionstestning är inte ett bevis för minnesretention eller praktisk gastronomisk skicklighet. 2E ska särskilt besluta hur appen visar dessa skillnader.
+Ingen faktisk användardata, backup eller Androidintegration ingår. SQLite-transaktioner ingår i 2E:s Node-referensadapter, inte i den rena 2B-funktionen. Intensivstudier under 24-timmarsavstånd kan fördröja/frånhålla oberoende kontroll även vid perfekta svar; fråga-memorering kan ge status befäst i banken utan överföring till ny variant. Syntetisk funktionstestning är inte ett bevis för minnesretention eller praktisk gastronomisk skicklighet. 2E skiljer bankstatus från fördröjda första svar och tillgängliga kontroller.
+
+
+## Appnära väg (2E)
+
+Använd [runtime- och lagringskontraktet](RUNTIME-STORAGE-v1.md) för faktisk studiehistorik. `KNOWLEDGE_CHECK_SETTINGS` väljer frivilliga tidigare obesvarade varianter med minst 24 timmars avstånd och annan lokal studiedag; när inga finns returneras `no-control-questions` och eventuell nästa kontrolltid. Standardläget och repetitionsschemat är oförändrade. `describeStudyProgress` skiljer bankstatus från första fördröjda svar (även fria svar som kvalificerar sig) och från tillgänglighet. Råevents och schema-ID är oförändrade; det nya projektionstillståndet härleds vid replay. Inga nya reserverade kontrollfrågor ingår.

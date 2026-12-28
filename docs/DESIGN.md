@@ -32,3 +32,8 @@ Se [study-prototype.html](../design/study-prototype.html). Prototypen visar star
 - Testa lång svensk frågetext, stora systemtypsnitt och små skärmar.
 - Använd semantiska formulärelement och tydliga val; TalkBack och tangentbordsnavigering testas i riktiga appskalet.
 - Använd inte nätbilder för illustration av frågor; bundla godkända bildfiler och rättighetsmetadata.
+
+
+## Status och kontroll (2E)
+
+Startvyn prioriterar **Fortsätt träna** utan dagkvot och gör **Kunskapskontroll** till ett separat frivilligt val. Visa "Inga obesvarade kontrollvarianter" när banken inte har flera sådana, eller nästa möjliga kontrolltid när tillgänglighet bara beror på tidsavstånd. Inga påhittade kontrollresultat, spärrar mot fri träning eller obestyrkta kompetensprocent. I Mina studier ska "Befäst i frågebanken", antal svar, förfall och "Första fördröjda svar: x av y korrekta" hållas isär; vid y=0 visa att observationer saknas. Skapa tydlig sparstatus och behåll svar för säker retry vid osäker commit. Den uppdaterade HTML-demon har endast ett separat, uttryckligen märkt kontrollexempel och ingen verklig historik.

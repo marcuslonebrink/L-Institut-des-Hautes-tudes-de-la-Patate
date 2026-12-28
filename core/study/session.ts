@@ -1,16 +1,18 @@
 import { canonical } from "../content/schema-validator.ts";
 import { asciiCompare, assertLogicalDay, DAY_MS, requireTime, validEntityId, validId } from "./clock.ts";
 import { presentationId, projectStudy, summarizeStudy } from "./ledger.ts";
+import { controlAvailability } from "./progress.ts";
 import { advanceSchedule, RECOVERY_MS } from "./schedule.ts";
 import { STUDY_MODEL_VERSION, StudyError } from "./types.ts";
 import type { AnswerInput, AnswerResult, CandidateReason, Catalog, ConceptProjection, Feedback, Presentation, ReviewEvent, SessionPlan, SessionStats, StudyProjection, StudySettings } from "./types.ts";
 import type { Question } from "../content/types.ts";
 
-export const STUDY_SELECTION_VERSION="patate-selection-2d";
+export const STUDY_SELECTION_VERSION="patate-selection-2e";
 export const DEFAULT_STUDY_SETTINGS:Readonly<StudySettings>=Object.freeze({questionLimit:null,newConceptLimit:null,continuePractice:true});
 /** Two intervening presentations from other concepts can permit a short
  * recovery variant, but never turn it into delayed mastery evidence. */
 const MIN_INTERVENING=2;
+export const KNOWLEDGE_CHECK_SETTINGS:Readonly<StudySettings>=Object.freeze({questionLimit:null,newConceptLimit:null,continuePractice:false,mode:"knowledge-check"});
 type Candidate={questionId:string;conceptId:string;reason:CandidateReason;rank:number;dueKey:number;need:number;preference:number;unmet:number};
 const REASONS={ "revision-review":0,"delayed-variant":1,"recovery-variant":1,"due":2,"new-concept":3 } as const;
 
@@ -19,9 +21,11 @@ function normalizedSettings(settings:StudySettings):StudySettings{
   if(!settings||!(q===null||(typeof q==="number"&&Number.isSafeInteger(q)&&q>=1))||
      !(n===null||(typeof n==="number"&&Number.isSafeInteger(n)&&n>=0))||
      (q!==null&&n!==null&&n>q)||
-     (settings.continuePractice!==undefined&&typeof settings.continuePractice!=="boolean"))
+     (settings.continuePractice!==undefined&&typeof settings.continuePractice!=="boolean")||
+     (settings.mode!==undefined&&settings.mode!=="practice"&&settings.mode!=="knowledge-check")||
+     (settings.mode==="knowledge-check"&&settings.continuePractice===true))
     throw new StudyError("invalid-settings","Tak måste vara positiva heltal (nya koncept kan vara 0) eller null för obegränsat.");
-  return {questionLimit:q,newConceptLimit:n,continuePractice:settings.continuePractice??(q===null&&n===null)};
+  return {questionLimit:q,newConceptLimit:n,continuePractice:settings.mode==="knowledge-check"?false:settings.continuePractice??(q===null&&n===null),...(settings.mode?{mode:settings.mode}:{})};
 }
 function sortedOptions(q:Readonly<Question>,seed:string):{optionId:string;text:string}[]{
   const options=q.options.map(o=>({optionId:o.optionId,text:o.text}));
@@ -71,7 +75,13 @@ export function nextWithProjection(catalog:Catalog,events:readonly ReviewEvent[]
   const lastQuestionExposure=new Map<string,number>();
   for(const event of events)lastQuestionExposure.set(event.questionId,event.sequence);
   const updateEarliest=(ms:number)=>{if(ms>nowMs&&(earliest===null||ms<earliest))earliest=ms;};
-  for(const concept of Object.values(projection.concepts)){
+  if(settings.mode==="knowledge-check"){
+    const available=controlAvailability(catalog,projection,nowMs,logicalStudyDay);
+    if(!available.ready.length)return stop("no-control-questions",available.nextCheckAtMs);
+    const target=available.ready[0],concept=projection.concepts[target.conceptId];
+    const id=pickVariant(catalog,[...target.questionIds],concept.lastEvent,concept)!;
+    candidates.push({questionId:id,conceptId:concept.conceptId,reason:"knowledge-check",rank:0,dueKey:target.lastAtMs,need:0,preference:0,unmet:0});
+  }else for(const concept of Object.values(projection.concepts)){
     const ids=catalog.questionIdsByConcept.get(concept.conceptId)||[];
     if(!ids.length)continue;
     const last=concept.lastEvent;
@@ -185,21 +195,21 @@ export function eventFromVerifiedOffer(catalog:Catalog,projection:StudyProjectio
   return event;
 }
 /**
- * Idempotent answer submission. Returns a new ledger + projection.
+ * @internal: validate answer against a verified matching cursor projection. Returns a prepared event, not a commit.
  * A storage adapter must commit the event using unique IDs and compare-and-swap
  * on expectedEventCount inside one transaction; this pure function alone
  * cannot arbitrate simultaneous processes.
  */
-export function submitAnswer(catalog:Catalog,events:readonly ReviewEvent[],input:AnswerInput):AnswerResult{
-  const projection=projectStudy(catalog,events),p=input?.presentation;
+export function prepareAnswer(catalog:Catalog,events:readonly ReviewEvent[],projection:StudyProjection,input:AnswerInput):Pick<AnswerResult,"status"|"event"|"feedback">{
+  const p=input?.presentation;
   if(!p||typeof p!=="object"||!validId(input.eventId)||!validEntityId(input.selectedOptionId,"option"))throw new StudyError("invalid-answer","Ogiltigt svar eller ID.");
   const byId=events.find(e=>e.eventId===input.eventId),byPresentation=events.find(e=>e.presentationId===p.presentationId);
   if(byId&&byId!==byPresentation)throw new StudyError("event-conflict","Event-ID tillhör ett annat svar.");
   if(byPresentation){
-    if(byPresentation.sessionId!==p.sessionId||byPresentation.packId!==p.packId||byPresentation.contentVersion!==p.contentVersion||byPresentation.questionId!==p.questionId||byPresentation.questionRevision!==p.questionRevision||byPresentation.conceptId!==p.conceptId||byPresentation.conceptRevision!==p.conceptRevision||byPresentation.selectedOptionId!==input.selectedOptionId)
+    if(byPresentation.sessionOrdinal!==p.sessionOrdinal||byPresentation.sequence!==p.expectedEventCount+1||byPresentation.schedulerVersion!==p.schedulerVersion||byPresentation.variantKind!==p.variantKind||byPresentation.presentedAtMs!==p.presentedAtMs||canonical(byPresentation.optionOrder)!==canonical(p.options?.map(o=>o.optionId))||byPresentation.sessionId!==p.sessionId||byPresentation.packId!==p.packId||byPresentation.contentVersion!==p.contentVersion||byPresentation.questionId!==p.questionId||byPresentation.questionRevision!==p.questionRevision||byPresentation.conceptId!==p.conceptId||byPresentation.conceptRevision!==p.conceptRevision||byPresentation.selectedOptionId!==input.selectedOptionId)
       throw new StudyError("presentation-conflict","Presentationen har redan ett annat registrerat svar.");
     const event=structuredClone(byPresentation);
-    return {status:"already-recorded",event,events,projection,feedback:feedbackFor(catalog,event)};
+    return {status:"already-recorded",event,feedback:feedbackFor(catalog,event)};
   }
   if(p.expectedEventCount!==events.length||p.packId!==catalog.packId||p.contentVersion!==catalog.contentVersion||p.schedulerVersion!==STUDY_MODEL_VERSION)throw new StudyError("stale-presentation","Presentationen är inaktuell. Hämta nästa fråga igen.");
   requireTime(input.answeredAtMs,"Svarstid");assertLogicalDay(input.logicalStudyDay,input.answeredAtMs);requireTime(p.presentedAtMs,"Presentationstid");
@@ -208,6 +218,13 @@ export function submitAnswer(catalog:Catalog,events:readonly ReviewEvent[],input
   const expected=nextWithProjection(catalog,events,projection,p.sessionId,p.presentedAtMs,p.offeredLogicalStudyDay,p.settings);
   if(expected.kind!=="question"||canonical(expected.presentation)!==canonical(p))throw new StudyError("invalid-presentation","Presentationen matchar inte den aktuella studieplanen.");
   const event=eventFromVerifiedOffer(catalog,projection,input);
-  const nextEvents=[...events,event],nextProjection=projectStudy(catalog,nextEvents);
-  return {status:"recorded",event,events:nextEvents,projection:nextProjection,feedback:feedbackFor(catalog,event)};
+  return {status:"recorded",event,feedback:feedbackFor(catalog,event)};
+}
+
+/** Reference API; complete validation/replay on every call. */
+export function submitAnswer(catalog:Catalog,events:readonly ReviewEvent[],input:AnswerInput):AnswerResult{
+  const projection=projectStudy(catalog,events),prepared=prepareAnswer(catalog,events,projection,input);
+  if(prepared.status==="already-recorded")return {...prepared,events,projection};
+  const nextEvents=[...events,prepared.event],nextProjection=projectStudy(catalog,nextEvents);
+  return {...prepared,events:nextEvents,projection:nextProjection};
 }

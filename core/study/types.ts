@@ -4,7 +4,7 @@ export const STUDY_MODEL_VERSION = "patate-baseline-1" as const;
 export type StudyPhase = "learning" | "review" | "relearning";
 export type ConceptClassification = "new" | "learning" | "needs-practice" | "mastered";
 export type ConceptReason = "unseen" | "limited-evidence" | "recent-error" | "changed-content" | "independent-delayed-evidence";
-export type StudySettings = { questionLimit: number | null; newConceptLimit: number | null; continuePractice?: boolean };
+export type StudySettings = { questionLimit: number | null; newConceptLimit: number | null; continuePractice?: boolean; mode?: "practice" | "knowledge-check" };
 export type Schedule = {
   phase: StudyPhase;
   /** 0 is relearning, 1..n are the day-based levels. */
@@ -78,6 +78,8 @@ export type ConceptProjection = {
   currentErrors: number;
   revisionInvalidatedEvidence: boolean;
   evidence: Evidence[];
+  /** Descriptive first-answer observations on delayed variants, not a competence score. */
+  novelChecks: {attempted:number;correct:number;latest:{questionId:string;answeredAtMs:number;correct:boolean}|null};
 };
 export type StudyProjection = {
   packId: string;
@@ -88,7 +90,7 @@ export type StudyProjection = {
   questions: Readonly<Record<string, QuestionProjection>>;
   concepts: Readonly<Record<string, ConceptProjection>>;
 };
-export type CandidateReason = "due" | "revision-review" | "delayed-variant" | "recovery-variant" | "new-concept" | "extra-variant" | "extra-practice";
+export type CandidateReason = "due" | "revision-review" | "delayed-variant" | "recovery-variant" | "new-concept" | "extra-variant" | "extra-practice" | "knowledge-check";
 export type Presentation = {
   presentationId: string; sessionId: string; sessionOrdinal: number; expectedEventCount: number;
   packId: string; contentVersion: string; schedulerVersion: typeof STUDY_MODEL_VERSION;
@@ -103,7 +105,7 @@ export type SessionStats = {
 };
 export type SessionPlan =
   | { kind: "question"; presentation: Presentation; stats: SessionStats }
-  | { kind: "stop"; reason: "session-limit" | "cooldown" | "new-concept-limit" | "backlog" | "nothing-due"; stats: SessionStats; nextCheckAtMs: number | null };
+  | { kind: "stop"; reason: "session-limit" | "cooldown" | "new-concept-limit" | "backlog" | "nothing-due" | "no-control-questions"; stats: SessionStats; nextCheckAtMs: number | null };
 export type AnswerInput = {
   eventId: string; presentation: Presentation; selectedOptionId: string; answeredAtMs: number; logicalStudyDay: string;
 };

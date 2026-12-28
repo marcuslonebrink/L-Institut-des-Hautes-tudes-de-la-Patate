@@ -72,9 +72,15 @@ footer{text-align:center;margin:1.6rem 0 0;color:#d4dbc9;font-size:.76rem}
 <section id="home">
  <div class="home-intro"><div class="eyebrow">Institutets studieprogram</div><h1>Välkommen till köket.</h1><p>Förstå råvarorna, behärska teknikerna och fördjupa din gastronomiska bildning.</p></div>
  <div class="panel">
-  <h2>Dagens studier</h2>
+  <h2>Fri träning</h2>
   <p>Studera i din egen takt. I den här designprototypen upprepas tre demofrågor tills du avslutar.</p>
-  <button class="primary" id="start">Börja studera</button>
+  <button class="primary" id="start">Fortsätt träna</button>
+ </div>
+ <div class="panel">
+  <h2>Kunskapskontroll</h2>
+  <p>Frivilliga fördröjda frågor som du ännu inte har besvarat. Tidigast ett dygn efter senaste svaret om konceptet; ingen ny fråga är garanterad.</p>
+  <p class="subtle">Här visas ett kontrollexempel. I appen avgör sparad historik om kontroll finns tillgänglig.</p>
+  <button class="secondary" id="control">Prova kontrollexempel</button>
  </div>
 </section>
 <section id="quiz" hidden>
@@ -106,13 +112,16 @@ const data=[
  {topic:'Köksteknik',term:'Mise en place',prompt:'Vad syftar mise en place på i ett kök?',options:['Att servera rätten i flera små portioner.','Att förbereda och ordna råvaror och redskap innan tillagningen.','Att låta färdiglagad mat svalna efter tillagningen.','Att koka en sås tills vätskan minskar.'],correct:1,rationale:'Mise en place innebär att råvaror, ingredienser och utrustning förbereds och ställs i ordning inför arbetet.'},
  {topic:'Köksteknik',term:'Réduction',prompt:'Vad innebär det att reducera en sås?',options:['Att tillsätta en större mängd vatten.','Att finfördela såsen mekaniskt.','Att låta en del av vätskan avdunsta för att koncentrera såsen.','Att sila bort alla lösta ämnen.'],correct:2,rationale:'När vätska avdunstar minskar volymen. Smaken och andra lösta ämnen kan då koncentreras.'}
 ];
+const controlExample={topic:"Kontrollexempel · Gastronomisk kemi",term:"Émulsion",prompt:"Vilken beskrivning passar en vinägrett där olja vispats ut i små droppar i vattenfasen?",options:["En emulsion.","En kristallisation.","En reduktion.","En smältning."],correct:0,rationale:"Att oljan finns som små droppar i vattenfasen är ett exempel på en emulsion; dropparna behöver inte förbli stabila."};
 const $=id=>document.getElementById(id);
-let index=0,score=0,total=0,answered=false,selection=null;
+let index=0,score=0,total=0,answered=false,selection=null,control=false;
+const question=()=>control?controlExample:data[index%data.length];
+const counter=()=>control?"Kontrollexempel · "+total+" besvarade":"Fråga "+(index+1)+" · "+total+" besvarade";
 function show(screen){for(const id of ['home','quiz','done'])$(id).hidden=id!==screen;window.scrollTo(0,0)}
 function render(){
- const q=data[index%data.length]; answered=false; selection=null;
+ const q=question(); answered=false; selection=null;
  $('topic').textContent=q.topic;$('term').textContent=q.term;$('prompt').textContent=q.prompt;
- $('counter').textContent='Fråga '+(index+1)+' · '+total+' besvarade';
+ $('counter').textContent=counter();
  $('feedback').hidden=true;$('next').hidden=true;$('submit').hidden=false;$('submit').disabled=true;
  $('choices').disabled=false;$('options').replaceChildren();
  q.options.forEach((value,i)=>{
@@ -123,24 +132,28 @@ function render(){
   label.append(radio,span);$('options').append(label);
  });
 }
-$('start').addEventListener('click',()=>{index=0;score=0;total=0;render();show('quiz')});
-$('back').addEventListener('click',()=>{
- $('score').textContent=score+' / '+total;$('summaryText').textContent='Korrekta av besvarade frågor i demopasset.';show('done');$('again').focus();
-});
+function start(isControl){control=isControl;index=0;score=0;total=0;render();show('quiz')}
+$('start').addEventListener('click',()=>start(false));
+$('control').addEventListener('click',()=>start(true));
+function finish(){
+ $('score').textContent=score+' / '+total;$('summaryText').textContent=control?'Kontrollexemplet är avslutat. Resultatet visar inte bevisad kunskap; inga fler kontrollfrågor finns i demon.':'Korrekta av besvarade frågor i demopasset.';show('done');$('again').focus();
+}
+$('back').addEventListener('click',finish);
 $('again').addEventListener('click',()=>show('home'));
 $('form').addEventListener('submit',e=>{
  e.preventDefault();if(answered||selection===null)return;
- answered=true;const q=data[index%data.length],isCorrect=selection===q.correct;
+ answered=true;const q=question(),isCorrect=selection===q.correct;
  if(isCorrect)score++;total++;
  const labels=$('options').children;labels[q.correct].classList.add('is-correct');if(!isCorrect)labels[selection].classList.add('is-wrong');
  $('choices').disabled=true;$('result').textContent=isCorrect?'Rätt svar.':'Inte riktigt.';
  $('result').classList.toggle('wrong',!isCorrect);$('rationale').textContent=q.rationale;
- $('feedback').hidden=false;$('submit').hidden=true;$('next').hidden=false;
- $('counter').textContent='Fråga '+(index+1)+' · '+total+' besvarade';
+ $('feedback').hidden=false;$('submit').hidden=true;$('next').hidden=false;$('next').textContent=control?'Avsluta kontrollexemplet':'Nästa fråga';
+ $('counter').textContent=counter();
  $('next').focus();
 });
 $('next').addEventListener('click',()=>{
  if(!answered)return;
+ if(control){finish();return;}
  index++;render();$('prompt').setAttribute('tabindex','-1');$('prompt').focus();
 });
 </script>
