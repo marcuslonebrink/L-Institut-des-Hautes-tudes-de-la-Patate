@@ -62,3 +62,12 @@ Patate-baseline-1 använder 10 min återinlärning och fasta dagintervall 1/3/7/
 ## ADR-008 – Obegränsade studier (2C)
 
 Produktbeslut: inga förvalda dags- eller passtak, inte heller för nya koncept. Förfallna frågor och pedagogiskt prioriterade varianter först; därefter nya koncept och extraövning. Två mellanliggande svar om andra koncept eller tio minuter krävs även för extraövning; svar med kort mellanrum ska inte höja konceptstatus till befäst. Valfria tak och avstängd extraövning stöds i motorn, utan krav på att en inställningsvy byggs redan i 0.1. Gamla review events bevaras; väntande, ej registrerade presentationer skapas om. Se [studie- och repetitionsmotor](STUDY-ENGINE-v1.md) och [2C-verifiering](VALIDATION-STAGE-2C.md).
+
+
+## ADR-009 – Långtidsstresstest och återhämtningsprioritet (2D)
+
+Baslinjeurvalet kunde fastna vid nästan ständiga fel: efter tre introducerade koncept prioriterades nya tidiga återhämtningsvarianter om och om igen. Korrigering: en tidigare osedd eller vid presentationen förfallen felbesvarad fråga kan utlösa en prioriterad alternativ variant; ett fel på en redan sedd ännu inte förfallen fråga får alltid schema/återkoppling men får inte rekursivt skapa sådan prioritet. Urvals-ID `patate-selection-2d` (skilt från schema/evidens-ID); ej registrerade presentationer återskapas vid byte. Ingen kvot eller begränsning av svar infördes, 24-timmarsregeln och sparformatet är oförändrade.
+
+2D:s inkrementella cursor delar reducer med full replay och används för den syntetiska simulatorn. Den är inte ett nytt produktionsgränssnitt som kringgår planrevalidering eller lagringstransaktion; en säker snabb väg för verklig app, transaktion och återuppbyggnad måste avgränsas i 2E/3. Androidprestanda ännu omätt.
+
+Välj inte mer tillåtande kunskapsgräns endast därför att en perfekt intensiv simulerad profil saknar fördröjd oberoende evidens. Separera träningsmängd, klassificering i frågebank och eventuell oberoende kontroll. Frågememorerarprofilen är ett konkret motexempel mot att tolka "befäst" som praktisk kunskap. 2E ska ta beslut om pedagogiskt ärlig visning och eventuell separat kontrollbank, med bibehållna obegränsade studier. Se [2D-verifieringen](VALIDATION-STAGE-2D.md).

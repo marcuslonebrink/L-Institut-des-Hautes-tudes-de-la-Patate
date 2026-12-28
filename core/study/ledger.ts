@@ -61,7 +61,6 @@ export function createStudyReplayCursor(catalog:Catalog){
     if(lastTime!==null&&(e.answeredAtMs<lastTime||e.presentedAtMs<lastTime))throw new StudyError("clock-rollback","Historikens klocka eller presentationsordning går bakåt.");
     if(e.questionRevision<(lastQuestionRevision.get(e.questionId)||0)||e.conceptRevision<(lastConceptRevision.get(e.conceptId)||0))historyError("Postrevisionen går bakåt inom historiken.");
 
-
     const q=catalog.questions.get(e.questionId),c=catalog.concepts.get(e.conceptId);
     if(!q&&!catalog.retiredQuestionIds.has(e.questionId))historyError("Historiken refererar till ett okänt fråge-ID.");
     if(!c&&!catalog.retiredConceptIds.has(e.conceptId))historyError("Historiken refererar till ett okänt koncept-ID.");

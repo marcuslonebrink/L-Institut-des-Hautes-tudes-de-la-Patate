@@ -13,6 +13,7 @@
     "study:demo": "node core/study/demo.ts",
     "study:benchmark": "node tests/study-benchmark.ts",
     "validate:pilot": "node core/content/validate-cli.ts --mode release content/packs/gastronomy-core/pack.json",
-    "study:simulate": "node tests/simulation/run.ts"
+    "study:simulate": "node tests/simulation/run.ts",
+    "study:api-benchmark": "node tests/study-api-benchmark.ts"
   }
 }

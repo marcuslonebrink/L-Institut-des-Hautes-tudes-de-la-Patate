@@ -1,6 +1,6 @@
 # Projektfärdplan
 
-L'Institut des Hautes Études de la Patate · revision 0.3 · 2026-12-28
+L'Institut des Hautes Études de la Patate · revision 0.4 · 2026-12-28
 
 Målet är en seriös utbildning i praktisk gastronomi och matkultur, med en återhållsamt humoristisk akademiidentitet. Android först, webb på sikt. Appen och innehållet är på svenska med gastronomiska originaltermer.
 
@@ -23,7 +23,7 @@ Arbetet utförs i mindre verifierbara moment. Vid varje övergång ska resultat,
 - **2A – Datakontrakt (genomfört):** maskinläsbart schema, ID-policy, exempeldata, validator och felhantering; se [verifiering](VALIDATION-STAGE-2A.md).
 - **2B – Studie-/repetitionsmotor (genomfört):** rena funktioner, lagringsoberoende API, deterministiska tester inklusive missade dagar och fellärda koncept; se [verifiering](VALIDATION-STAGE-2B.md).
 - **2C – Pilotinnehåll (genomfört på prototypnivå):** 20 koncept, 62 frågor, 16 källor och två originalillustrationer. Obegränsat studiepass och kontroll av pilotpaketet; [verifiering](VALIDATION-STAGE-2C.md). AI-redaktionell granskning, oberoende sakkunniggranskning kvarstår.
-- **2D – Simulering:** virtuella studier över tid, variation, undvikande av överlast, uppföljning av kunskap på ny variant; dokumenterad begränsning av modellen.
-- **2E – Beslutspunkt:** verifiera datakontrakt, motor och prototyp av innehåll tillsammans. Gå inte till Androidskalet innan grunden är stabil.
+- **2D – Simulering (genomfört):** 13 syntetiska profiler, 49 682 svar per omgång, två omgångar. Återinlärningsslinga korrigerad; evidensgränser, förfallskö och prestanda kartlagda. Se [2D-verifiering](VALIDATION-STAGE-2D.md).
+- **2E – Beslutspunkt:** verifiera datakontrakt, motor och pilot tillsammans. Avgör hur fri träning, oberoende kunskapskontroll och ärliga statusetiketter skiljs åt; säkerställ säker snabb väg för plan/svar med återuppbyggbar historik och transaktionskontrakt. Redovisa sakgranskning och bygg-/typkontroll som återstår. Gå inte till Androidskalet innan grunden är stabil.
 
-Nästa konkreta moment: 2D.
+Nästa konkreta moment: 2E.

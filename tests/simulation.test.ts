@@ -54,3 +54,15 @@ test("synthetic fixture larger bank is explicitly not release material",async()=
   for(let i=0;i<30;i++)assert.equal(a(),b());
   assert.throws(()=>makeRandom(0));
 });
+
+test("100 rapid incorrect answers do not trap the free study flow in three concepts",()=>{
+  // This burst is completed within the first ten minutes, avoiding genuine
+  // capacity saturation by due items. The old selector failed this test.
+  const profile={...profiles.find(p=>p.id==="always-wrong")!,days:1,secondsPerAnswer:5,budget:()=>100};
+  const r=simulate(cat,profile);
+  assert.equal(r.outcome.answers,100);
+  assert.equal(r.outcome.endStudiedConcepts,20);
+  assert.equal(r.outcome.endMastered,0);
+  assert.equal(r.outcome.recoveryBypass,0);
+  assert.equal(r.outcome.firstAllConceptsDay,1);
+});

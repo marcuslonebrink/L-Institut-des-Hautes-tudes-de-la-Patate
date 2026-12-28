@@ -52,6 +52,7 @@ function correctFor(profile:Profile,p:Presentation,projection:StudyProjection,we
       probability=prior? .25+.70*Math.exp(-(p.presentedAtMs-prior.answeredAtMs)/DAY_MS/(6+2*Math.min(c.totalAttempts,10))):.55;
       break;
     }
+    default:throw Error("Unsupported synthetic response model");
   }
   return random()<probability;
 }

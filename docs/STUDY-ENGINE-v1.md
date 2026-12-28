@@ -1,6 +1,6 @@
 # Repetitions- och studiemotor v1
 
-Etapp 2B–2C · 2026-12-28 · Modell-ID `patate-baseline-1`
+Etapp 2B–2D · 2026-12-28 · Schemat och evidensmodellen `patate-baseline-1`, urvalsregler `patate-selection-2d`
 
 Detta är en transparent, deterministisk baslinje för fyralternativsfrågor. Intervall och kunskapskriterier är ingen kalibrerad modell av mänskligt minne och inga utlovade retentionstal. Den forskningsmässiga motiveringen finns i [LEARNING.md](LEARNING.md). Den verkliga pedagogiska effekten måste undersökas senare.
 
@@ -60,7 +60,7 @@ Urval (med stabilt ASCII-ID-baserat tie-break):
 
 1. Förfallna frågor och frågor vars revision ändrats. Prioritera äldsta förfall, därefter behov av övning.
 2. Fördröjd, tidigare osedd variant eller återhämtningsvariant av ett redan aktuellt koncept kan få en konceptprioritet jämförbar med dess förfallna fråga, om repetitionskön inte fyller återstående platser. Därigenom kan modellen pröva ny kunskapsfråga i stället för att bara repetera ordagrant bekant fråga. Den ursprungliga frågan förblir förfallen.
-3. Fördröjd variant av känt koncept efter 24 h/ny studiedag, eller alternativ variant vid fel efter kort spärr.
+3. Fördröjd variant av känt koncept efter 24 h/ny studiedag, eller alternativ variant vid ett kvalificerande fel efter kort spärr. Ett fel får öppna prioriterad alternativ återhämtning om det skett på en tidigare osedd fråga eller en fråga som var förfallen vid presentationen. Ett fel på en tidigare sedd, ännu inte förfallen fråga ger alltid återkoppling och återinlärningsschema men öppnar inte en ny sådan prioritet. Detta förhindrar rekursiva tidiga återhämtningsslingor (2D).
 4. Nytt koncept, i mån av plats. Förkunskaper ger mjuk prioritet; inte en permanent gate som skulle låsa kursen om ett koncept bara har en fråga.
 5. Extra variant (`extra-variant`): ännu osedd fråga på tidigare introducerat koncept, med kort avståndsregel.
 6. Extraövning (`extra-practice`): tidigare sedd, inte förfallen fråga; minst nyligen sedd först (eventsekvens, även vid identiska tidsstämplar). Båda extraövningsfallen gäller bara när continuePractice är aktiverat och ingen tidigare prioritet är valbar.
@@ -85,7 +85,7 @@ En ren projektion verifierar sekvenser, identiteter, tidigare/nästa schema, opt
 
 Efter en godkänd innehållsövergång bevaras observationer för pensionerade ID:n, men dessa blir inte studiefrågor. Historik från tidigare fråge/konceptrevisioner saknar aktuell evidens; fråga med enbart gammal revision väntar på omprövning. Okända (ej aktiva/ej pensionerade) eller framtida ID:n/revisioner avvisas. Versioner får inte gå bakåt.
 
-Submission revaliderar exakt erbjuden studieplan vid presentationstiden, inte svarstiden. En senare submission till samma presentation och samma val returnerar status already-recorded utan ny händelse, oavsett dubbeltryckets extra event-ID. Ett annat val eller ett annat redan använt event-ID ger konflikt. En presentation från gammal paketversion eller med inaktuell eventCount avvisas. En tidigare registrerad retry kan fortfarande returnera tidigare event, men inte ny feedback baserad på en ändrad fråga. Vid byte från 2B till 2C ska ej registrerade gamla presentationer återskapas, eftersom normaliserade inställningar och urvalsregler ändrats. ReviewEvent-format, schemauppdatering och modell-ID är oförändrade.
+Submission revaliderar exakt erbjuden studieplan vid presentationstiden, inte svarstiden. En senare submission till samma presentation och samma val returnerar status already-recorded utan ny händelse, oavsett dubbeltryckets extra event-ID. Ett annat val eller ett annat redan använt event-ID ger konflikt. En presentation från gammal paketversion eller med inaktuell eventCount avvisas. En tidigare registrerad retry kan fortfarande returnera tidigare event, men inte ny feedback baserad på en ändrad fråga. Vid byte av urvalsregler (2B → 2C → 2D) ska ej registrerade presentationer återskapas, eftersom revalidering förutsätter aktuell urvalsregel. `STUDY_SELECTION_VERSION` identifierar urvalet separat. ReviewEvent-format, schemauppdatering, evidensmodell och modell-ID är oförändrade. Gamla registrerade observationer är fortsatt giltiga.
 
 ## 5. Integrations-API
 
@@ -117,4 +117,6 @@ Variablerna i exemplet tillhandahålls av anropande UI/lagringsskikt. Validera i
 
 Kärnan återspelar hela eventloggen vid planering/svar för enkel deterministisk verifiering. En lokal syntetisk kontroll (`npm run study:benchmark`, Node 24.24.0, ett koncept/en fråga, två omgångar à tre projektionskörningar) gav medianer ca 27–56 ms för 1 000 och 231–246 ms för 10 000 händelser. Det här är ingen mobilmätning; plan + svar kan innebära flera replay-körningar. Före mogen Androidrelease bör vi införa verifierbar inkrementell projektion/checkpoints med återuppbyggnad som sanningskälla samt mäta på faktisk målenhet.
 
-Ingen faktisk användardata, SQLite-transaktion, backup, frontend eller Androidintegration ingår. Enkla intervall, hård 24-timmarsgräns, återinlärning och obegränsade studier behöver utvärderas mot pilot och senare simuleringar. Syntetisk funktionstestning är inte ett bevis för minnesretention eller praktisk gastronomisk skicklighet.
+2D har genomfört två reproducerbara omgångar mot pilot och större syntetisk fixture. En intern replaycursor återanvänder exakt samma reducer och validering i simulationsvägen; snapshot är en isolerad kopia och korrupt append avvisas innan cursortillståndet ändras. Den ordinarie publika API-vägen kör fortfarande full replay och exakt planrevalidering. Detta är inte en persistent checkpoint, transaktionsadapter eller färdig snabb produktions-API-väg. Se [2D-verifiering](VALIDATION-STAGE-2D.md) för mätningar.
+
+Ingen faktisk användardata, SQLite-transaktion, backup, frontend eller Androidintegration ingår. Intensivstudier under 24-timmarsavstånd kan fördröja/frånhålla oberoende kontroll även vid perfekta svar; fråga-memorering kan ge status befäst i banken utan överföring till ny variant. Syntetisk funktionstestning är inte ett bevis för minnesretention eller praktisk gastronomisk skicklighet. 2E ska särskilt besluta hur appen visar dessa skillnader.

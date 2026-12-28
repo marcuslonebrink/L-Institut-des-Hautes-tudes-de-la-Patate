@@ -393,3 +393,17 @@ test("unlimited extra-practice wrong response still resets evidence and brings r
   assert.equal(result.projection.concepts[p.conceptId].classification,"needs-practice");
   assert.equal(result.projection.concepts[p.conceptId].evidence.length,0);
 });
+
+test("failed early repeat cannot recursively preempt an already-due question with a recovery variant",async()=>{
+  const cat=await largeCatalog(4,3);
+  const a=[...cat.questions.values()].filter(q=>q.conceptId==="concept.generated-00");
+  const other=[...cat.questions.values()].filter(q=>q.questionId.endsWith("-0")&&q.conceptId!=="concept.generated-00");
+  let h=observation(cat,[],a[1].questionId,A,true);
+  h=observation(cat,h,a[0].questionId,A+MIN,false);
+  h=observation(cat,h,a[1].questionId,A+11*MIN,false);
+  h=observation(cat,h,other[0].questionId,A+11*MIN+1000,true);
+  h=observation(cat,h,other[1].questionId,A+11*MIN+2000,true);
+  const p=offer(cat,h,A+11*MIN+3000,"post-early",{questionLimit:null,newConceptLimit:null});
+  assert.equal(p.questionId,a[0].questionId,"oldest due should not be displaced by third variant");
+  assert.equal(p.reason,"due");
+});

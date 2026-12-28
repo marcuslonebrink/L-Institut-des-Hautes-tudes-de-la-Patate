@@ -6,7 +6,7 @@ import { STUDY_MODEL_VERSION, StudyError } from "./types.ts";
 import type { AnswerInput, AnswerResult, CandidateReason, Catalog, ConceptProjection, Feedback, Presentation, ReviewEvent, SessionPlan, SessionStats, StudyProjection, StudySettings } from "./types.ts";
 import type { Question } from "../content/types.ts";
 
-export const STUDY_SELECTION_VERSION="patate-selection-2c";
+export const STUDY_SELECTION_VERSION="patate-selection-2d";
 export const DEFAULT_STUDY_SETTINGS:Readonly<StudySettings>=Object.freeze({questionLimit:null,newConceptLimit:null,continuePractice:true});
 /** Two intervening presentations from other concepts can permit a short
  * recovery variant, but never turn it into delayed mastery evidence. */
@@ -99,7 +99,12 @@ export function nextWithProjection(catalog:Catalog,events:readonly ReviewEvent[]
       if(schedule&&schedule.dueAtMs>nowMs)updateEarliest(Math.max(schedule.dueAtMs,shortReady?nowMs:last.answeredAtMs+RECOVERY_MS));
     }
     if(unseen.length&&!delayed)updateEarliest(Math.max(last.answeredAtMs+DAY_MS,nowMs+RECOVERY_MS));
-    const recoveryAvailable=!backlog&&!last.correct&&ids.some(id=>id!==last.questionId&&!dueIds.has(id));
+    // An unseen or genuinely due attempt may trigger an alternate recovery
+    // item. A wrong *early repeat* may reset its schedule, but may not spawn
+    // yet another preferential early repeat. Otherwise several weak concepts
+    // can cycle forever, displacing overdue and genuinely new questions.
+    const recoveryTrigger=last.previousSchedule===null||last.previousSchedule.dueAtMs<=last.presentedAtMs;
+    const recoveryAvailable=!backlog&&!last.correct&&recoveryTrigger&&ids.some(id=>id!==last.questionId&&!dueIds.has(id));
     if(!shortReady){
       if(due.length||recoveryAvailable||settings.continuePractice){
         blockedSpacing=true;updateEarliest(last.answeredAtMs+RECOVERY_MS);
@@ -120,8 +125,8 @@ export function nextWithProjection(catalog:Catalog,events:readonly ReviewEvent[]
       const id=pickVariant(catalog,[...unseen],last,concept)!;
       candidates.push({questionId:id,conceptId:concept.conceptId,reason:"delayed-variant",rank:due.length?0:1,dueKey:conceptDue,need,preference:REASONS["delayed-variant"],unmet:0});
     }
-    // A single follow-up after the latest failure; after any response to it,
-    // the latest event changes. It may be another already seen question.
+    // Alternate recovery after a qualifying failure; a failed early repeat
+    // cannot recursively reopen the priority. An unseen variant remains finite.
     if(recoveryAvailable){
       const alternatives=ids.filter(id=>id!==last.questionId&&!dueIds.has(id));
       const id=pickVariant(catalog,alternatives,last,concept);
