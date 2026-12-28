@@ -35,7 +35,7 @@ jobs:
 
   android-build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -78,3 +78,6 @@ jobs:
         run: bash ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Verify packaged local assets
         run: python3 tests/verify-android-apk.py
+      - name: Run installed app on disposable Android 35 emulator
+        timeout-minutes: 25
+        run: bash tests/android/emulator-ci.sh

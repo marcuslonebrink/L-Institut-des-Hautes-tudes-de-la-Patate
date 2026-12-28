@@ -1,0 +1,289 @@
+/**
+ * Real Android/WebView end-to-end verification for a disposable CI AVD only.
+ * CDP drives DOM controls in the actual installed app; no bridge, clock,
+ * assets, JS application code or network responses replaced. No export.
+ */
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { setTimeout as sleep } from "node:timers/promises";
+import { makeStudyCatalog, projectStudy } from "../../core/study/index.ts";
+
+const app = "se.institutpatate.app";
+const serial = process.env.ANDROID_SERIAL;
+assert.equal(process.env.GITHUB_ACTIONS, "true", "Only run in GitHub CI");
+assert.equal(process.env.RUNNER_ENVIRONMENT, "github-hosted", "Only a disposable hosted runner");
+assert.equal(process.env.PATATE_DISPOSABLE_EMULATOR, "1");
+assert.match(serial ?? "", /^emulator-[0-9]+$/);
+const adb = (...args) => execFileSync("adb", ["-s", serial, ...args], { timeout: 45_000, maxBuffer: 8 * 1024 * 1024 });
+const shell = (...args) => adb("shell", ...args).toString().trim();
+assert.equal(shell("getprop", "ro.kernel.qemu"), "1");
+assert.equal(shell("settings", "get", "global", "airplane_mode_on"), "1");
+assert.equal(shell("settings", "get", "global", "wifi_on"), "0");
+assert.equal(shell("settings", "get", "global", "mobile_data"), "0");
+
+const dir = new URL("../../content/packs/gastronomy-core/", import.meta.url);
+const pack = JSON.parse(await readFile(new URL("pack.json", dir), "utf8"));
+const catalog = await makeStudyCatalog(pack, { mode: "release", readAsset: p => readFile(new URL(p, dir)) });
+const matches = (fn, name) => {
+  if (!fn) throw new Error("Missing " + name);
+  return fn;
+};
+async function poll(action, accept, label, timeout = 30_000) {
+  const end = Date.now() + timeout;
+  let last;
+  while (Date.now() < end) {
+    try {
+      const result = await action();
+      if (accept(result)) return result;
+    } catch (e) { last = e; }
+    await sleep(120);
+  }
+  throw new Error("Timed out: " + label, last ? { cause: last } : undefined);
+}
+
+class CDP {
+  constructor(socket) {
+    this.socket = socket;
+    this.id = 0;
+    this.pending = new Map();
+    socket.addEventListener("message", e => {
+      const v = JSON.parse(e.data);
+      const req = this.pending.get(v.id);
+      if (req) {
+        this.pending.delete(v.id);
+        clearTimeout(req.timer);
+        if (v.error) req.reject(new Error("CDP rejected " + req.method));
+        else req.resolve(v.result);
+      }
+    });
+    socket.addEventListener("close", () => {
+      for (const req of this.pending.values()) {
+        clearTimeout(req.timer); req.reject(new Error("WebView disconnected"));
+      }
+      this.pending.clear();
+    });
+  }
+  static async connect(url) {
+    const ws = new WebSocket(url);
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { ws.close(); reject(new Error("CDP connect timeout")); }, 10_000);
+      ws.addEventListener("open", () => { clearTimeout(timer); resolve(); }, { once: true });
+      ws.addEventListener("error", () => { clearTimeout(timer); reject(new Error("CDP connect failed")); }, { once: true });
+    });
+    return new CDP(ws);
+  }
+  send(method, params = {}) {
+    return new Promise((resolve, reject) => {
+      const id = ++this.id;
+      const timer = setTimeout(() => { this.pending.delete(id); reject(new Error("CDP timeout: " + method)); }, 15_000);
+      this.pending.set(id, { resolve, reject, timer, method });
+      this.socket.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  async evaluate(fn, arg) {
+    const result = await this.send("Runtime.evaluate", {
+      expression: `(${fn.toString()})(${JSON.stringify(arg ?? null)})`,
+      returnByValue: true, awaitPromise: true,
+    });
+    if (result.exceptionDetails) throw new Error("WebView evaluation exception");
+    return result.result.value;
+  }
+  close() { this.socket.close(); }
+}
+
+let cdp, port;
+function detach() {
+  cdp?.close(); cdp = undefined;
+  if (port) { adb("forward", "--remove", "tcp:" + port); port = undefined; }
+}
+async function launch() {
+  shell("am", "start", "-W", "-n", app + "/.MainActivity");
+  const pid = await poll(() => shell("pidof", app), x => /^\d+$/.test(x), "app process");
+  port = adb("forward", "tcp:0", "localabstract:webview_devtools_remote_" + pid).toString().trim();
+  assert.match(port, /^\d+$/);
+  const target = await poll(async () => {
+    const res = await fetch("http://127.0.0.1:" + port + "/json/list", { signal: AbortSignal.timeout(2000) });
+    return (await res.json()).find(t => t.type === "page" && t.url.startsWith("https://localhost") && t.webSocketDebuggerUrl);
+  }, Boolean, "installed app WebView", 60_000);
+  // Only connect through the ADB-forwarded loopback port, and never an
+  // arbitrary target URL that may appear in the system's browser.
+  const endpoint = new URL(target.webSocketDebuggerUrl);
+  assert.equal(endpoint.protocol, "ws:");
+  assert.match(endpoint.pathname, /^\/devtools\/page\//);
+  cdp = await CDP.connect("ws://127.0.0.1:" + port + endpoint.pathname);
+  assert.equal(await cdp.evaluate(() => location.origin), "https://localhost");
+  assert.equal(await cdp.evaluate(() => window.Capacitor?.getPlatform()), "android");
+  assert.equal(await cdp.evaluate(() => window.Capacitor?.isPluginAvailable("PatateStudyStore")), true);
+}
+async function stop() {
+  detach();
+  shell("am", "force-stop", app);
+  // No use of pm clear or deletion at any point in the test.
+  await poll(() => {
+    try { return shell("pidof", app); } catch { return ""; }
+  }, x => x === "", "force-stopped process");
+}
+
+function state() {
+  const form = document.querySelector("form");
+  const img = document.querySelector(".question-image img");
+  const text = sel => document.querySelector(sel)?.textContent?.trim() ?? "";
+  const buttons = Array.from(document.querySelectorAll("button")).map(b => ({ text: b.textContent.trim(), enabled: !b.disabled }));
+  return {
+    prompt: text("h2.question-title"),
+    radios: form ? Array.from(form.querySelectorAll("input[type=radio]")).map(r => ({
+      text: r.closest("label")?.querySelector(".option-text")?.textContent?.trim(),
+      selected: r.checked, enabled: !r.disabled && !r.closest("fieldset")?.disabled,
+    })) : [],
+    image: img ? { alt: img.alt, loaded: img.complete && img.naturalWidth > 0 } : null,
+    description: text(".question-image figcaption"),
+    feedback: text(".feedback h3"), saved: text(".saved"),
+    rationale: document.querySelector(".feedback > p")?.textContent?.trim() ?? "",
+    summary: text(".summary-score"), count: text(".session-count"),
+    history: [...document.querySelectorAll(".study-stats > div")].find(x => x.querySelector("dt")?.textContent === "Besvarade frågor")?.querySelector("dd")?.textContent ?? null,
+    buttons, alert: text('[role="alert"]'),
+    overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > document.documentElement.clientWidth + 1,
+    secure: window.isSecureContext,
+  };
+}
+const get = () => cdp.evaluate(state);
+async function expectState(predicate, label) { return poll(get, predicate, label, 45_000); }
+async function button(name) {
+  await expectState(s => s.buttons.some(b => b.text === name && b.enabled), "enabled button " + name);
+  assert.equal(await cdp.evaluate(name => {
+    const button = [...document.querySelectorAll("button")].find(b => b.textContent.trim() === name && !b.disabled);
+    if (!button) return false;
+    button.click(); return true;
+  }, name), true);
+}
+async function home(count) {
+  const s = await expectState(x => x.history === String(count) && x.buttons.some(b => /^(Börja|Fortsätt) träna$/.test(b.text) && b.enabled), "home with " + count + " answers");
+  assert.equal(s.secure, true);
+  assert.equal(s.overflow, false);
+  assert.equal(s.alert, "");
+  return s;
+}
+async function start(count) {
+  const s = await home(count);
+  await button(s.buttons.find(b => /^(Börja|Fortsätt) träna$/.test(b.text)).text);
+}
+const images = new Set();
+async function choose(correct = true) {
+  const s = await expectState(x => x.radios.length === 4 && x.radios.every(r => r.enabled) && (!x.image || x.image.loaded), "ready question");
+  assert.equal(s.overflow, false);
+  assert.equal(s.feedback, "");
+  assert.equal(s.description, "");
+  assert.ok(s.radios.every(r => !r.selected));
+  assert.ok(s.buttons.some(b => b.text === "Bekräfta svar" && !b.enabled));
+  const q = matches(pack.questions.find(q => q.prompt === s.prompt && (
+    q.assetId ? pack.assets.find(a => a.assetId === q.assetId).neutralAltText === s.image?.alt : !s.image)), "question");
+  if (q.assetId) images.add(q.assetId);
+  const option = matches(q.options.find(o => (o.optionId === q.correctOptionId) === correct), "option");
+  assert.equal(await cdp.evaluate(text => {
+    const input = [...document.querySelectorAll("form input[type=radio]")].find(r => r.closest("label")?.querySelector(".option-text")?.textContent.trim() === text);
+    if (!input || input.disabled) return false;
+    input.click(); return true;
+  }, option.text), true);
+  await expectState(x => x.radios.some(r => r.selected && r.text === option.text) && x.buttons.some(b => b.text === "Bekräfta svar" && b.enabled), "selection");
+  return q;
+}
+async function answer(correct, duplicate = false) {
+  const q = await choose(correct);
+  if (duplicate) {
+    // Two submit events in the same JS turn; the native bridge is real.
+    await cdp.evaluate(() => { const f = document.querySelector("form"); f.requestSubmit(); f.requestSubmit(); });
+  } else await button("Bekräfta svar");
+  const s = await expectState(x => x.saved === "Svaret är sparat." && x.feedback === (correct ? "Rätt svar." : "Inte riktigt."), "confirmed feedback");
+  assert.equal(s.rationale, q.rationale);
+  if (q.assetId) {
+    assert.equal(s.description, pack.assets.find(a => a.assetId === q.assetId).postAnswerDescription);
+  }
+}
+
+async function databaseSnapshot(expected) {
+  // Called only while the brand-new test app is force-stopped. Read only the
+  // actual test ledger through run-as, in memory/temp folder; no upload.
+  const tmp = await mkdtemp(join(tmpdir(), "patate-ci-ledger-"));
+  try {
+    const file = join(tmp, "ledger.db");
+    const bytes = adb("exec-out", "run-as", app, "cat", "databases/patate-study-v1.db");
+    await writeFile(file, bytes);
+    const db = new DatabaseSync(file, { readOnly: true });
+    try {
+      assert.equal(db.prepare("PRAGMA integrity_check").get().integrity_check, "ok");
+      const rows = db.prepare("SELECT sequence,event_id,presentation_id,body FROM study_event ORDER BY sequence").all();
+      assert.equal(rows.length, expected);
+      rows.forEach((r, i) => assert.equal(r.sequence, i + 1));
+      assert.equal(new Set(rows.map(r => r.event_id)).size, expected);
+      assert.equal(new Set(rows.map(r => r.presentation_id)).size, expected);
+      const events = rows.map(r => {
+        const e = JSON.parse(r.body);
+        assert.equal(e.eventId, r.event_id); assert.equal(e.presentationId, r.presentation_id);
+        return e;
+      });
+      // Validate every real Android-created event using the same domain reducer.
+      projectStudy(catalog, events);
+      return events;
+    } finally { db.close(); }
+  } finally { await rm(tmp, { recursive: true, force: true }); }
+}
+
+try {
+  await launch();
+  await home(0);
+  await button("Starta kunskapskontroll");
+  await expectState(s => s.buttons.some(b => b.text === "Kontrollera igen" && b.enabled), "no premature control");
+  await button("Avsluta passet"); await button("Till startsidan");
+  await start(0);
+  await answer(true, true);
+  await button("Nästa fråga");
+  await answer(false);
+  await button("Nästa fråga");
+  await choose(true); // unconfirmed choice must not become a persisted event
+  await stop();
+  const prefix = await databaseSnapshot(2);
+  assert.deepEqual(prefix.map(e => e.correct), [true, false]);
+  console.log("PASS: actual Android SQLite: 2 distinct events, duplicated submit guarded, unconfirmed selection absent after force-stop.");
+
+  await launch();
+  await start(2);
+  const begin = Date.now();
+  for (let i = 0; i < 70; i++) {
+    await answer(true);
+    if (i !== 69) await button("Nästa fråga");
+  }
+  assert.equal((await get()).count, "70 besvarade frågor");
+  assert.equal(images.size, 2);
+  await button("Avsluta passet");
+  await expectState(s => s.summary === "70 / 70", "70 answer voluntary summary");
+  await button("Till startsidan");
+  await home(72);
+  await stop();
+  const after = await databaseSnapshot(72);
+  assert.deepEqual(after.slice(0, 2), prefix);
+  assert.ok(after.slice(2).every(e => e.correct));
+  console.log("PASS: 70 consecutive offline answers, both local illustrations, voluntary summary, 72 persisted events, prefix unchanged and all events replayed.");
+  console.log("70-answer UI automation elapsed ms:", Date.now() - begin);
+
+  await launch(); await home(72); await stop();
+  // Reboot the actual Android guest, not merely a WebView reload.
+  const previousBoot = shell("cat", "/proc/sys/kernel/random/boot_id");
+  assert.match(previousBoot, /^[0-9a-f-]{36}$/);
+  adb("reboot");
+  await poll(() => ({
+    boot: shell("cat", "/proc/sys/kernel/random/boot_id"),
+    done: shell("getprop", "sys.boot_completed"),
+  }), x => x.done === "1" && /^[0-9a-f-]{36}$/.test(x.boot) && x.boot !== previousBoot, "Android reboot", 180_000);
+  assert.equal(shell("settings", "get", "global", "airplane_mode_on"), "1");
+  assert.equal(shell("settings", "get", "global", "wifi_on"), "0");
+  shell("input", "keyevent", "82");
+  await launch(); await home(72); await stop();
+  assert.deepEqual(await databaseSnapshot(72), after);
+  console.log("PASS: true Android guest reboot, still offline, identical committed history.");
+} finally {
+  detach();
+}
