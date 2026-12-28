@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 3C pågår: verklig Android-emulator kör nu native testfall (11/11 godkända i första körningen). Den reviderade pilotbanken 0.1.1 har 20 koncept, 62 frågor, 19 källor och två originalillustrationer. Fråge- och källgranskning skärpte distraktorer och minskade längdbias; 127 kärntester och 12 webbläsartester godkända lokalt. Fri obegränsad träning, frivillig kunskapskontroll och appprivat native SQLite. Installerat offline-/omstartstest är implementerat; slutlig CI-körning måste verifieras. Fysisk enhets-/TalkBack-acceptans, oberoende sakgranskning, licens och uppdateringsgrind kvarstår. Ingen användar-APK har publicerats.
+Etapp 3C: automatiserad Android- och innehållsverifiering godkänd; fysisk enhetsacceptans kvarstår. Den reviderade pilotbanken 0.1.1 har 20 koncept, 62 frågor, 19 källor och två originalillustrationer. Fråge- och källgranskning skärpte distraktorer och minskade längdbias; 127 kärntester och 12 webbläsartester godkända lokalt. Fri obegränsad träning, frivillig kunskapskontroll och appprivat native SQLite. [Installerat Android-test](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52384016670) godkänt: 11/11 native testfall, 70 följdfrågor offline, 72 exakt bevarade events efter force-stop och verklig Android-omstart. Fysisk enhets-/TalkBack-acceptans, oberoende sakgranskning, licens och uppdateringsgrind kvarstår. Ingen användar-APK har publicerats.
 
 ## Dokumentation
 

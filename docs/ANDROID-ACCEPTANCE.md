@@ -4,8 +4,8 @@ Kör endast med en separat testprofil eller emulator. Använd aldrig en faktisk 
 
 | Test | Förväntat resultat / kriterium | Status |
 |---|---|---|
-| API 35 emulator: native SQLite-instrumentering | 11 testfall godkända; fil bevaras vid korruption, konkurrens och rollback | Godkänd första körning, upprepas för slutbygget |
-| API 35 emulator: installerad app | Fullt offlineflöde, 70 svar, omstart, exakt 72 events och samma historik efter omboot | CI-test konfigurerat, slutresultat avläses separat |
+| API 35 emulator: native SQLite-instrumentering | 11 testfall godkända; fil bevaras vid korruption, konkurrens och rollback | [Godkänd 11/11, pilot 0.1.1](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52384016670) |
+| API 35 emulator: installerad app | Fullt offlineflöde, 70 svar, omstart, exakt 72 events och samma historik efter omboot | [Godkänd, pilot 0.1.1](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52384016670) |
 | Fysisk telefon: start i flygplansläge | Appen öppnas utan nät; båda bilder och frågor visas; inga nätkrav | Ej körd |
 | Fysisk telefon: vanlig appväxling och force-stop | Bekräftat svar finns kvar; obekräftat radioval ger inget event | Ej körd |
 | Fysisk telefon: avbrott precis före/under/efter svar | Vid okänt sparbesked ingen optimistisk rätt/fel; samma event kan inte dubblas | Browserfelinsprutning verifierad; verkligt avbrott ej körd |
