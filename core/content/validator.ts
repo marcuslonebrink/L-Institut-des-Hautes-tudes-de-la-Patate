@@ -1,5 +1,5 @@
 import { ptr, validateStructure } from "./schema-validator.ts";
-import type { Asset, AssetReader, ContentPack, ContentValidationResult, Diagnostic, Source, ValidationMode } from "./types.ts";
+import type { Asset, AssetReader, ContentPack, ContentValidationResult, Diagnostic, Source, Topic, ValidationMode } from "./types.ts";
 
 const MAX_IMAGE_BYTES=10*1024*1024;
 type Indexed<T> = Map<string,{record:T;path:string}>;
@@ -74,7 +74,7 @@ export async function validateContentPack(input:unknown, options:{mode:Validatio
     if(record.parentTopicId&&!topics.has(record.parentTopicId))err("ref.missing",ptr(path,"parentTopicId"),"Okänt överordnat ämne.");
     const seen=new Set<string>();let current:string|undefined=id;
     while(current&&!seen.has(current)){
-      seen.add(current);const t=topics.get(current)?.record;
+      seen.add(current);const t:Topic|undefined=topics.get(current)?.record;
       if(!t)break;
       if(t.requiresSafetyReview){topicSafety.add(id);break;}
       current=t.parentTopicId;

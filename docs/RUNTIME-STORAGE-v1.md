@@ -32,7 +32,7 @@ Variablerna ovan tillhandahålls av UI-/lagringslagret. Välj olika sessioner f�
 4. `append({expected,event})` gör i **en** transaktion jämförelse av scope och logghuvud, obruten sekvens samt unika event-ID:n och presentations-ID:n; infogar exakt en rad. `committed` får returneras först efter bekräftad commit. Vid jämförelsekonflikt returneras `conflict`, utan förändring. Vid osäker sparstatus kastas fel.
 5. Ingen annan kod får ändra eller ta bort loggrader. Cache/projektion är härledd och återuppbyggs vid öppning eller ändrat logghuvud.
 
-Android ska implementera samma kontrakt och köra samma scenario- och feltester mot den valda adaptern. [Node SQLite-referensen](../core/storage/node-sqlite.ts) har transaktioner på disk med `BEGIN IMMEDIATE`, unika nycklar, `synchronous=FULL` och konsistenta lästransaktioner. Den är endast för Node 24, **inte** en Android- eller webbadapter. Inget Androidplugin har valts eller verifierats.
+Android ska implementera samma kontrakt och köra samma scenario- och feltester mot den valda adaptern. [Node SQLite-referensen](../core/storage/node-sqlite.ts) har transaktioner på disk med `BEGIN IMMEDIATE`, unika nycklar, `synchronous=FULL` och konsistenta lästransaktioner. Den är endast för Node 24, **inte** en Android- eller webbadapter. 3A valde Androids inbyggda SQLite och en egen Capacitor-Java-brygga (se [byggguide](BUILD-ANDROID.md)). Endast ett diagnostiskt minnesprov har kompilerats; den verkliga appadaptern och Androids beständighet återstår.
 
 ## Återhämtning
 

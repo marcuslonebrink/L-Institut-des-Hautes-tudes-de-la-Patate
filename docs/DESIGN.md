@@ -37,3 +37,8 @@ Se [study-prototype.html](../design/study-prototype.html). Prototypen visar star
 ## Status och kontroll (2E)
 
 Startvyn prioriterar **Fortsätt träna** utan dagkvot och gör **Kunskapskontroll** till ett separat frivilligt val. Visa "Inga obesvarade kontrollvarianter" när banken inte har flera sådana, eller nästa möjliga kontrolltid när tillgänglighet bara beror på tidsavstånd. Inga påhittade kontrollresultat, spärrar mot fri träning eller obestyrkta kompetensprocent. I Mina studier ska "Befäst i frågebanken", antal svar, förfall och "Första fördröjda svar: x av y korrekta" hållas isär; vid y=0 visa att observationer saknas. Skapa tydlig sparstatus och behåll svar för säker retry vid osäker commit. Den uppdaterade HTML-demon har endast ett separat, uttryckligen märkt kontrollexempel och ingen verklig historik.
+
+
+## Byggskal 3A
+
+React-vyn i `app/` använder samma skoggröna, elfenbensfärgade och serifbaserade identitet. Den visar en tydligt märkt utvecklingsstatus för det faktiska lokalt validerade pilotpaketet; inga skenbart fungerande studieknappar före vertikal integration. Nativeprojektet har egen enkel P-monogramikon och skoggrön splash. Startvyn har provats och inspekterats i 390 px bred Chrome-vy; Androidlayout, verklig launcherikon och tillgänglighet på enhet återstår.

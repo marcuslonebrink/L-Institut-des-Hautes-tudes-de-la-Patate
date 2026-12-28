@@ -1,0 +1,54 @@
+# Bygggrund för Android (3A)
+
+## Fastlagd första byggkombination
+
+| Del | Version/val |
+|---|---|
+| Node.js / npm (lokalt verifierade) | 24.24.0 / 11.21.3 |
+| TypeScript | 5.9.3, `strict: true`, hela core + app + tester |
+| React / React DOM | 19.3.1 |
+| Vite / React-plugin | 7.3.8 / 5.2.0 |
+| Capacitor core, Android, CLI | 8.7.2 (samma version) |
+| Java | JDK 21 (verifierad Eclipse Temurin 21.0.13.1+2; CI JDK 21-patchström) |
+| Android Gradle Plugin / Gradle | 8.13.0 / 8.14.3 |
+| Android SDK | min 24, compile/target 36; Build-Tools 35.0.0 (AGP:s val) och 36.0.0 (verifieringsverktyg) |
+| Paket-ID | `se.institutpatate.app`, lokalt utvecklingsval |
+| Appversion | `0.1.0-dev.0`, versionCode 1 (endast utvecklingsskal) |
+| SQLite | Androids inbyggda SQLite via egen liten Capacitor-Java-brygga; inget extra SQLite-plugin |
+
+Npm-beroenden har exakta direkta versioner och innehållsintegritet/transitiva versioner i `package-lock.json`. Gradle-wrappern anger distributionens SHA-256; wrapper-JAR kontrollerades mot den officiella checksumman. Versionsriktningen 8.x och API 36 följer [Capacitor 8:s Android-dokumentation](https://capacitorjs.com/docs/v8/android/setting-target-sdk). Använd [SDK Manager](https://developer.android.com/tools/sdkmanager) för Android SDK; installera **JDK**, inte endast JRE. Appen bygger mot minSdk 24, men kräver dessutom modern, uppdaterad system-WebView (Vite-target Chrome 111; faktisk äldsta stödda WebView ska enhetstestas). Det är inte ett löfte om fungerande app på alla Android 7-enheter.
+
+## Reproducera
+
+Installera Node 24, JDK 21 och Android SDK; ange `JAVA_HOME` och `ANDROID_HOME` i den lokala miljön. SDK ska ha `platforms;android-36`, `build-tools;35.0.0`, `build-tools;36.0.0` och `platform-tools`. Android Studio kan användas, men behövs inte för kommandoradsbygget.
+
+```bash
+npm ci
+npm test
+npm run validate:pilot
+npm run typecheck
+npm run build
+npx --no-install playwright install chromium --only-shell
+npm run test:bundle
+npm run android:sync
+cd android
+./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+cd ..
+python3 tests/verify-android-apk.py
+```
+
+På Windows körs `gradlew.bat` från `android/`. Linux kan behöva Playwrights webbläsarberoenden (`playwright install --with-deps chromium --only-shell`). `npm run android:debug` är en Unix-genväg till synkronisering och debugbygge. I GitHub används separata jobb för domän-/webb och Androidbyggkontroll. CI laddar **inte** upp någon APK eller signeringsnyckel; versionslåsta actions och endast läsbehörighet. Tredjepartsnotis för Capacitor-mallen finns i `android/licenses/`. Det är inte en licens för Institutets egen kod eller kunskapsbank.
+
+Androids `app/src/main/assets/public`, Capacitors genererade konfigurationsfiler, `dist`, Gradle-buildmappar och APK-filer skapas lokalt vid build/sync och ska inte versionshanteras. Under 3A kördes bygget med officiella SDK-/JDK-paket och temporär truststore för utvecklingsmiljöns förinstallerade proxy-CA; TLS-verifiering var på. Ingen proxykonfiguration, certifikatfil, SDK, JDK eller lokal nyckel ska ligga i repositoryt.
+
+## Det avgränsade skalet
+
+Appen startar React-vyn med Institutets färger och öppnar det bundlade pilotpaketet med ordinarie releasevalidator och lokala bildbytes. UI visar teknisk godkännandestatus endast efter lyckad validering. Felaktig bild eller paket stoppar aktivering. Bundlingen importerar inte fixturepaket, Node SQLite-adapter eller externa nätbilder. Nativeprojektet har egen enkel P-monogramikon (legacy- och adaptive-resurser) och skoggrön splash, inte Capacitors standardsymbol. Visuell acceptans av Androidikonen och systemfält på riktig enhet återstår.
+
+Ännu finns inget klickbart låtsasstudiepass, ingen testdata i användardatabas och ingen påstådd fungerande beständig lagring. Debug-APK:n är en intern byggartefakt, inte en användarversion; ingen APK publiceras före faktisk installation och godkända releasegrindar. Androidmanifestet har avstängd appbackup och cleartext, inget Firebase-/Google Services-beroende eller onödig FileProvider. Capacitors Internet-behörighet finns kvar för WebView-kompatibilitet; appen gör inga externa anrop i produktionspaketets testade startflöde. Detta är inte ett påstående om nätverksisolering på alla enheter.
+
+## SQLite-plan
+
+3A introducerar ett **diagnostiskt minnesprov**, `PatateSQLiteProbe`: native `SQLiteDatabase.create(null)`, en commit med syntetisk rad, en avsiktlig rollback och kontroll av resultatet. Bryggan returnerar endast SQLite-version om kontrollen lyckas. Den har ingen åtkomst till study events och skapar ingen beständig fil. Instrumenterade tester för paket-ID och SQLite-provet kompileras. De har inte körts på emulator/enhet i 3A.
+
+3B implementerar den riktiga `StudyEventStore`-adaptern enligt [transaktionskontraktet](RUNTIME-STORAGE-v1.md) med en atomär native-metod per append. Skicka inte BEGIN/INSERT/COMMIT som separata JS-anrop. Använd appprivat databas, unika presentation/event-ID:n, scope och logghuvud-CAS i samma native-transaktion. Kontrollera fel och bevara historik; återanvänd de syntetiska scenarierna från Node-referensen. Androids äldre SQLite-versioner kan sakna STRICT-tabeller; implementera kompatibla CHECK-/unika constraints och explicit validering i stället för att anta Node SQLite 3.54.1. Verifiera transaktioner, omstart, offline, timeout, återhämtning och kompatibilitet på Android innan distribution.

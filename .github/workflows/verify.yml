@@ -1,0 +1,59 @@
+name: Verify Institutet
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-and-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run validate:pilot
+      - run: npm run validate:fixture
+      - run: node design/prototype-smoke.cjs
+      - run: npx --no-install playwright install --with-deps chromium --only-shell
+      - run: npm run test:bundle
+
+  android-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" "platform-tools"
+      - run: npm run android:sync
+      - name: Compile debug APK and instrumentation tests (no upload)
+        working-directory: android
+        run: bash ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Verify packaged local assets
+        run: python3 tests/verify-android-apk.py

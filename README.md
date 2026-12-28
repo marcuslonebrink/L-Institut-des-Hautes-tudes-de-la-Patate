@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 2E: domänkärnan och pilotbanken (20 koncept, 62 frågor, 16 källor och två originalillustrationer) är tekniskt validerade. Obegränsad fri träning kvarstår, med frivillig fördröjd kunskapskontroll på tidigare obesvarade varianter. Träningsresultat skiljs från bankstatus och faktisk evidens; ingen verifierad praktisk kompetens påstås. Appnära runtime och verkliga SQLite-transaktioner har testats med Node 24, inklusive avbruten sparning, omstart och samtidiga skrivningar. Androidadapter, verktygskedja, typkontroll och oberoende sakgranskning återstår. Ingen installerbar version finns ännu. Nästa moment: 3A, verifierad Android- och bygggrund. Visuell acceptans av förstudien kvarstår.
+Etapp 3A: den verkliga Androidbygggrunden är etablerad. TypeScript/React/Vite/Capacitor-versioner låsta; strikt typkontroll, produktionsbundle, 122 domäntester och två riktiga webbläsartester godkända. En lokal debug-APK och Androidtest-APK har kompilerats och paket-/signaturkontrollerats, men inte installerats eller körts på Android. Utvecklingsskalet öppnar och verifierar den bundlade pilotbanken (20 koncept, 62 frågor, 16 källor, två originalillustrationer). Obegränsad fri träning och frivillig kunskapskontroll finns i 2E-kärnan; studiecykel och beständig Androidadapter kopplas in i nästa moment 3B. Ingen användar-APK har publicerats. Oberoende sakgranskning och enhetsgodkännande kvarstår.
 
 ## Dokumentation
 
@@ -25,6 +25,8 @@ Etapp 2E: domänkärnan och pilotbanken (20 koncept, 62 frågor, 16 källor och 
 - [Verifiering av etapp 2D](docs/VALIDATION-STAGE-2D.md)
 - [Verifiering av etapp 2E](docs/VALIDATION-STAGE-2E.md)
 - [Runtime och transaktionskontrakt](docs/RUNTIME-STORAGE-v1.md)
+- [Androidbygggrund och reproduktion](docs/BUILD-ANDROID.md)
+- [Verifiering av etapp 3A](docs/VALIDATION-STAGE-3A.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)
 - [Designsystem](docs/DESIGN.md)
 - [Tekniska beslut](docs/DECISIONS.md)
@@ -33,10 +35,13 @@ Etapp 2E: domänkärnan och pilotbanken (20 koncept, 62 frågor, 16 källor och 
 
 ## Utveckling
 
-Node.js 24+ krävs för den fristående innehållsvalidatorn och domäntesterna (inga externa npm-beroenden ännu).
+Node.js 24 och npm 11 krävs för den versionslåsta verktygskedjan. Se [Androidbyggguiden](docs/BUILD-ANDROID.md) för JDK, SDK, browser- och Androidkommandon.
 
 ```bash
+npm ci
 npm test
+npm run typecheck
+npm run build
 npm run validate:fixture
 npm run validate:pilot
 npm run test:schema

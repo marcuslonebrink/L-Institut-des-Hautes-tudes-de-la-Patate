@@ -78,3 +78,10 @@ Välj inte mer tillåtande kunskapsgräns endast därför att en perfekt intensi
 Behåll historiska scheman och urvalsordningen för fri träning. Namnge befäst som bankklassificering, separat från räknade första fördröjda svar och frivillig kontroll på tidigare obesvarade varianter. Reservera inte frågor från den lilla pilotbanken; säg tydligt att kontroll saknas när banken är uttömd. Det är inte en blind oberoende examination. Behovet av separat ny kontrollbank för pedagogisk validering kvarstår. Urvalsversion `patate-selection-2e`; sparformat oförändrat.
 
 Välj det validerande, serialiserade runtime-API:t och adapterkontraktet i [RUNTIME-STORAGE-v1.md](RUNTIME-STORAGE-v1.md). En diskbaserad Node SQLite-referens visar transaktion och återöppning, inte mobilkompatibilitet. Androidadapter/test och strikt bygg-/typkontroll är nästa steg. Dokumentera den avgränsade 2E-grinden i [VALIDATION-STAGE-2E.md](VALIDATION-STAGE-2E.md).
+
+
+## ADR-011 – Androidbygggrund och SQLite-brygga (3A)
+
+Lås kompatibla 8.7.2-versioner av Capacitor, React 19.3.1, Vite 7.3.8 och TypeScript 5.9.3 i verklig npm-lockfil. Gradle 8.14.3 och AGP 8.13.0 med JDK 21 och compileSdk/targetSdk 36, minSdk 24; modern system-WebView krävs. En riktig lokal debug-APK och test-APK har byggts. Browserbuild och full typkontroll har körts. Använd lokalt valt paket-ID `se.institutpatate.app` och versionsnamn `0.1.0-dev.0` för utvecklingsskalet; det är inte ett versionssläpp.
+
+Välj Androids OS-SQLite och en avgränsad egen Capacitor-Java-brygga framför ett generellt tredjeparts-SQLite-plugin för enklare, sammanhållen native-transaktionsgräns, ingen extra pluginlicens och inga separata JS-anrop inne i transaktionen. Det diagnostiska minnesprovet är kompilerat men inte kört på enhet. Persistensadapter och dess verifiering ingår i 3B/3C. Webb behöver en separat adapter. Se [byggguiden](BUILD-ANDROID.md) och [3A-verifieringen](VALIDATION-STAGE-3A.md). CI-workflow bygger men publicerar inte APK. Själva användarappen är ännu inte installerad/verifierad på Android.

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Institut de la Patate</string>
+    <string name="title_activity_main">Institut de la Patate</string>
+    <string name="package_name">se.institutpatate.app</string>
+    <string name="custom_url_scheme">se.institutpatate.app</string>
+</resources>

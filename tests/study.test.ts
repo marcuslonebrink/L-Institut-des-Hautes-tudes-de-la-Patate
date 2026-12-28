@@ -295,7 +295,7 @@ test("invariant sweep for many deterministic synthetic answer sequences",()=>{
     for(let i=0;i<8;i++){
       const correct=!!(mask&(1<<i));
       if(state)t=i%3===0?state.lastAnsweredAtMs+MIN:state.dueAtMs;
-      const prev=state;state=advanceSchedule(state,correct,t);
+      const prev=state as ReturnType<typeof advanceSchedule>|null;state=advanceSchedule(state,correct,t);
       assert.ok(state.dueAtMs>t);assert.ok(state.intervalMs>=RECOVERY_MS&&state.intervalMs<=180*DAY);
       assert.equal(state.reviewCount,i+1);assert.ok(state.incorrectCount<=state.reviewCount);assert.ok(state.lapses<=state.incorrectCount);
       if(!correct)assert.equal(state.level,0);
