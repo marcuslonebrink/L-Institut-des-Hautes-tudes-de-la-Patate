@@ -1,0 +1,34 @@
+# Designsystem
+
+## Karaktär
+
+En gammal fransk kokbok möter ett förnämt gastronomiskt sällskap. Elegant, lugnt, funktionellt. Namnet får vara roligt; studieinnehållet får inte bli fars.
+
+| Token | Färg | Användning |
+|---|---|---|
+| Forest | #173B32 | Huvudbakgrund, institutionell identitet |
+| Deep | #102820 | Sekundär mörk bakgrund, huvudtext på elfenben |
+| Ivory | #F3EBDD | Lässida, frågekort |
+| Gold | #BCA16B | Diskreta detaljer på mörk grund |
+| Paper | #FFF9ED | Svarskort/ytor |
+| Correct | #216446 | Korrekt status med kompletterande text |
+| Error | #9A3C39 | Felstatus med kompletterande text |
+
+Guld är accent mot mörk bakgrund; inte normal liten text på elfenben. Typografi: klassisk serif i rubriker, saklig sans-serif i fråga/svar. Systemtypsnitt i prototypen; ev. bundlade typsnitt ska ha lämplig licens. Använd 8–16 px basrytm, minst 44 CSS-px tryckyta i prototyp och verifiera Androidkrav i appen.
+
+## Huvudvyer
+
+- **Institutet:** nästa studiepass och vägen till bibliotek och Mina studier.
+- **Examination:** fråga, framdrift i session, fyra val, bekräftelseknapp, förklarande feedback och nästa fråga. Avsiktligt få samtidiga funktioner.
+- **Bibliotek:** sökbar konceptbank med ämnen, originaltermer, bild och källor.
+- **Mina studier:** transparent konceptstatus och antal förfallna repetitioner.
+- **Inställningar:** studietakt, ämnesval och datahantering.
+
+Se [study-prototype.html](../design/study-prototype.html). Prototypen visar startsidan, en exempelfråga, bekräftelse, förklarande återkoppling och nästa exempel. Navigering till bibliotek och progression är inte implementerad i denna avgränsade prototyp; ingen scheduler, verklig frågedatabas eller beständig historik finns ännu. Exempelfrågor och antal är demonstrationsdata.
+
+## Tillgänglighetskrav
+
+- Kontrast och fokus ska fungera i både mörka och elfenbensfärgade ytor; feedback får inte enbart uttryckas i färg.
+- Testa lång svensk frågetext, stora systemtypsnitt och små skärmar.
+- Använd semantiska formulärelement och tydliga val; TalkBack och tangentbordsnavigering testas i riktiga appskalet.
+- Använd inte nätbilder för illustration av frågor; bundla godkända bildfiler och rättighetsmetadata.

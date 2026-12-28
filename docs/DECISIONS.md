@@ -1,0 +1,51 @@
+# Tekniska beslut
+
+## ADR-001 – Plattform och språk (fastställt)
+
+Android först, plattformsoberoende kärna för senare webbutgåva. Svenska i gränssnitt och lärandematerial; gastronomiska originaltermer, synonymer och sökning efter dem bevaras.
+
+## ADR-002 – Teknikriktning (föreslagen och vald för förstudien)
+
+TypeScript i en ren domänkärna, React-baserat gränssnitt med webbaserad byggkedja och Capacitor som Androidskal. Motorn, innehållsvalidatorn och dataformaten är oberoende av gränssnittsramverket. Java/Kotlin används vid behov för Androidintegration. En framtida webbversion återanvänder kärna och gränssnitt, men webblagring och installation behöver egna tester.
+
+Motivering:
+- Quiz, bibliotek och statistik behöver inte en tung grafikmotor eller plattformsspecifikt rit-API.
+- En gemensam webbkompatibel UI-kod undviker en fullständig omskrivning inför webbversionen.
+- Android kan paketeras som installerbar app via [Capacitor Android](https://capacitorjs.com/docs/android). Se [officiell dokumentation om miljön](https://capacitorjs.com/docs/getting-started/environment-setup).
+- Alternativen native Kotlin/Compose och Flutter bedöms rimliga, men skulle här innebära antingen större webbanpassning eller en annan tung verktygskedja. Utvärdera igen om tekniska blockerare uppstår.
+
+Den exakta kombinationen av versionslåsta beroenden, Android minSdk/targetSdk och pluginbibliotek fastställs när första Androidbygget verifieras. Välj stabila kompatibla versioner, inga betaversioner utan motiv.
+
+## ADR-003 – Beständig lagring
+
+Lokal kunskapsbank + separata transaktionella användardata; inget serverkrav. Androidstudielagring: SQLite via ett verifierat, kompatibelt lager (plugin/licens fastställs vid implementation). Enkel Preferences-lagring kan användas för mindre inställningar, inte studiehistorik (se [Capacitor Preferences](https://capacitorjs.com/docs/apis/preferences)). Webb: separat IndexedDB-adapter med dokumenterad begränsning vad gäller webbläsarens lagringspolicy, möjlighet till export och testad återställning.
+
+Ingen känslig telemetri, inget konto och ingen molnsynkronisering i första versionen. Förstudien har inte ännu valt eller verifierat beroende för SQLite. Detta är ett avgränsat tekniskt beslut inför vertikal Androidskiva, inte bevis på fungerande lagring.
+
+## ADR-004 – Repetitionsmodell
+
+Implementera transparent deterministisk baslinje före mer komplex modell. Använd append-only review events + separat koncept- och frågetillstånd. Detaljer enligt [LEARNING.md](LEARNING.md). Om en modell senare byts, versionera och bevara historiken.
+
+## ADR-005 – Projektstruktur och byggkedja
+
+```
+docs/             Krav, pedagogik, datamodell, beslut
+design/           Designprototyper (ej produktionskod)
+content/          Versionshanterade paket; tillkommer med 2A/2C
+core/             Domän, scheduler, validering; tillkommer i etapp 2
+tests/            Domän- och acceptanstest; tillkommer i etapp 2
+app/              UI och lagringsadapter; tillkommer i etapp 3
+android/          Androidskal; tillkommer i etapp 3
+.github/workflows/ Bygg- och testautomatisering när projektbygge finns
+```
+
+Arbeta lokalt, bevara granskade förändringar i GitHub och testbara loggar. GitHub Releases reserveras för verifierade APK-versioner. Bygg inte falskt en releaseversion innan installerbart bygge har provats.
+
+Kontrollerad förstudie av arbetsmiljön: Git, Node.js, Python och Java finns. Chromium-startkommandot finns, men själva browserbinären saknas. Gradle, adb och Android SDK hittades inte vid kontroll. Därför kan vi utveckla och testa domänkärnan samt designprototypen lokalt, men Androidbygget kräver en tillgänglig Androidverktygskedja eller bekräftat fungerande CI-miljö. GitHub Actions och artefaktdistribution är ännu inte verifierade.
+
+## Öppna beslut (inte blockerande för 2A)
+
+- Exakt Androidverktygskedja, beroendeversioner och SQLite-integrationslager.
+- Licens för källkod och innehåll, separat bildrättighetspolicy. Offentligt repository innebär inte automatisk rätt till fri vidareanvändning.
+- Study spacing-parametrar och arbetsbelastning: fastställ och simulera i 2B/2D.
+- Androidsignering, säker förvaring av nycklar och uppdateringar: innan första distribuerade APK; nycklar får aldrig committas.

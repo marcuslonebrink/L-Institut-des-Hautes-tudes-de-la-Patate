@@ -1,0 +1,55 @@
+# Pedagogisk modell och repetition
+
+Revision 0.1. Krav och testbar design; inte implementerad eller validerad.
+
+## Forskningsgrund
+
+- Övning genom kunskapsåterkallning och utspridd träning har god evidens över flera studerade lärandesituationer: Dunlosky et al. (2013), [översiktsartikel](https://doi.org/10.1177/1529100612453266).
+- Butler (2010), [experimentell studie](https://pubmed.ncbi.nlm.nih.gov/20804289/), fann förbättrad retention och överföring efter upprepad testning jämfört med upprepad läsning i de undersökta uppgifterna. Detta motiverar variantfrågor; det bevisar inte appens effekt i matlagning.
+- Butler & Roediger (2008), [studie om återkoppling efter flervalsprov](https://pubmed.ncbi.nlm.nih.gov/18491500/), visar varför återkoppling krävs även för flervalsfrågor: felaktiga alternativ kan annars läras in.
+- Butler, Karpicke & Roediger (2008), [studie om låg tilltro till korrekta svar](https://pubmed.ncbi.nlm.nih.gov/18605878/), motiverar att korrekt återkoppling inte hoppas över.
+
+Forskningen är en grund för designvalen, inte evidens för att vår implementation eller en viss algoritm redan är effektiv.
+
+## Lärandets enhet: koncept
+
+Ett koncept motsvarar ett avgränsat kunskapsmål, exempelvis att känna igen och förstå en emulsion. Det har flera frågevarianter som testar olika aspekter: begrepp, mekanism, identifiering eller tillämpning. En variant är en observation av kunskapen, inte hela kunskapen.
+
+En fyralternativsfråga har en nominell chansnivå på 25 % om alternativen är lika sannolika vid slumpval. Verkliga gissningar kan vara bättre än slumpen (t.ex. genom uteslutning). Ett rätt svar efter en exponering ska därför inte betraktas som säker kunskap.
+
+## Schemaläggning v0.1: transparent baslinje
+
+Första motorn ska vara deterministisk, enkel att granska och testbar med syntetiska studier. Väljs före en mer avancerad probabilistisk algoritm. Resultatet är en heuristik, inte ett kalibrerat minnestest. Modellversion och råhistorik sparas så att scheduler kan ersättas.
+
+1. Varje fråga får individuellt repetitionstillstånd (aldrig studerad, inlärning, repetition, återinlärning), antal försök, senaste svar, intervall och nästa förfall.
+2. Separat konceptstatus aggregerar evidens från olika frågor och olika studiedagar. Ett koncept kan vara prioriterat även om en enskild variant nyligen besvarades korrekt.
+3. Felaktigt svar ska ge förklarande återkoppling, kortare nästa intervall, och om möjligt en senare alternativ variant som prövar missuppfattningen.
+4. Upprepad korrekthet efter längre tidsintervall möjliggör glesare repetition. Samsessionsträff och samma fråga räknas inte som oberoende bevis på begripen kunskap.
+5. Minst två olika självständiga varianter, över minst två studiedagar, krävs innan koncept kan klassas som befäst i baslinjen; det senast kvalificerande fördröjda testet måste vara korrekt. Ett senare fel kan återföra allt till behöver övas. Detaljer och trösklar fastställs och testas i 2B.
+6. En kort nyinlärningsrepetition kan ske senare i samma pass om kön medger det. En sådan rättning höjer inte i sig konceptet till befäst.
+7. Förfallna frågor prioriteras; sessionen undviker täta konceptdubbletter. Om repetitionskön växer, pausas eller minskas nya koncept. Appen ska tåla att användaren missar många dagar.
+8. Ingen negativ poäng, livestraff eller missvisande visning av procentsannolikhet. Svarstid kan registreras men används inte ensam i modellens v0.1.
+9. Frivillig rapport om att ett korrekt svar var en gissning kan provas senare. Version 0.1 kräver inte extra skattning per fråga; det skulle skapa friktion.
+
+## Konceptstatus (visuell etikett, inte betyg)
+
+- **Nytt:** inget självständigt svar.
+- **Under inlärning:** tidig eller begränsad evidens.
+- **Behöver övas:** aktuell felrespons, otillräcklig variation eller annan uppföljningssignal.
+- **Befäst:** uppfyller i modellen kriterierna ovan; status kan ändras efter ny observation.
+
+Indikatorer för enskilda områden måste visa hur många koncept som faktiskt har studerats. Kunskapsnivå får inte definieras av antalet klick eller avklarade frågor.
+
+## Alternativ: FSRS
+
+[Anki beskriver FSRS](https://docs.ankiweb.net/deck-options.html#fsrs) som en modell med uppskattad minnesstabilitet och schemaläggning utifrån önskad retention. Modellen är en kandidat senare, men appens fyralternativsdata och konceptkoppling skiljer sig från vanliga självskattade flashcards. Att direkt mappa rätt/fel till en FSRS-skala utan kalibrering riskerar att ge för optimistiska intervall.
+
+Behåll rå review-historik, versionsnummer och ett abstrakt scheduler-gränssnitt. Jämför först med en enkel baslinje, var noga med antaganden om gissningar och utvärdera framtida modeller mot faktiskt återkallande.
+
+## Test- och utvärderingsplan för etapp 2
+
+- Ny fråga med rätt/fel; tidsmellanrum; sena svar; flera självständiga varianter; avbrutna pass.
+- Knappdubbeltryck och event-ID; invariant att nästa förfall aldrig försvinner för aktiv fråga; ingen tyst historikförlust.
+- Syntetiska profiler: stabil kunskap, ofta fel, periodvis osäker, frånvaro i flera veckor, nya koncept efter stor kö.
+- Kvalitativ pilot: pröva ny variant, fördröjd uppföljning och praktiska uppgifter som inte är ordagrant lika frågan. Ge möjlighet till återkoppling på felaktig eller tvetydig fråga.
+- Ett senare fälttest kan uppskatta faktisk retention, missklassificering efter gissningar och upplevd studiebörda. En simulerad profil bevisar inte en människas inlärning.

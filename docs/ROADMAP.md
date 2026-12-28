@@ -1,0 +1,29 @@
+# Projektfärdplan
+
+L'Institut des Hautes Études de la Patate · revision 0.1 · 2026-12-28
+
+Målet är en seriös utbildning i praktisk gastronomi och matkultur, med en återhållsamt humoristisk akademiidentitet. Android först, webb på sikt. Appen och innehållet är på svenska med gastronomiska originaltermer.
+
+| Etapp | Leverans | Godkännandekriterium |
+|---|---|---|
+| 0 – Plan | Avgränsning, produktvision, kvalitetskrav | Godkänd produktidé |
+| 1 – Förstudie | Krav, tekniska och pedagogiska beslut, datamodell, designprototyp | Dokumenten täcker ett helt studieflöde; plattform och språk fastlagda |
+| 2 – Kunskaps- och repetitionsprototyp | Fristående testbar studie-/minnesmotor, innehållsvalidering, pilotbank (arbetsmål 20 koncept och 60–80 frågor) | Deterministiska tester, sakgranskning och fungerande simulering av flera studiemönster |
+| 3 – Android 0.1 | Installerbar APK med komplett vertikal studiecykel och beständig lokal historik | Verifierat bygge, offlinepass och bevarad historik efter omstart |
+| 4 – Alfa 0.2 | Bibliotek, sökning, progression och sammanhållet gränssnitt | Användartest av centrala flöden, tillgänglighetskontroll |
+| 5 – Innehåll 0.3 | Successiva kunskapspaket och bildbank | Varje paket validerat, källbelagt, granskat och rättighetskontrollerat |
+| 6 – Beta 0.9 | Datamigrering, export/återställning, prestanda- och enhetstest | Ingen känd blockerande bugg, testad databevaring och acceptabel användbarhet |
+| 7 – Version 1.0 | Stabil Androidrelease; dokumenterad vidareutveckling | Godkänt användartest och reproducerbart bygge |
+| 8 – Webb | Återanvänd kärna och kunskapsbank; webblagring, offlineinstallation, webbspecifika tester | Webbflöden testade separat; tydliga dataöverföringsalternativ |
+
+Arbetet utförs i mindre verifierbara moment. Vid varje övergång ska resultat, teststatus, beslut, återstående risker och nästa avgränsade moment anges. Innehåll kan produceras parallellt först efter att kunskapsformatet och validatorn stabiliserats.
+
+## Etapp 2: delmoment
+
+- **2A – Datakontrakt:** maskinläsbart schema, ID-policy, exempeldata, validator och felhantering.
+- **2B – Studie-/repetitionsmotor:** rena funktioner, lagringsoberoende API, deterministiska tester inklusive missade dagar och fellärda koncept.
+- **2C – Pilotinnehåll:** redaktionell metod, omkring 20 koncept och 60–80 förklarade frågor som granskas innan de inkluderas i appen.
+- **2D – Simulering:** virtuella studier över tid, variation, undvikande av överlast, uppföljning av kunskap på ny variant; dokumenterad begränsning av modellen.
+- **2E – Beslutspunkt:** verifiera datakontrakt, motor och prototyp av innehåll tillsammans. Gå inte till Androidskalet innan grunden är stabil.
+
+Nästa konkreta moment: 2A.

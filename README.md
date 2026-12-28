@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 1: förstudie. Ingen installerbar version finns ännu.
+Etapp 1: förstudie dokumenterad, visuell granskning kvarstår. Ingen installerbar version finns ännu. Nästa moment är 2A: datakontrakt och innehållsvalidering.
 
 ## Dokumentation
 
@@ -18,6 +18,7 @@ Etapp 1: förstudie. Ingen installerbar version finns ännu.
 - [Datamodell och innehåll](docs/DATA.md)
 - [Designsystem](docs/DESIGN.md)
 - [Tekniska beslut](docs/DECISIONS.md)
+- [Verifiering av etapp 1](docs/VALIDATION-STAGE-1.md)
 - [Visuell studieprototyp](design/study-prototype.html) (öppnas lokalt i webbläsare)
 
 Projektets källkod, tester och innehållspaket kommer att tillkomma i senare etapper.
