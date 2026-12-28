@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 3B: den vertikala studiecykeln är implementerad. Versionslåst React/Capacitor-app med verklig pilotbank (20 koncept, 62 frågor, 16 källor och två originalillustrationer), fri obegränsad träning, frivillig fördröjd kunskapskontroll och en appprivat native SQLite-adapter. Facit visas först efter bekräftad sparning; avbrutna sparbesked kan kontrolleras utan dubbla registreringar. En lokal debug-APK och Androidtest-APK har kompilerats. Faktisk installation, körning av native tester, beständighet på Android, tillgänglighetskontroll och oberoende sakgranskning kvarstår (3C). Ingen användar-APK har publicerats.
+Etapp 3C pågår: verklig Android-emulator kör nu native testfall (11/11 godkända i första körningen). Den reviderade pilotbanken 0.1.1 har 20 koncept, 62 frågor, 19 källor och två originalillustrationer. Fråge- och källgranskning skärpte distraktorer och minskade längdbias; 127 kärntester och 12 webbläsartester godkända lokalt. Fri obegränsad träning, frivillig kunskapskontroll och appprivat native SQLite. Installerat offline-/omstartstest är implementerat; slutlig CI-körning måste verifieras. Fysisk enhets-/TalkBack-acceptans, oberoende sakgranskning, licens och uppdateringsgrind kvarstår. Ingen användar-APK har publicerats.
 
 ## Dokumentation
 
@@ -28,6 +28,9 @@ Etapp 3B: den vertikala studiecykeln är implementerad. Versionslåst React/Capa
 - [Androidbygggrund och reproduktion](docs/BUILD-ANDROID.md)
 - [Verifiering av etapp 3A](docs/VALIDATION-STAGE-3A.md)
 - [Verifiering av etapp 3B](docs/VALIDATION-STAGE-3B.md)
+- [Verifiering av etapp 3C](docs/VALIDATION-STAGE-3C.md)
+- [Redaktionell kvalitetsgrind 3C](docs/PILOT-EDITORIAL-AUDIT-3C.md)
+- [Enhetsacceptans](docs/ANDROID-ACCEPTANCE.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)
 - [Designsystem](docs/DESIGN.md)
 - [Tekniska beslut](docs/DECISIONS.md)
@@ -54,7 +57,7 @@ npm run study:runtime-benchmark
 node core/content/validate-cli.ts --mode release path/to/pack.json
 ```
 
-Fixturepaketet är syntetiskt och får aldrig ingå i produktionsinnehåll. Motorn är en ren deterministisk baslinje; det faktiska [pilotpaketet](content/packs/gastronomy-core/pack.json) är separat. Simuleringen och den appnära runtimen använder samma reducer. En Node SQLite-referensadapter verifierar beständig lagring; Androidadaptern är implementerad och kompilerad; verklig enhetsverifiering återstår. Webb behöver en separat kompatibel adapter.
+Fixturepaketet är syntetiskt och får aldrig ingå i produktionsinnehåll. Motorn är en ren deterministisk baslinje; det faktiska [pilotpaketet](content/packs/gastronomy-core/pack.json) är separat. Simuleringen och den appnära runtimen använder samma reducer. En Node SQLite-referensadapter verifierar beständig lagring; Androidadaptern har körts i native instrumentering på API 35; hela installerade appflödet och fysisk enhetsverifiering återstår. Webb behöver en separat kompatibel adapter.
 
 ## Integritet och rättigheter
 

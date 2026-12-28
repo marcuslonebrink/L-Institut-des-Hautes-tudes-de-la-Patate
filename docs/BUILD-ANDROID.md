@@ -1,4 +1,4 @@
-# Bygggrund för Android (3A–3B)
+# Bygggrund för Android (3A–3C)
 
 ## Fastlagd första byggkombination
 
@@ -13,7 +13,7 @@
 | Android Gradle Plugin / Gradle | 8.13.0 / 8.14.3 |
 | Android SDK | min 24, compile/target 36; Build-Tools 35.0.0 (AGP:s val) och 36.0.0 (verifieringsverktyg) |
 | Paket-ID | `se.institutpatate.app`, lokalt utvecklingsval |
-| Appversion | `0.1.0-dev.1`, versionCode 2 (vertikal utvecklingsversion) |
+| Appversion | `0.1.0-dev.2`, versionCode 3 (reviderad pilot och 3C-testversion) |
 | SQLite | Androids inbyggda SQLite via egen liten Capacitor-Java-brygga; inget extra SQLite-plugin |
 
 Npm-beroenden har exakta direkta versioner och innehållsintegritet/transitiva versioner i `package-lock.json`. Gradle-wrappern anger distributionens SHA-256; wrapper-JAR kontrollerades mot den officiella checksumman. Versionsriktningen 8.x och API 36 följer [Capacitor 8:s Android-dokumentation](https://capacitorjs.com/docs/v8/android/setting-target-sdk). Använd [SDK Manager](https://developer.android.com/tools/sdkmanager) för Android SDK; installera **JDK**, inte endast JRE. Appen bygger mot minSdk 24, men kräver dessutom modern, uppdaterad system-WebView (Vite-target Chrome 111; faktisk äldsta stödda WebView ska enhetstestas). Det är inte ett löfte om fungerande app på alla Android 7-enheter.
@@ -63,3 +63,7 @@ cd android
 ```
 
 Därefter ska appen installeras och studier faktiskt köras offline samt efter processavslut och omstart. Ingen distributions- eller uppdateringssigneringsnyckel är beslutad ännu. Se [3B-verifieringen](VALIDATION-STAGE-3B.md).
+
+## Emulator i CI (3C)
+
+Det versionshanterade arbetsflödet installerar också officiell API 35 Google APIs x86_64-systemimage och emulator, i en isolerad GitHub-hosted runner. KVM krävs för detta jobb. 3C:s första AndroidJUnitRunner-körning gav 11/11 godkända; fullständig appcykel provas i flygplansläge med adb och debug-WebView. Se [3C-verifiering](VALIDATION-STAGE-3C.md). Observera att inga fungerande uppdateringar mellan innehållsscope 0.1.0 och 0.1.1 påstås; de tidigare APK:erna har aldrig delats.

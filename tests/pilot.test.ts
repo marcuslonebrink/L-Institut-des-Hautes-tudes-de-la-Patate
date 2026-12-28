@@ -23,7 +23,7 @@ test("pilot is actual learning content, release gate and both image hashes pass"
   assert.equal(pack.purpose,"learning");
   assert.equal(pack.concepts.length,20);
   assert.equal(pack.questions.length,62);
-  assert.equal(pack.sources.length,16);
+  assert.equal(pack.sources.length,19);
   assert.equal(pack.assets.length,2);
   for(const c of pack.concepts){
     const qs=pack.questions.filter(q=>q.conceptId===c.conceptId);
@@ -83,4 +83,23 @@ test("kötta: 120 consecutive pilot answers, all variants, no quotas or same-day
   const tomorrow=planNextQuestion(catalog,h,{sessionId:"pilot-tomorrow",nowMs:start+2*DAY_MS,logicalStudyDay:day(start+2*DAY_MS)});
   assert.equal(tomorrow.kind,"question");
   if(tomorrow.kind==="question")assert.equal(tomorrow.presentation.reason,"due");
+});
+
+test("pilot option order and response length screening remain balanced", () => {
+  // Diagnostic guard for this pilot, not a validated psychometric cutoff.
+  // An item may legitimately need a long answer; avoid a systematic cue.
+  let longest=0,shortest=0;
+  const positions=[0,0,0,0];
+  for(const q of pack.questions){
+    assert.equal(q.shuffleAllowed,true);
+    const i=q.options.findIndex(o=>o.optionId===q.correctOptionId);
+    positions[i]++;
+    const lengths=q.options.map(o=>[...o.text].length);
+    const rest=lengths.filter((_,k)=>k!==i);
+    longest+=Number(lengths[i]>Math.max(...rest));
+    shortest+=Number(lengths[i]<Math.min(...rest));
+  }
+  assert.ok(longest<=Math.ceil(pack.questions.length*.30), "too many uniquely longest correct options");
+  assert.ok(shortest<=Math.ceil(pack.questions.length*.30), "too many uniquely shortest correct options");
+  assert.ok(Math.max(...positions)-Math.min(...positions)<=2);
 });

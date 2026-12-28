@@ -1,6 +1,6 @@
 # Redaktionellt pilotpaket: gastronomiska grunder
 
-**Paket:** [pack.gastronomy-core 0.1.0](../content/packs/gastronomy-core/pack.json), daterat 2026-12-28. Svenska med gastronomiska originaltermer.
+**Paket:** [pack.gastronomy-core 0.1.1](../content/packs/gastronomy-core/pack.json), daterat 2026-12-28. Svenska med gastronomiska originaltermer.
 
 ## Urval
 
@@ -19,7 +19,7 @@
 ## Redaktionell arbetsgång
 
 1. Välj ett tydligt, avgränsat lärandemål. Håll isär liknande begrepp (exempelvis Maillard och karamellisering; reduktion och roux).
-2. Välj relevanta, identifierbara källor. I detta paket finns 16: kulinariska utbildningsmaterial, offentliga utbildningsmaterial, universitet/förlängningsverksamhet, fackkällor och Japans jordbruksministerium. För varje post sparas källa, titel, utgivare, avsnitt, URL och granskningsdatum.
+2. Välj relevanta, identifierbara källor. Ursprungspaketet hade 16; 0.1.1 har 19: kulinariska utbildningsmaterial, offentliga utbildningsmaterial, universitet/förlängningsverksamhet, fackkällor och Japans jordbruksministerium. För varje post sparas källa, titel, utgivare, avsnitt, URL och granskningsdatum.
 3. Skriv begreppsförklaring och frågor på svenska självständigt; använd originaltermer utan att kopiera löpande text från källmaterialet. Undvik tveksamt exakta mått, branschvariationer som framställs som universella, och ogrundade historiska påståenden. En källa kan vara relevant på ett avsnitt men felaktig eller förenklad på andra; MAFF:s washoku-häfte används för dashi-ingredienser, inte dess smakklassificering.
 4. Frågefamilj: vad är det, när/vilket val passar, hur/varför fungerar det? Fyra rimligt jämförbara alternativ; ett försvarbart facit inom angivna villkor. Frågan ska inte kräva ordagrann återgivning av föregående fråga. Förklaring efter svar ska tydliggöra begreppsgränsen. Undvik ledtrådar via alternativens fasta ordning; alla frågor tillåter blandning. Vissa distraktorer är enklare än önskat: svårighetsgrad behöver pilottestas, inte bara bedömas intuitivt.
 5. Kontrollera alla referenser, facit, svenska formuleringar, originaltermer, illustrationer, alternativtexter och fysiska bildfiler. Kör schema- och releasevalidator samt anslut faktisk pilotbank till studiemotorn.
@@ -38,3 +38,7 @@ npm run validate:pilot
 npm run test:schema
 npm test
 ```
+
+## Redaktionell komplettering 3C
+
+[Granskning 0.1.1](PILOT-EDITORIAL-AUDIT-3C.md) går igenom alla 62 frågor, stärker och korrigerar källa/metadata, balanserar alternativ, och dokumenterar kvarstående externa godkännanden. Det ursprungliga 0.1.0-paketet finns i Git-historiken.

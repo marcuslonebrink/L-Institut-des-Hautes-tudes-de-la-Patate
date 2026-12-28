@@ -23,7 +23,6 @@ const shell = (...args) => adb("shell", ...args).toString().trim();
 assert.equal(shell("getprop", "ro.kernel.qemu"), "1");
 assert.equal(shell("settings", "get", "global", "airplane_mode_on"), "1");
 assert.equal(shell("settings", "get", "global", "wifi_on"), "0");
-assert.equal(shell("settings", "get", "global", "mobile_data"), "0");
 
 const dir = new URL("../../content/packs/gastronomy-core/", import.meta.url);
 const pack = JSON.parse(await readFile(new URL("pack.json", dir), "utf8"));
@@ -43,6 +42,15 @@ async function poll(action, accept, label, timeout = 30_000) {
     await sleep(120);
   }
   throw new Error("Timed out: " + label, last ? { cause: last } : undefined);
+}
+async function verifyOffline() {
+  // mobile_data is a remembered preference, not the current radio state;
+  // Android may leave it set while airplane mode disconnects cellular.
+  await poll(() => ({
+    airplane: shell("settings", "get", "global", "airplane_mode_on"),
+    wifi: shell("settings", "get", "global", "wifi_on"),
+    defaultNetwork: shell("dumpsys", "connectivity").match(/Active default network:\s*(\S+)/i)?.[1]?.toLowerCase(),
+  }), x => x.airplane === "1" && x.wifi === "0" && ["none", "null"].includes(x.defaultNetwork), "no active Android default network", 45_000);
 }
 
 class CDP {
@@ -116,8 +124,8 @@ async function launch() {
   assert.match(endpoint.pathname, /^\/devtools\/page\//);
   cdp = await CDP.connect("ws://127.0.0.1:" + port + endpoint.pathname);
   assert.equal(await cdp.evaluate(() => location.origin), "https://localhost");
-  assert.equal(await cdp.evaluate(() => window.Capacitor?.getPlatform()), "android");
-  assert.equal(await cdp.evaluate(() => window.Capacitor?.isPluginAvailable("PatateStudyStore")), true);
+  await poll(() => cdp.evaluate(() => window.Capacitor?.getPlatform?.()), v => v === "android", "native platform");
+  await poll(() => cdp.evaluate(() => window.Capacitor?.isPluginAvailable?.("PatateStudyStore")), v => v === true, "native study plugin");
 }
 async function stop() {
   detach();
@@ -233,6 +241,7 @@ async function databaseSnapshot(expected) {
 }
 
 try {
+  await verifyOffline();
   await launch();
   await home(0);
   await button("Starta kunskapskontroll");
@@ -278,8 +287,7 @@ try {
     boot: shell("cat", "/proc/sys/kernel/random/boot_id"),
     done: shell("getprop", "sys.boot_completed"),
   }), x => x.done === "1" && /^[0-9a-f-]{36}$/.test(x.boot) && x.boot !== previousBoot, "Android reboot", 180_000);
-  assert.equal(shell("settings", "get", "global", "airplane_mode_on"), "1");
-  assert.equal(shell("settings", "get", "global", "wifi_on"), "0");
+  await verifyOffline();
   shell("input", "keyevent", "82");
   await launch(); await home(72); await stop();
   assert.deepEqual(await databaseSnapshot(72), after);

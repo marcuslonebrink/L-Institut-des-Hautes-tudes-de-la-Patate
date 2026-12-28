@@ -63,4 +63,4 @@ Utanför första versionen: receptgenerator, social funktionalitet, inloggning, 
 
 ## Ej liktydigt med godkänt
 
-Designprototypen är inte en fungerande app. Frågor i prototypen är demonstrationsmaterial. Inlärningseffekt och Androidinstallation är ännu inte verifierade. Beständig sparning har testats mot Node SQLite-referensen och appens produktionsbundle. Androidadaptern är implementerad och kompilerad men native beständighet, installation och Androidspecifika tester är ännu inte körda.
+Designprototypen är inte en fungerande app. Frågor i prototypen är demonstrationsmaterial. Inlärningseffekt och fysisk Androidacceptans är ännu inte verifierade. Beständig sparning har testats mot Node SQLite-referensen och appens produktionsbundle. Androidadaptern har körts i native SQLite-test på API 35 (11/11 godkända i första körningen). Full installerad appcykel och fysisk enhet återstår att godkänna; se 3C-verifieringen.

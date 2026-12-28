@@ -299,3 +299,35 @@ test("scope failure fails closed, no synthetic empty ledger or start action", as
   await expect(page.getByRole("button", { name: /^(Börja|Fortsätt) träna$/ })).toHaveCount(0);
   expect((await native.rows()).length).toBe(1);
 });
+
+test("keyboard and narrow viewport: four semantic options, text enlarged 200%, no horizontal clipping", async ({ page, native }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await home(page, 0);
+  // DOM text-size stress, not an actual Android accessibility setting.
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  const noOverflow = async () => {
+    await expect.poll(() => page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) <= document.documentElement.clientWidth + 1)).toBe(true);
+  };
+  await noOverflow();
+  await start(page);
+  await noOverflow();
+  await expect(page.locator("h2.question-title")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("form").getByRole("radio").first()).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(page.locator("form").getByRole("radio").first()).toBeChecked();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("form").getByRole("radio").nth(1)).toBeChecked();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Bekräfta svar" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Svaret är sparat.", { exact: true })).toBeVisible();
+  await expect(page.locator(".feedback h3")).toBeFocused();
+  await noOverflow();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Nästa fråga" })).toBeFocused();
+  expect((await native.rows()).length).toBe(1);
+  await page.getByRole("button", { name: "Avsluta passet" }).click();
+  await expect(page.getByRole("heading", { name: "Passet är avslutat." })).toBeVisible();
+  await noOverflow();
+});

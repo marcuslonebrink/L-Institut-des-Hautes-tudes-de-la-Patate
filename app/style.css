@@ -75,3 +75,10 @@ figcaption { font-size: .85rem; color: #52665a; margin-top: .4rem; }
 .stats-panel h2 { font-size: 1.4rem; }
 @media (max-width: 350px) { main { padding-left: .75rem; padding-right: .75rem; } .panel { padding: 1rem; } .brand { font-size: .95rem; } .session-bar { gap: .3rem; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* A narrow viewport at doubled text size must remain vertically scrollable. */
+h1, h2, .brand, .session-mode, .session-count, dt, button { overflow-wrap: anywhere; }
+button { min-width: 0; max-width: 100%; }
+.session-bar { flex-wrap: wrap; }
+.study-stats > div { flex-wrap: wrap; }
+.study-stats dt, .study-stats dd { min-width: 0; max-width: 100%; }

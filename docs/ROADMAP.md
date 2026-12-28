@@ -1,6 +1,6 @@
 # Projektfärdplan
 
-L'Institut des Hautes Études de la Patate · revision 0.7 · 2026-12-28
+L'Institut des Hautes Études de la Patate · revision 0.8 · 2026-12-28
 
 Målet är en seriös utbildning i praktisk gastronomi och matkultur, med en återhållsamt humoristisk akademiidentitet. Android först, webb på sikt. Appen och innehållet är på svenska med gastronomiska originaltermer.
 
@@ -30,7 +30,7 @@ Arbetet utförs i mindre verifierbara moment. Vid varje övergång ska resultat,
 
 - **3A – Bygggrund (genomfört på byggnivå):** låst React/Vite/TypeScript/Capacitor, strikt typkontroll, verkligt webbläsartest och lyckad lokal Android debugkompilering inklusive Androidtest-APK. Egen native SQLite-brygga vald, diagnostiskt minnesprov kompilerat (ej kört på Android). Se [3A-verifiering](VALIDATION-STAGE-3A.md) och [byggguide](BUILD-ANDROID.md). Ingen distribuerad APK eller verifierad Androidruntime.
 - **3B – Vertikal studiecykel (genomfört på implementations- och byggnivå):** riktig pilotbank, validerad runtime och appprivat Android-SQLite; först sparning, sedan feedback; fri träning, frivillig kontroll, förfall och passresultat. Native adapter och instrumenterade tester kompilerade. Se [3B-verifieringen](VALIDATION-STAGE-3B.md).
-- **3C – Enhet och innehåll:** beständighet i flygplansläge, appavslut och omstart, dubbla händelser och avbruten sparning, bilder, TalkBack och visuell acceptans. Oberoende sakgranskning (särskilt säkerhetskritiska frågor) och licensbeslut innan distribution.
+- **3C – Enhet och innehåll (pågår):** verklig API 35-emulator, native testfall godkända i första körningen, installerat offline-/omstartstest implementerat. Redaktionell omgranskning av alla 62 frågor, pilot 0.1.1; [3C-verifiering](VALIDATION-STAGE-3C.md), [innehållsrevision](PILOT-EDITORIAL-AUDIT-3C.md) och [enhetsacceptans](ANDROID-ACCEPTANCE.md). Fullständig installerad UI-körning, fysisk Android/TalkBack, oberoende sakgranskning och licens kvarstår.
 - **3D – Verifierad första test-APK:** reproducerbar byggkedja och installera uppdatering med bibehållen historik. Ge en tydligt märkt testversion först efter godkända kontroller. Migration vid nytt innehåll kräver separat verifiering.
 
-Nästa konkreta moment: 3C – faktisk Androidkörning, enhetsacceptans och innehållsgrind. 3B verifierar integration i browser med testbrygga och lokal byggkedja, inte körning av Androidadapter eller en användarrelease.
+Nästa konkreta moment: invänta och verifiera 3C:s installerade flöde, genomför fysisk enhetsacceptans, därefter 3D. Ingen publicerad användarrelease.
