@@ -1,6 +1,6 @@
 # Pedagogisk modell och repetition
 
-Revision 0.2. Pedagogisk modell; en första baslinje är implementerad och tekniskt testad i 2B. Se [exakta motorregler](STUDY-ENGINE-v1.md) och [verifiering](VALIDATION-STAGE-2B.md). Inlärningseffekten är ännu inte validerad.
+Revision 0.3. Pedagogisk modell; en första baslinje är implementerad och tekniskt testad i 2B. Se [exakta motorregler](STUDY-ENGINE-v1.md) och [verifiering](VALIDATION-STAGE-2B.md). Inlärningseffekten är ännu inte validerad.
 
 ## Forskningsgrund
 
@@ -27,9 +27,13 @@ Första motorn ska vara deterministisk, enkel att granska och testbar med syntet
 4. Upprepad korrekthet efter längre tidsintervall möjliggör glesare repetition. Samsessionsträff och samma fråga räknas inte som oberoende bevis på begripen kunskap.
 5. Minst två olika självständiga varianter, över minst två studiedagar, krävs innan koncept kan klassas som befäst i baslinjen; det senast kvalificerande fördröjda testet måste vara korrekt. Ett senare fel kan återföra allt till behöver övas. 2B har fastställt en första tröskel: minst 24 verkliga timmar sedan föregående konceptexponering för kvalificerande fördröjd observation; nytt fel nollställer aktuell oberoende evidens.
 6. En kort nyinlärningsrepetition kan ske senare i samma pass om kön medger det. En sådan rättning höjer inte i sig konceptet till befäst.
-7. Förfallna frågor prioriteras; sessionen undviker täta konceptdubbletter. Om repetitionskön växer, pausas eller minskas nya koncept. Appen ska tåla att användaren missar många dagar.
+7. Förfallna frågor prioriteras; sessionen undviker täta konceptdubbletter. I obegränsat läge studeras förfallna frågor före nya koncept; frivilligt begränsade pass kan prioritera bort nya koncept när kön fyller passet. Appen ska tåla att användaren missar många dagar.
 8. Ingen negativ poäng, livestraff eller missvisande visning av procentsannolikhet. Svarstid kan registreras men används inte ensam i modellens v0.1.
 9. Frivillig rapport om att ett korrekt svar var en gissning kan provas senare. Version 0.1 kräver inte extra skattning per fråga; det skulle skapa friktion.
+
+## Studera så länge du vill
+
+Inget dagstak, passmål eller nykonceptstak är förvalt. När förfallna och normala uppföljningsfrågor samt nya koncept inte är valbara får användaren fortsätta med extra varianter och sedan tidigare sedda frågor. Den korta spärren mellan konceptexponeringar gäller även vid extraövning. Ett rätt svar på en extraövning före förfall kan inte höja frågans repetitionsnivå; en ny variant samma dag skapar inte ett nytt oberoende konceptbevis. Ett fel är fortsatt relevant evidens och schemat reagerar. Intensivstudier kan bygga upp en större framtida repetitionskö och täta exponeringar nära förfall kan fördröja oberoende bekräftelse; visa därför kön och kunskapsstatus separat från antalet svar.
 
 ## Konceptstatus (visuell etikett, inte betyg)
 

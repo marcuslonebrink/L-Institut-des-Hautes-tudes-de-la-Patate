@@ -1,6 +1,6 @@
 # Kunskapsbank, innehåll och datamodell
 
-Revision 0.3 · Maskinläsbart innehållskontrakt färdigt i 2A, studieprojektion implementerad i 2B. Se [CONTENT-CONTRACT-v1.md](CONTENT-CONTRACT-v1.md) för det faktiska v1-formatet, valideringslägen och ID-policy. Se [STUDY-ENGINE-v1.md](STUDY-ENGINE-v1.md) för tillstånds- och reviewkontrakt. Importlagring är fortfarande design.
+Revision 0.4 · Maskinläsbart innehållskontrakt färdigt i 2A, studieprojektion implementerad i 2B. Se [CONTENT-CONTRACT-v1.md](CONTENT-CONTRACT-v1.md) för det faktiska v1-formatet, valideringslägen och ID-policy. Se [STUDY-ENGINE-v1.md](STUDY-ENGINE-v1.md) för tillstånds- och reviewkontrakt. Importlagring är fortfarande design.
 
 ## Första kursplanen
 
@@ -14,7 +14,7 @@ Revision 0.3 · Maskinläsbart innehållskontrakt färdigt i 2A, studieprojektio
 | Matkultur | Begrepp, regional historia, centrala kulinariska traditioner och deras sammanhang. |
 | Hygien | Förvaring och livsmedelshantering utifrån aktuella auktoritativa källor. |
 
-Ämnesetiketter och originaltermer möjliggör att användaren söker och prioriterar delar av kursplanen. Den fullständiga databasen ska omfatta både vegetabiliska och animaliska råvaror.
+Ämnesetiketter och originaltermer möjliggör att användaren söker och prioriterar delar av kursplanen. Den fullständiga databasen ska omfatta både vegetabiliska och animaliska råvaror. Första pilotpaketet omfattar 20 koncept och 62 frågor; se [redaktionell metod](PILOT-CONTENT.md).
 
 ## Logisk modell
 
@@ -30,7 +30,7 @@ Revision 0.3 · Maskinläsbart innehållskontrakt färdigt i 2A, studieprojektio
 | ReviewEvent | unikt eventId, sequence, presentationId, sessionId/sessionOrdinal, packId, contentVersion, schedulerVersion, questionId/revision, conceptId/revision, variantKind, optionOrder, selectedOptionId, correct, presentedAtMs/answeredAtMs (UTC), logicalStudyDay, previousSchedule/nextSchedule. |
 | QuestionProjection / Schedule | questionId, conceptId, revisioner, status, totalAttempts, schema: phase, level, intervalMs, dueAtMs, lastAnsweredAtMs, lastOutcome, reviewCount, incorrectCount, lapses. |
 | ConceptProjection | conceptId, conceptRevision, classification, reason, introduced, firstEventId, firstSessionId, senaste händelser och fel, räknare, revisionssignal och kvalificerade evidensobservationer. |
-| StudySettings | questionLimit, newConceptLimit (ämnesval och språkstyrning tillkommer i appskiktet). |
+| StudySettings | questionLimit och newConceptLimit: null betyder obegränsat (förvalt); continuePractice (förvalt true i obegränsat läge). Ämnesval och språkstyrning tillkommer i appskiktet. |
 
 Stabila externa ID:n ska vara språkoberoende. Revisionsnummer ändras vid sak- eller pedagogiska ändringar; en ny fråga med ändrat kunskapsmål behöver nytt ID. Rätt svar lagras som alternativets ID, aldrig skärmpositionen.
 

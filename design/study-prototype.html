@@ -37,15 +37,7 @@ button:focus-visible,input:focus-visible+span{outline:3px solid #9a6f2b;outline-
 .primary:not(:disabled):hover{background:#244a3c}
 .secondary{display:inline-flex;color:var(--forest);background:transparent;border:1px solid var(--line);margin-top:.8rem;width:100%;justify-content:center}
 .back{background:none;color:var(--ivory);border:1px solid #658275;font-size:.9rem;margin-bottom:1rem;padding:.45rem .8rem;min-height:44px}
-.rules{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
-.rule{border-top:1px solid var(--line);padding-top:.75rem}
-.rule strong{display:block;font:1.6rem/1.1 var(--serif);margin-bottom:.3rem}
-.rule span{font-size:.82rem;color:var(--muted)}
 .progress-wrap{display:flex;align-items:center;gap:.85rem;margin-bottom:1.2rem}
-.progress-wrap progress{height:5px;width:100%;appearance:none;border:0;border-radius:10px;background:#32564a;overflow:hidden}
-progress::-webkit-progress-bar{background:#32564a;border-radius:10px}
-progress::-webkit-progress-value{background:var(--gold);border-radius:10px}
-progress::-moz-progress-bar{background:var(--gold);border-radius:10px}
 .progress-wrap span{font-size:.78rem;color:#efe9dd;flex:none;font-variant-numeric:tabular-nums}
 fieldset{padding:0;margin:1.2rem 0 0;border:0;min-width:0}
 legend{font-size:.83rem;color:var(--muted);margin:0 0 .45rem;padding:0}
@@ -81,14 +73,13 @@ footer{text-align:center;margin:1.6rem 0 0;color:#d4dbc9;font-size:.76rem}
  <div class="home-intro"><div class="eyebrow">Institutets studieprogram</div><h1>Välkommen till köket.</h1><p>Förstå råvarorna, behärska teknikerna och fördjupa din gastronomiska bildning.</p></div>
  <div class="panel">
   <h2>Dagens studier</h2>
-  <p>Prova det planerade studieflödet med tre exempel.</p>
-  <div class="rules"><div class="rule"><strong>3</strong><span>Demofrågor</span></div><div class="rule"><strong>3–5 min</strong><span>Ungefärlig lästid</span></div></div>
+  <p>Studera i din egen takt. I den här designprototypen upprepas tre demofrågor tills du avslutar.</p>
   <button class="primary" id="start">Börja studera</button>
  </div>
 </section>
 <section id="quiz" hidden>
- <button class="back" id="back">Till startsidan</button>
- <div class="progress-wrap"><progress id="progress" max="3" value="0" aria-label="Besvarade demofrågor"></progress><span id="counter"></span></div>
+ <button class="back" id="back">Avsluta passet</button>
+ <div class="progress-wrap"><span id="counter"></span></div>
  <div class="panel">
   <div class="topicline"><strong id="topic"></strong><span id="term"></span></div>
   <h2 id="prompt"></h2>
@@ -116,12 +107,12 @@ const data=[
  {topic:'Köksteknik',term:'Réduction',prompt:'Vad innebär det att reducera en sås?',options:['Att tillsätta en större mängd vatten.','Att finfördela såsen mekaniskt.','Att låta en del av vätskan avdunsta för att koncentrera såsen.','Att sila bort alla lösta ämnen.'],correct:2,rationale:'När vätska avdunstar minskar volymen. Smaken och andra lösta ämnen kan då koncentreras.'}
 ];
 const $=id=>document.getElementById(id);
-let index=0,score=0,answered=false,selection=null;
+let index=0,score=0,total=0,answered=false,selection=null;
 function show(screen){for(const id of ['home','quiz','done'])$(id).hidden=id!==screen;window.scrollTo(0,0)}
 function render(){
- const q=data[index]; answered=false; selection=null;
+ const q=data[index%data.length]; answered=false; selection=null;
  $('topic').textContent=q.topic;$('term').textContent=q.term;$('prompt').textContent=q.prompt;
- $('progress').value=index;$('counter').textContent=(index+1)+' av '+data.length;
+ $('counter').textContent='Fråga '+(index+1)+' · '+total+' besvarade';
  $('feedback').hidden=true;$('next').hidden=true;$('submit').hidden=false;$('submit').disabled=true;
  $('choices').disabled=false;$('options').replaceChildren();
  q.options.forEach((value,i)=>{
@@ -132,24 +123,25 @@ function render(){
   label.append(radio,span);$('options').append(label);
  });
 }
-$('start').addEventListener('click',()=>{index=0;score=0;render();show('quiz')});
-$('back').addEventListener('click',()=>show('home'));
+$('start').addEventListener('click',()=>{index=0;score=0;total=0;render();show('quiz')});
+$('back').addEventListener('click',()=>{
+ $('score').textContent=score+' / '+total;$('summaryText').textContent='Korrekta av besvarade frågor i demopasset.';show('done');$('again').focus();
+});
 $('again').addEventListener('click',()=>show('home'));
 $('form').addEventListener('submit',e=>{
  e.preventDefault();if(answered||selection===null)return;
- answered=true;const q=data[index],isCorrect=selection===q.correct;
- if(isCorrect)score++;
+ answered=true;const q=data[index%data.length],isCorrect=selection===q.correct;
+ if(isCorrect)score++;total++;
  const labels=$('options').children;labels[q.correct].classList.add('is-correct');if(!isCorrect)labels[selection].classList.add('is-wrong');
  $('choices').disabled=true;$('result').textContent=isCorrect?'Rätt svar.':'Inte riktigt.';
  $('result').classList.toggle('wrong',!isCorrect);$('rationale').textContent=q.rationale;
  $('feedback').hidden=false;$('submit').hidden=true;$('next').hidden=false;
- $('next').textContent=index===data.length-1?'Avsluta passet':'Nästa fråga';$('progress').value=index+1;
+ $('counter').textContent='Fråga '+(index+1)+' · '+total+' besvarade';
  $('next').focus();
 });
 $('next').addEventListener('click',()=>{
  if(!answered)return;
- if(index===data.length-1){$('score').textContent=score+' / '+data.length;$('summaryText').textContent='Antal korrekta svar i demopasset.';show('done');$('again').focus()}
- else{index++;render();$('prompt').setAttribute('tabindex','-1');$('prompt').focus()}
+ index++;render();$('prompt').setAttribute('tabindex','-1');$('prompt').focus();
 });
 </script>
 </body>

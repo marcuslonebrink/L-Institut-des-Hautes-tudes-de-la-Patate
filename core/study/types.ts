@@ -4,7 +4,7 @@ export const STUDY_MODEL_VERSION = "patate-baseline-1" as const;
 export type StudyPhase = "learning" | "review" | "relearning";
 export type ConceptClassification = "new" | "learning" | "needs-practice" | "mastered";
 export type ConceptReason = "unseen" | "limited-evidence" | "recent-error" | "changed-content" | "independent-delayed-evidence";
-export type StudySettings = { questionLimit: number; newConceptLimit: number };
+export type StudySettings = { questionLimit: number | null; newConceptLimit: number | null; continuePractice?: boolean };
 export type Schedule = {
   phase: StudyPhase;
   /** 0 is relearning, 1..n are the day-based levels. */
@@ -88,7 +88,7 @@ export type StudyProjection = {
   questions: Readonly<Record<string, QuestionProjection>>;
   concepts: Readonly<Record<string, ConceptProjection>>;
 };
-export type CandidateReason = "due" | "revision-review" | "delayed-variant" | "recovery-variant" | "new-concept";
+export type CandidateReason = "due" | "revision-review" | "delayed-variant" | "recovery-variant" | "new-concept" | "extra-variant" | "extra-practice";
 export type Presentation = {
   presentationId: string; sessionId: string; sessionOrdinal: number; expectedEventCount: number;
   packId: string; contentVersion: string; schedulerVersion: typeof STUDY_MODEL_VERSION;
@@ -98,7 +98,7 @@ export type Presentation = {
   prompt: string; options: { optionId: string; text: string }[]; assetId?: string;
 };
 export type SessionStats = {
-  answered: number; correct: number; remaining: number; newConcepts: number;
+  answered: number; correct: number; remaining: number | null; newConcepts: number;
   dueQuestions: number; newConceptsPaused: boolean;
 };
 export type SessionPlan =

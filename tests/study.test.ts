@@ -341,3 +341,55 @@ test("longer synthetic mixed-profile end-to-end smoke: due work, missed days, ca
   assert.ok(history.some(e=>!e.correct));
   assert.deepEqual(projectStudy(cat,JSON.parse(JSON.stringify(history))),state);
 });
+
+test("unlimited two-concept bank respects short spacing and resumes after time",()=>{
+  let h:readonly ReviewEvent[]=[];
+  const unlimited:StudySettings={questionLimit:null,newConceptLimit:null};
+  for(let i=0;i<2;i++){
+    const p=offer(catalog,h,A+i*1000,"unlimited",unlimited);
+    h=reply(catalog,h,p,true).events;
+  }
+  const stopped=getPlan(catalog,h,A+2000,"unlimited",unlimited);
+  assert.equal(stopped.kind,"stop");
+  if(stopped.kind==="stop"){
+    assert.equal(stopped.reason,"cooldown");assert.equal(stopped.stats.remaining,null);
+    assert.equal(stopped.nextCheckAtMs,A+RECOVERY_MS);
+  }
+  const p=offer(catalog,h,A+RECOVERY_MS,"unlimited",unlimited);
+  assert.equal(p.reason,"extra-variant");
+});
+test("unlimited may opt out of extra practice and retain no-new cap when desired",()=>{
+  const noPractice:StudySettings={questionLimit:null,newConceptLimit:null,continuePractice:false};
+  const h=reply(catalog,[],offer(catalog,[],A,"s",noPractice),true).events;
+  const h2=reply(catalog,h,offer(catalog,h,A+MIN,"s",noPractice),true).events;
+  const p=getPlan(catalog,h2,A+RECOVERY_MS+MIN,"s",noPractice);
+  assert.equal(p.kind,"stop");if(p.kind==="stop")assert.equal(p.reason,"nothing-due");
+  const noNew=getPlan(catalog,[],A,"s",{questionLimit:null,newConceptLimit:0});
+  assert.equal(noNew.kind,"stop");if(noNew.kind==="stop")assert.equal(noNew.reason,"new-concept-limit");
+});
+
+test("unlimited extra-practice uses event order for rotation even if timestamps tie",async()=>{
+  const cat=await largeCatalog(5,2);
+  let h:readonly ReviewEvent[]=[];
+  const unlimited:StudySettings={questionLimit:null,newConceptLimit:null};
+  const seen=new Set<string>();
+  for(let i=0;i<20;i++){
+    const p=offer(cat,h,A,"ties",unlimited);
+    h=reply(cat,h,p,true).events;
+    if(i>=10){assert.equal(p.reason,"extra-practice");seen.add(p.questionId);}
+  }
+  assert.equal(seen.size,10,"all previously exposed variants rotate, despite time ties");
+});
+test("unlimited extra-practice wrong response still resets evidence and brings review forward",async()=>{
+  const cat=await largeCatalog(3,2);
+  const unlimited:StudySettings={questionLimit:null,newConceptLimit:null};
+  let h:readonly ReviewEvent[]=[];
+  for(let i=0;i<6;i++)h=reply(cat,h,offer(cat,h,A+i*1000,"extra",unlimited),true).events;
+  const p=offer(cat,h,A+6000,"extra",unlimited);
+  assert.equal(p.reason,"extra-practice");
+  const result=reply(cat,h,p,false);
+  assert.equal(result.event.nextSchedule.level,0);
+  assert.ok(result.event.nextSchedule.dueAtMs<result.event.previousSchedule!.dueAtMs);
+  assert.equal(result.projection.concepts[p.conceptId].classification,"needs-practice");
+  assert.equal(result.projection.concepts[p.conceptId].evidence.length,0);
+});

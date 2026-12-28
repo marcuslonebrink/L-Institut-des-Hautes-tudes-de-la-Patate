@@ -1,6 +1,6 @@
 # Produkt- och kravspecifikation
 
-Revision 0.1 · 2026-12-28 · Förstudie
+Revision 0.2 · 2026-12-28 · Uppdaterad i etapp 2C
 
 ## Produktbeslut
 
@@ -22,7 +22,7 @@ Revision 0.1 · 2026-12-28 · Förstudie
 | F05 | Kunskapsbibliotek. | Sök på svensk titel, synonymer och originalterm; bläddra per kunskapsområde; visa bild och källförklaring. |
 | F06 | Dagsprogression och konceptöversikt. | Skilj nya, under inlärning, behöver övas och väl befästa koncept; visa inte obestyrkta sannolikheter. |
 | F07 | Frivilligt avslut och återupptagande. | Efter återstart finns bekräftade svar kvar; ej bekräftade val skapar ingen review. |
-| F08 | Anpassad studiebelastning. | Förfallna moment prioriteras; ett tak för nya koncept och passlängd kan ändras. |
+| F08 | Anpassad studiebelastning. | Förfallna moment prioriteras; inga förvalda pass-/dagskvoter eller tak för nya koncept. Frivilliga tak är möjliga. |
 | F09 | Innehållspaket kan uppdateras. | Stabil historik bevaras vid tillägg; ändrat kunskapsmål versionshanteras; borttaget koncept skadar inte historiken. |
 | F10 | Lokal kunskaps- och studiedata. | Hela kärnflödet fungerar i flygplansläge. Ingen personlig data skickas till nätet. |
 | F11 | Export och återställning (senast beta). | Validerad export kan återställas i tom lokal installation, utan kollisioner eller tysta dataförluster. |
@@ -31,15 +31,15 @@ Revision 0.1 · 2026-12-28 · Förstudie
 
 ## Studiecykel
 
-1. Startsidan beräknar förfallna frågor och möjlig mängd nytt innehåll.
+1. Startsidan visar förfallna frågor och nya koncept som finns tillgängliga.
 2. En fråga presenteras; de fyra alternativens ordning blandas när innehållets logik tillåter det. Eventuella bildledtrådar måste stämma med kunskapsmålet.
 3. Användaren väljer och bekräftar ett alternativ. Ett första svar registreras; dubbeltryck får inte ge dubbla review events.
 4. Appen ger facit och motivering, även vid rätt svar. Valfritt: fördjupning om konceptet efter att svaret har registrerats.
 5. Schemaläggaren uppdaterar repetition. Kort, stabil och kontaktfri återkoppling prioriteras framför belöningsanimationer.
 6. Nästa lämpliga fråga; felaktigt svar kan följas upp senare, men inte som omedelbart licensierad kunskapsbekräftelse.
-7. Efter passet summeras resultat och kommande studier, utan att förväxla quizträffsäkerhet med långsiktig kunskap.
+7. Vid frivilligt avslut summeras resultat och kommande studier, utan att förväxla quizträffsäkerhet med långsiktig kunskap.
 
-Förslag till standard: 10 frågor per pass, högst 3 nya koncept i ett pass. Detta är en justerbar standard, inte pedagogiskt optimerad; den ska utvärderas i pilot. En stor repetitionskö får minska andelen nylansering.
+Standard (produktbeslut 2C): obegränsat studiepass och obegränsat antal nya koncept. Användaren väljer själv när passet avslutas; visa antal besvarade utan ett påtvingat totalmål. Prioritera förfallna frågor, uppföljning och nytt innehåll före extraövning. När banken är uttömd fortsätter extraövningar med andra varianter och tidigare sedda frågor, med bibehållen kort avståndsregel. Om alla koncept tillfälligt är spärrade får appen visa ett tillfälligt uppehåll med nästa kontrolltid. Frivilliga passbegränsningar är möjliga, men inte förvalda.
 
 ## Prioriteringar
 

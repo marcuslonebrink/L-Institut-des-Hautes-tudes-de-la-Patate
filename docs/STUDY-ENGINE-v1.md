@@ -1,6 +1,6 @@
 # Repetitions- och studiemotor v1
 
-Etapp 2B · 2026-12-28 · Modell-ID `patate-baseline-1`
+Etapp 2B–2C · 2026-12-28 · Modell-ID `patate-baseline-1`
 
 Detta är en transparent, deterministisk baslinje för fyralternativsfrågor. Intervall och kunskapskriterier är ingen kalibrerad modell av mänskligt minne och inga utlovade retentionstal. Den forskningsmässiga motiveringen finns i [LEARNING.md](LEARNING.md). Den verkliga pedagogiska effekten måste undersökas senare.
 
@@ -54,7 +54,7 @@ Frågeschema och konceptklassificering hålls åtskilda. En fråga kan vara för
 
 ## 3. Dynamiskt studiepass
 
-Standard: 10 frågor och högst 3 helt nya koncept per pass (parametrar kan ges till motorn; inget automatiskt påtvingat dagligt antal). Räkna antal unika först introducerade koncept, inte antal nya fråge-ID:n. En ny fråga om ett redan studerat koncept är variantuppföljning. Ett pass kan sluta tidigare om inget lämpligt är tillgängligt.
+Standard sedan 2C: `{questionLimit:null,newConceptLimit:null,continuePractice:true}`. Användaren avslutar själv; ingen obligatorisk dagskvot, passkvot eller begränsning av nya koncept. `stats.remaining=null` betyder obegränsat, inte noll. Frivilliga numeriska tak och möjlighet att avstå extraövning finns i API:t; äldre uttryckligt begränsade inställningar utan continuePractice normaliseras till false. Räkna antal unika först introducerade koncept, inte antal nya fråge-ID:n. En ny fråga om känt koncept är variantuppföljning.
 
 Urval (med stabilt ASCII-ID-baserat tie-break):
 
@@ -62,8 +62,10 @@ Urval (med stabilt ASCII-ID-baserat tie-break):
 2. Fördröjd, tidigare osedd variant eller återhämtningsvariant av ett redan aktuellt koncept kan få en konceptprioritet jämförbar med dess förfallna fråga, om repetitionskön inte fyller återstående platser. Därigenom kan modellen pröva ny kunskapsfråga i stället för att bara repetera ordagrant bekant fråga. Den ursprungliga frågan förblir förfallen.
 3. Fördröjd variant av känt koncept efter 24 h/ny studiedag, eller alternativ variant vid fel efter kort spärr.
 4. Nytt koncept, i mån av plats. Förkunskaper ger mjuk prioritet; inte en permanent gate som skulle låsa kursen om ett koncept bara har en fråga.
+5. Extra variant (`extra-variant`): ännu osedd fråga på tidigare introducerat koncept, med kort avståndsregel.
+6. Extraövning (`extra-practice`): tidigare sedd, inte förfallen fråga; minst nyligen sedd först (eventsekvens, även vid identiska tidsstämplar). Båda extraövningsfallen gäller bara när continuePractice är aktiverat och ingen tidigare prioritet är valbar.
 
-Om antalet förfallna frågor når återstående passlängd, pausas både nya koncept och expansion till ej förfallna varianter. Inget due-schema försvinner vid frånvaro. Om ett koncept nyss exponerats, krävs 10 minuter **eller** två mellanliggande svar om andra koncept innan det kan återkomma i frågeurvalet; det gäller även om ett pass startas om. Detta gör kort återinlärning möjlig utan omedelbara dubbletter. Efter en rätt första fråga behöver en ännu osedd variant normalt vänta på fördröjd evidens.
+Om ett frivilligt numeriskt passtak valts och antalet förfallna frågor når återstående passlängd, pausas både nya koncept och expansion till ej förfallna varianter. Inget due-schema försvinner vid frånvaro. Om ett koncept nyss exponerats, krävs 10 minuter **eller** två mellanliggande svar om andra koncept innan det kan återkomma i frågeurvalet; det gäller även om ett pass startas om. Detta gör kort återinlärning möjlig utan omedelbara dubbletter. I förvalt obegränsat läge kan en osedd variant erbjudas som extraövning när högre prioriteter saknas, men ingen upprepad träff inom samma dag räknas som oberoende evidens. Ett tidigt rätt svar förlänger inte repetitionsintervallet. Vid en liten bank kan alla koncept samtidigt vara kortspärrade; ge då nästa kontrolltid, inte meddelandet att dagkvoten är uppnådd.
 
 När ingen fråga kan väljas ger motorn ett stopp med anledning (session-limit, cooldown, new-concept-limit, backlog, nothing-due) och ett möjligt nästa kontrolltillfälle (nextCheckAtMs, inte utfästelse om att en fråga säkert är valbar exakt då). Nya svar eller ändrad lokal studiedag kan ändra tillgängligheten.
 
@@ -83,7 +85,7 @@ En ren projektion verifierar sekvenser, identiteter, tidigare/nästa schema, opt
 
 Efter en godkänd innehållsövergång bevaras observationer för pensionerade ID:n, men dessa blir inte studiefrågor. Historik från tidigare fråge/konceptrevisioner saknar aktuell evidens; fråga med enbart gammal revision väntar på omprövning. Okända (ej aktiva/ej pensionerade) eller framtida ID:n/revisioner avvisas. Versioner får inte gå bakåt.
 
-Submission revaliderar exakt erbjuden studieplan vid presentationstiden, inte svarstiden. En senare submission till samma presentation och samma val returnerar status already-recorded utan ny händelse, oavsett dubbeltryckets extra event-ID. Ett annat val eller ett annat redan använt event-ID ger konflikt. En presentation från gammal paketversion eller med inaktuell eventCount avvisas. En tidigare registrerad retry kan fortfarande returnera tidigare event, men inte ny feedback baserad på en ändrad fråga.
+Submission revaliderar exakt erbjuden studieplan vid presentationstiden, inte svarstiden. En senare submission till samma presentation och samma val returnerar status already-recorded utan ny händelse, oavsett dubbeltryckets extra event-ID. Ett annat val eller ett annat redan använt event-ID ger konflikt. En presentation från gammal paketversion eller med inaktuell eventCount avvisas. En tidigare registrerad retry kan fortfarande returnera tidigare event, men inte ny feedback baserad på en ändrad fråga. Vid byte från 2B till 2C ska ej registrerade gamla presentationer återskapas, eftersom normaliserade inställningar och urvalsregler ändrats. ReviewEvent-format, schemauppdatering och modell-ID är oförändrade.
 
 ## 5. Integrations-API
 
@@ -93,7 +95,7 @@ import { makeStudyCatalog, planNextQuestion, submitAnswer, projectStudy } from "
 // Använd mode "release" i appen. Syntetisk fixture används bara för test.
 const catalog = await makeStudyCatalog(validatedInput, { mode: "release", readAsset });
 const plan = planNextQuestion(catalog, events, {
-  sessionId, nowMs, logicalStudyDay, settings: { questionLimit: 10, newConceptLimit: 3 }
+  sessionId, nowMs, logicalStudyDay // förvalt obegränsat, frivilligt avslut
 });
 if (plan.kind === "question") {
   // Presentation visas. Först efter användarens explicita bekräftelse:
@@ -115,4 +117,4 @@ Variablerna i exemplet tillhandahålls av anropande UI/lagringsskikt. Validera i
 
 Kärnan återspelar hela eventloggen vid planering/svar för enkel deterministisk verifiering. En lokal syntetisk kontroll (`npm run study:benchmark`, Node 24.24.0, ett koncept/en fråga, två omgångar à tre projektionskörningar) gav medianer ca 27–56 ms för 1 000 och 231–246 ms för 10 000 händelser. Det här är ingen mobilmätning; plan + svar kan innebära flera replay-körningar. Före mogen Androidrelease bör vi införa verifierbar inkrementell projektion/checkpoints med återuppbyggnad som sanningskälla samt mäta på faktisk målenhet.
 
-Ingen faktisk användardata, SQLite-transaktion, backup, frontend eller Androidintegration ingår. Enkla intervall, hård 24-timmarsgräns, återinlärning och antalet nya koncept behöver utvärderas mot pilot och senare simuleringar. Syntetisk funktionstestning är inte ett bevis för minnesretention eller praktisk gastronomisk skicklighet.
+Ingen faktisk användardata, SQLite-transaktion, backup, frontend eller Androidintegration ingår. Enkla intervall, hård 24-timmarsgräns, återinlärning och obegränsade studier behöver utvärderas mot pilot och senare simuleringar. Syntetisk funktionstestning är inte ett bevis för minnesretention eller praktisk gastronomisk skicklighet.

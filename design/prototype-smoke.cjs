@@ -12,13 +12,13 @@ class Element {
 const ids={};for(const m of t.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)) { const e=new Element();e.hidden=/\bhidden\b/.test(m[0]);e.disabled=/\bdisabled\b/.test(m[0]);ids[m[1]]=e; }
 vm.runInNewContext(t.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>ids[id],createElement:()=>new Element()},window:{scrollTo(){}}});
 assert.equal(ids.home.hidden,false);assert.equal(ids.quiz.hidden,true);
-ids.start.fire('click'); assert.equal(ids.quiz.hidden,false);assert.equal(ids.home.hidden,true);assert.equal(ids.options.children.length,4);assert.equal(ids.submit.disabled,true);assert.equal(ids.counter.textContent,'1 av 3');
+ids.start.fire('click'); assert.equal(ids.quiz.hidden,false);assert.equal(ids.home.hidden,true);assert.equal(ids.options.children.length,4);assert.equal(ids.submit.disabled,true);assert.equal(ids.counter.textContent,'Fråga 1 · 0 besvarade');
 ids.form.fire('submit');assert.equal(ids.feedback.hidden,true);
 let choose=i=>{ids.options.children[i].children[0].fire('change');assert.equal(ids.submit.disabled,false);ids.form.fire('submit')};
-choose(0);assert.equal(ids.result.textContent,'Rätt svar.');assert.equal(ids.feedback.hidden,false);assert.equal(ids.progress.value,1);
+choose(0);assert.equal(ids.result.textContent,'Rätt svar.');assert.equal(ids.feedback.hidden,false);assert.equal(ids.counter.textContent,'Fråga 1 · 1 besvarade');
 ids.form.fire('submit'); // repeat event must not score again
-ids.next.fire('click');assert.equal(ids.counter.textContent,'2 av 3');assert.equal(ids.feedback.hidden,true);choose(0);
+ids.next.fire('click');assert.equal(ids.counter.textContent,'Fråga 2 · 1 besvarade');assert.equal(ids.feedback.hidden,true);choose(0);
 assert.equal(ids.result.textContent,'Inte riktigt.');assert.ok(ids.options.children[1].classes.has('is-correct'));assert.ok(ids.options.children[0].classes.has('is-wrong'));
-ids.next.fire('click');assert.equal(ids.counter.textContent,'3 av 3');choose(2);ids.next.fire('click');assert.equal(ids.done.hidden,false);assert.equal(ids.score.textContent,'2 / 3');
-ids.again.fire('click');ids.start.fire('click');assert.equal(ids.counter.textContent,'1 av 3');ids.back.fire('click');assert.equal(ids.home.hidden,false);
-console.log('PASS: start, four options, unselected submit, correct/incorrect, double-submit guard, next, summary, return/restart (mock DOM; no browser).');
+ids.next.fire('click');assert.equal(ids.counter.textContent,'Fråga 3 · 2 besvarade');choose(2);ids.next.fire('click');assert.equal(ids.counter.textContent,'Fråga 4 · 3 besvarade');assert.equal(ids.quiz.hidden,false);choose(0);ids.next.fire('click');assert.equal(ids.counter.textContent,'Fråga 5 · 4 besvarade');ids.back.fire('click');assert.equal(ids.done.hidden,false);assert.equal(ids.score.textContent,'3 / 4');
+ids.again.fire('click');ids.start.fire('click');assert.equal(ids.counter.textContent,'Fråga 1 · 0 besvarade');ids.back.fire('click');assert.equal(ids.done.hidden,false);assert.equal(ids.score.textContent,'0 / 0');ids.again.fire('click');assert.equal(ids.home.hidden,false);
+console.log('PASS: start, four options, unselected submit, correct/incorrect, double-submit guard, next beyond demo length, voluntary summary, return/restart (mock DOM; no browser).');

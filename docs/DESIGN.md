@@ -24,7 +24,7 @@ Guld är accent mot mörk bakgrund; inte normal liten text på elfenben. Typogra
 - **Mina studier:** transparent konceptstatus och antal förfallna repetitioner.
 - **Inställningar:** studietakt, ämnesval och datahantering.
 
-Se [study-prototype.html](../design/study-prototype.html). Prototypen visar startsidan, en exempelfråga, bekräftelse, förklarande återkoppling och nästa exempel. Navigering till bibliotek och progression är inte implementerad i denna avgränsade prototyp; ingen scheduler, verklig frågedatabas eller beständig historik finns ännu. Exempelfrågor och antal är demonstrationsdata.
+Se [study-prototype.html](../design/study-prototype.html). Prototypen visar startsidan, en exempelfråga, bekräftelse, förklarande återkoppling och nästa exempel. Navigering till bibliotek och progression är inte implementerad i denna avgränsade prototyp; ingen scheduler, verklig frågedatabas eller beständig historik finns ännu. Exempelfrågorna upprepas i en demonstrationsslinga tills användaren väljer Avsluta passet. Räknaren visar besvarade frågor utan ett påtvingat mål. Den riktiga studiemotorn styr urvalet i kommande app, inte denna slinga.
 
 ## Tillgänglighetskrav
 

@@ -1,0 +1,3056 @@
+{
+  "packId": "pack.gastronomy-core",
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "locale": "sv-SE",
+  "purpose": "learning",
+  "publicationStatus": "approved",
+  "publishDate": "2026-12-28",
+  "topics": [
+    {
+      "topicId": "topic.preparation",
+      "revision": 1,
+      "title": "Mise en place och knivteknik",
+      "requiresSafetyReview": false
+    },
+    {
+      "topicId": "topic.heat",
+      "revision": 1,
+      "title": "Tillagningsmetoder",
+      "requiresSafetyReview": false
+    },
+    {
+      "topicId": "topic.sauces",
+      "revision": 1,
+      "title": "Fonder och såser",
+      "requiresSafetyReview": false
+    },
+    {
+      "topicId": "topic.science",
+      "revision": 1,
+      "title": "Matens kemi",
+      "requiresSafetyReview": false
+    },
+    {
+      "topicId": "topic.ingredients",
+      "revision": 1,
+      "title": "Råvarukunskap",
+      "requiresSafetyReview": false
+    },
+    {
+      "topicId": "topic.culture",
+      "revision": 1,
+      "title": "Smak och matkultur",
+      "requiresSafetyReview": false
+    }
+  ],
+  "concepts": [
+    {
+      "conceptId": "concept.mise-en-place",
+      "revision": 1,
+      "topicIds": [
+        "topic.preparation"
+      ],
+      "title": "Mise en place",
+      "aliases": [
+        "förberedelser"
+      ],
+      "originalTerms": [
+        {
+          "text": "mise en place",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Förstå hur förberedelser och arbetsordning underlättar matlagning.",
+      "explanation": "Mise en place innebär att ordna ingredienser, redskap och arbetsstation före tillagningen. Ingredienser kan vägas och skäras till rätt form i förväg. Syftet är att minska avbrott och göra tidpunkterna för olika moment lättare att samordna.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.julienne",
+      "revision": 1,
+      "topicIds": [
+        "topic.preparation"
+      ],
+      "title": "Julienne",
+      "aliases": [
+        "fin strimling"
+      ],
+      "originalTerms": [
+        {
+          "text": "julienne",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Känna igen tunna stavar och skilja julienne från tärning och bladstrimling.",
+      "explanation": "Julienne är en knivskärning som ger långa, tunna, jämna stavar, exempelvis av morot. Exakta mått varierar mellan utbildningar och kök; formen är viktigare i denna pilot. Stavarna kan sedan skäras tvärs över till fina tärningar.",
+      "prerequisiteIds": [
+        "concept.mise-en-place"
+      ],
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "assetIds": [
+        "asset.julienne"
+      ],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.brunoise",
+      "revision": 1,
+      "topicIds": [
+        "topic.preparation"
+      ],
+      "title": "Brunoise",
+      "aliases": [
+        "fin tärning"
+      ],
+      "originalTerms": [
+        {
+          "text": "brunoise",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Identifiera fina kuber och förstå sambandet mellan julienne och brunoise.",
+      "explanation": "Brunoise är en mycket fin, jämn tärning av exempelvis rotfrukter. Genom att först skära julienne och sedan göra tvärgående snitt bildas små kuber. Snittet används bland annat i fin garnityr.",
+      "prerequisiteIds": [
+        "concept.julienne"
+      ],
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "assetIds": [
+        "asset.brunoise"
+      ],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.sautering",
+      "revision": 1,
+      "topicIds": [
+        "topic.heat"
+      ],
+      "title": "Sautering",
+      "aliases": [
+        "sauté",
+        "sautera"
+      ],
+      "originalTerms": [
+        {
+          "text": "sauter",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Skilja sautering från fritering, pochering och långsam tillagning.",
+      "explanation": "Sautering är snabb tillagning i en het panna med en begränsad mängd fett. Mindre bitar och kontakt med den varma ytan underlättar snabb tillagning. En överfull panna kan kylas och råvarans vätska kan motverka bryning.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.methods",
+        "source.maillard"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.pochering",
+      "revision": 1,
+      "topicIds": [
+        "topic.heat"
+      ],
+      "title": "Pochering",
+      "aliases": [
+        "pochera"
+      ],
+      "originalTerms": [
+        {
+          "text": "pocher",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Välja skonsam tillagning i varm vätska utan kraftig kokning.",
+      "explanation": "Vid pochering tillagas råvaran i varm vätska under eller nära sjudning, utan kraftig bubblande kokning. Metoden passar ömtåliga råvaror där mekanisk påverkan från kraftig kokning är oönskad. Pochering anger metod, inte i sig när maten är färdig eller säker.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.methods",
+        "source.lingo"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.angkokning",
+      "revision": 1,
+      "topicIds": [
+        "topic.heat"
+      ],
+      "title": "Ångkokning",
+      "aliases": [
+        "ångning"
+      ],
+      "originalTerms": [
+        {
+          "text": "steaming",
+          "language": "en"
+        },
+        {
+          "text": "cuisson à la vapeur",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Skilja ångkokning från tillagning med direkt vätskekontakt.",
+      "explanation": "Ångkokning använder ånga som värmebärare. Råvaran placeras typiskt över vatten i en insats med lock. Ånga kondenserar på råvaran och överför värme; råvaran ligger inte nedsänkt i kokvattnet.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.methods",
+        "source.lingo"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.brasering",
+      "revision": 1,
+      "topicIds": [
+        "topic.heat"
+      ],
+      "title": "Bräsering",
+      "aliases": [
+        "bräsera"
+      ],
+      "originalTerms": [
+        {
+          "text": "braiser",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Känna igen en kombination av bryning och långsam tillagning i begränsad vätska.",
+      "explanation": "Klassisk bräsering kombinerar ofta först bryning och sedan tillagning med en mindre mängd vätska, låg värme och lock. Exempel är robusta grönsaker som bryns och får mjukna i en smakrik vätska. Det är en kombinationsmetod.",
+      "prerequisiteIds": [
+        "concept.sautering"
+      ],
+      "sourceIds": [
+        "source.lingo",
+        "source.methods"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.blanchering",
+      "revision": 1,
+      "topicIds": [
+        "topic.heat"
+      ],
+      "title": "Blanchering",
+      "aliases": [
+        "förvällning",
+        "blanchera"
+      ],
+      "originalTerms": [
+        {
+          "text": "blanchir",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Känna igen kort värmebehandling och varför efterföljande kylning ofta används.",
+      "explanation": "Blanchering av grönsaker innebär ofta att de behandlas kort i kokande vatten, med efterföljande snabb kylning när man vill avbryta tillagningen. Den kan vara ett förberedande steg snarare än fullständig tillagning; definition och syfte varierar något mellan produkter.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.methods"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.mirepoix",
+      "revision": 1,
+      "topicIds": [
+        "topic.sauces"
+      ],
+      "title": "Mirepoix",
+      "aliases": [
+        "aromatisk grönsaksbas"
+      ],
+      "originalTerms": [
+        {
+          "text": "mirepoix",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Identifiera klassisk fransk mirepoix och förstå dess funktion.",
+      "explanation": "En klassisk fransk mirepoix består av aromatiska grönsaker, vanligen lök, morot och selleri. Blandningen ger smak åt exempelvis fond, soppa och sås. Variationer finns; skärstorleken och proportionerna anpassas efter användningen.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.french",
+        "source.stock"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.roux",
+      "revision": 1,
+      "topicIds": [
+        "topic.sauces"
+      ],
+      "title": "Roux",
+      "aliases": [
+        "bottenredning"
+      ],
+      "originalTerms": [
+        {
+          "text": "roux",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Förstå roux som tillagad blandning av fett och mjöl och skilja den från reduktion.",
+      "explanation": "En roux är en blandning av fett och mjöl som värms tillsammans och sedan används för att reda en vätska. Dess färg utvecklas med upphettningen: ljus roux används till exempel i ljusa såser. Själva förtjockningen uppstår när mjölets stärkelse får vatten och värme.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.stock",
+        "source.sauces",
+        "source.starch"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.fond",
+      "revision": 1,
+      "topicIds": [
+        "topic.sauces"
+      ],
+      "title": "Fond",
+      "aliases": [
+        "buljongbas"
+      ],
+      "originalTerms": [
+        {
+          "text": "fond",
+          "language": "fr"
+        },
+        {
+          "text": "stock",
+          "language": "en"
+        }
+      ],
+      "learningObjective": "Skilja fond som smakbas från färdig sås och förstå mörk kontra ljus fond.",
+      "explanation": "I det klassiska köket är fond en smakrik kokvätska från exempelvis grönsaker eller ben, avsedd som bas för andra rätter. I en mörk fond bryns råvaror ofta före kokningen; i en ljus fond undviks sådan bryning. Svenska produktbeteckningar som fond och buljong används ibland på annat sätt.",
+      "prerequisiteIds": [
+        "concept.mirepoix"
+      ],
+      "sourceIds": [
+        "source.stock",
+        "source.sauces",
+        "source.methods"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.reduktion",
+      "revision": 1,
+      "topicIds": [
+        "topic.sauces"
+      ],
+      "title": "Reduktion",
+      "aliases": [
+        "reducera",
+        "koka ihop"
+      ],
+      "originalTerms": [
+        {
+          "text": "réduction",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Förklara hur avdunstning koncentrerar smak och påverkar såsens volym.",
+      "explanation": "Reduktion innebär att en vätska kokas ihop så att vatten avdunstar. Volymen minskar och koncentrationen av många icke-flyktiga ämnen ökar; smakbalansen förändras och vätskan kan bli fylligare. Flyktiga aromämnen kan däremot delvis förloras.",
+      "prerequisiteIds": [
+        "concept.fond"
+      ],
+      "sourceIds": [
+        "source.reduction",
+        "source.sauces"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.emulsion",
+      "revision": 1,
+      "topicIds": [
+        "topic.science"
+      ],
+      "title": "Emulsion",
+      "aliases": [],
+      "originalTerms": [
+        {
+          "text": "émulsion",
+          "language": "fr"
+        },
+        {
+          "text": "emulsion",
+          "language": "en"
+        }
+      ],
+      "learningObjective": "Förstå en emulsion och hur emulgeringsmedel stabiliserar droppar.",
+      "explanation": "En emulsion består av två vätskor som normalt inte blandar sig homogent, vanligen olja och vatten. Den ena är finfördelad som droppar i den andra. Emulgeringsmedel, exempelvis lecitin i äggula, kan stabilisera gränsytan. En emulsion kan vara tillfällig eller relativt långlivad.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.emulsion"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.gelatinisering",
+      "revision": 1,
+      "topicIds": [
+        "topic.science"
+      ],
+      "title": "Stärkelsegelatinisering",
+      "aliases": [
+        "stärkelsens svällning"
+      ],
+      "originalTerms": [
+        {
+          "text": "gelatinization",
+          "language": "en"
+        }
+      ],
+      "learningObjective": "Förklara redning genom stärkelsens svällning i vatten och skilja det från emulsionsbildning.",
+      "explanation": "Vid upphettning av stärkelse i tillräckligt med vatten förändras stärkelsegranulerna, tar upp vatten och sväller. Detta kan öka vätskans viskositet. Temperatur och resultat beror på stärkelsesort och övriga ingredienser. Stärkelsegelatinisering är inte samma sak som tillsats av animaliskt gelatin.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.starch"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.maillard",
+      "revision": 1,
+      "topicIds": [
+        "topic.science"
+      ],
+      "title": "Maillardreaktionen",
+      "aliases": [
+        "Maillard"
+      ],
+      "originalTerms": [
+        {
+          "text": "Maillard reaction",
+          "language": "en"
+        },
+        {
+          "text": "réaction de Maillard",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Skilja Maillardreaktionen från karamellisering och förklara hur ytfukt påverkar bryning.",
+      "explanation": "Maillardreaktionen är en grupp reaktioner mellan reducerande sockerarter och aminogrupper, bland annat från aminosyror eller proteiner. Vid matlagning kan de ge bruna färgämnen och rostade aromer. En varm och relativt torr yta gynnar ofta snabb bryning. Reaktioner kan även ske långsamt vid andra förhållanden.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.maillard"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.karamellisering",
+      "revision": 1,
+      "topicIds": [
+        "topic.science"
+      ],
+      "title": "Karamellisering",
+      "aliases": [],
+      "originalTerms": [
+        {
+          "text": "caramelization",
+          "language": "en"
+        },
+        {
+          "text": "caramélisation",
+          "language": "fr"
+        }
+      ],
+      "learningObjective": "Skilja upphettningens nedbrytning av socker från Maillardreaktionen.",
+      "explanation": "Karamellisering är värmedrivna kemiska förändringar av sockerarter som kan ge brun färg och karaktäristiska aromer. Till skillnad från Maillardreaktionen krävs inte aminogrupper. I sammansatta livsmedel kan båda processerna bidra till bryning.",
+      "prerequisiteIds": [
+        "concept.maillard"
+      ],
+      "sourceIds": [
+        "source.caramel",
+        "source.maillard"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.gluten",
+      "revision": 1,
+      "topicIds": [
+        "topic.science"
+      ],
+      "title": "Gluten",
+      "aliases": [
+        "glutennätverk"
+      ],
+      "originalTerms": [
+        {
+          "text": "gluten",
+          "language": "en"
+        }
+      ],
+      "learningObjective": "Förstå glutennätverkets roll i vetedeg och vad som påverkar dess utveckling.",
+      "explanation": "När vatten blandas med vetemjöl och degen bearbetas kan proteiner som gliadin och glutenin bilda ett sammanhängande glutennätverk. Nätverket ger degens viskoelastiska egenskaper och underlättar gasretention under jäsning. Fett, vattenmängd, mjölets egenskaper och bearbetning påverkar resultatet.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.flour"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.potatisstruktur",
+      "revision": 1,
+      "topicIds": [
+        "topic.ingredients"
+      ],
+      "title": "Fast och mjölig potatis",
+      "aliases": [
+        "potatissorter",
+        "kokegenskaper"
+      ],
+      "originalTerms": [
+        {
+          "text": "waxy potato",
+          "language": "en"
+        },
+        {
+          "text": "floury potato",
+          "language": "en"
+        }
+      ],
+      "learningObjective": "Välja potatis efter önskad konsistens, utan att förväxla kategorier med enskilda sorter.",
+      "explanation": "Fast potatis tenderar att hålla formen bättre efter kokning, medan mjölig potatis brukar få en torrare, mer sönderfallande konsistens. Mjölig potatis passar ofta luftigt mos och fast potatis ofta sallad. Egenskaperna beror bland annat på sort och torrsubstans; kategorierna är grova.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.potato"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.umami",
+      "revision": 1,
+      "topicIds": [
+        "topic.culture"
+      ],
+      "title": "Umami",
+      "aliases": [
+        "fyllig grundsmak"
+      ],
+      "originalTerms": [
+        {
+          "text": "うま味",
+          "language": "ja"
+        },
+        {
+          "text": "umami",
+          "language": "ja-Latn"
+        }
+      ],
+      "learningObjective": "Känna igen umami som grundsmak och förstå samspelet mellan smakämnen.",
+      "explanation": "Umami är en grundsmak utöver sött, salt, surt och beskt. Glutamat är centralt; vissa nukleotider som inosinat kan förstärka umamismaken i kombination med glutamat. Umami är inte detsamma som sälta eller allmän intensitet i arom.",
+      "prerequisiteIds": [],
+      "sourceIds": [
+        "source.umami-taste",
+        "source.washoku"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "conceptId": "concept.dashi",
+      "revision": 1,
+      "topicIds": [
+        "topic.culture"
+      ],
+      "title": "Dashi",
+      "aliases": [
+        "japansk buljongbas"
+      ],
+      "originalTerms": [
+        {
+          "text": "だし",
+          "language": "ja"
+        },
+        {
+          "text": "dashi",
+          "language": "ja-Latn"
+        }
+      ],
+      "learningObjective": "Känna igen dashi som japansk smakbas och förstå klassiska råvaruval.",
+      "explanation": "Dashi är en japansk smakrik basvätska. Klassiska varianter använder exempelvis kombu (tång) och katsuobushi (torkad, bearbetad bonito), medan varianter med kombu och torkad shiitake kan göras helt utan fisk. Smakämnen extraheras till vätskan; dashi används bland annat i soppor och andra rätter.",
+      "prerequisiteIds": [
+        "concept.umami"
+      ],
+      "sourceIds": [
+        "source.washoku",
+        "source.washoku-book"
+      ],
+      "assetIds": [],
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "question.mise-en-place-01",
+      "revision": 1,
+      "conceptId": "concept.mise-en-place",
+      "variantKind": "definition",
+      "prompt": "Vad innebär mise en place i professionell matlagning?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Att förbereda och ordna råvaror och redskap före tillagningen."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Att planera hur maten läggs upp på tallriken efter tillagningen."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Att reducera en fond innan den smaksätts."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Att lägga ingredienser i pannan i storleksordning."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Begreppet handlar om arbetsberedskap: allt som behövs under tillagningen ska finnas inom räckhåll i rätt form.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.mise-en-place-02",
+      "revision": 1,
+      "conceptId": "concept.mise-en-place",
+      "variantKind": "application",
+      "prompt": "Du ska woka grönsaker på hög värme. Vilken förberedelse är mest typisk för mise en place?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Vänta med att välja redskap tills grönsakerna steks."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Skära upp och portionera ingredienserna innan woken värms."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Börja skära varje ingrediens när den föregående ligger i woken."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Tillaga allt i förväg och värma rätten på nytt."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Vid en snabb tillagning behöver kocken kunna tillsätta rätt ingrediens vid rätt tid utan avbrott.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.mise-en-place-03",
+      "revision": 1,
+      "conceptId": "concept.mise-en-place",
+      "variantKind": "cause-effect",
+      "prompt": "Varför är jämnt skurna råvaror och färdiga portioner viktiga vid mise en place?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "De gör alla grönsaker lika söta."
+        },
+        {
+          "optionId": "option.b",
+          "text": "De ersätter behovet av att välja tillagningsmetod."
+        },
+        {
+          "optionId": "option.c",
+          "text": "De gör tillagningstid och arbetsflöde lättare att kontrollera."
+        },
+        {
+          "optionId": "option.d",
+          "text": "De gör att all vätska i pannan förångas omedelbart."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Jämna bitar tillagas mer likartat, medan förberedda portioner minskar onödiga avbrott.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.julienne-01",
+      "revision": 1,
+      "conceptId": "concept.julienne",
+      "variantKind": "definition",
+      "prompt": "Vilken form kännetecknar julienne?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Små, jämnstora kuber."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Tunna, runda skivor."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Stora, oregelbundna klyftor."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Långa, tunna stavar."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Julienne ger smala stavar. Fina kuber är brunoise; skivor och klyftor är andra snitt.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.julienne-02",
+      "revision": 1,
+      "conceptId": "concept.julienne",
+      "variantKind": "application",
+      "prompt": "Hur kan du få grönsaker skurna i julienne från en morot?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Skära tunna plattor och därefter dela dem längs med till smala stavar."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Skära moroten i tjocka rundlar och sedan halvera varje rundel."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Hacka moroten i oregelbundna bitar med flera snabba snitt."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Skära tunna plattor och därefter dela dem i små kvadrater."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Först en platt skiva, därefter parallella längsgående snitt; slutformen är stickor.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.julienne-03",
+      "revision": 1,
+      "conceptId": "concept.julienne",
+      "variantKind": "cause-effect",
+      "prompt": "Varför väljer man ofta jämntjock julienne i en snabb grönsaksrätt?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Snittet gör att bitarna blir ihåliga och fångar ånga."
+        },
+        {
+          "optionId": "option.b",
+          "text": "De smala stavarna har likartad tjocklek och tillagas relativt jämnt."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Stavarna hindrar Maillardreaktionen oberoende av värmen."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Stavarnas form gör råvarorna helt vattenavvisande."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Jämn tjocklek ger liknande väg för värmen att nå bitarnas mitt; det underlättar enhetlig tillagning.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.julienne-04",
+      "revision": 1,
+      "conceptId": "concept.julienne",
+      "variantKind": "visual-identification",
+      "prompt": "Vilken klassisk knivskärning illustreras här?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Chiffonade."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Paysanne."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Julienne."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Brunoise."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Illustrationen visar likformiga smala stickor: julienne. Brunoise är fina tärningar.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28",
+      "assetId": "asset.julienne"
+    },
+    {
+      "questionId": "question.brunoise-01",
+      "revision": 1,
+      "conceptId": "concept.brunoise",
+      "variantKind": "definition",
+      "prompt": "Vad är brunoise?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Tunna strimlor med stor längd."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Oregelbundna grova grönsaksbitar."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Tunna bladskivor med naturlig kontur."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Mycket fina, jämna tärningar."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Brunoise har ungefär lika lång kant i tre dimensioner, till skillnad från avlånga juliennestavar.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.brunoise-02",
+      "revision": 1,
+      "conceptId": "concept.brunoise",
+      "variantKind": "application",
+      "prompt": "Du har färdiga smala juliennestavar. Vilket steg ger brunoise?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Samla stavarna och skär dem tvärs över till små kuber."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Skär stavarna ytterligare längs med till ännu tunnare stavar."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Dela varje stav diagonalt i långa trekantiga bitar."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Rulla stavarna och skär tunna remsor med en kniv."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Tvärsnitt med intervall som motsvarar stavarnas bredd ger små, jämnstora kuber.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.brunoise-03",
+      "revision": 1,
+      "conceptId": "concept.brunoise",
+      "variantKind": "identification",
+      "prompt": "Vilken beskrivning passar en brunoise som fin garnityr i en klar soppa?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Stora klyftor som utgör soppans huvudingrediens."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Många små, regelbundna kuber som fördelas i soppan."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Breda platta bladremsor som ligger på ytan."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Hela, långa stavar som sticker upp ur soppan."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Små kuber är typiska för brunoise. Ett grövre snitt kan passa i andra rätter men är inte brunoise.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.brunoise-04",
+      "revision": 1,
+      "conceptId": "concept.brunoise",
+      "variantKind": "visual-identification",
+      "prompt": "Vilken klassisk knivskärning illustreras här?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Chiffonade."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Paysanne."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Brunoise."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Julienne."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "De mycket små, regelbundna tärningarna illustrerar brunoise.",
+      "sourceIds": [
+        "source.knife",
+        "source.french"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28",
+      "assetId": "asset.brunoise"
+    },
+    {
+      "questionId": "question.sautering-01",
+      "revision": 1,
+      "conceptId": "concept.sautering",
+      "variantKind": "definition",
+      "prompt": "Vilken metod ligger närmast klassisk sautering?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Långsam tillagning i vätska under kokpunkten."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Tillagning helt nedsänkt i hett fett."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Tillagning i en täckt gryta med ånga."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Snabb tillagning av mindre bitar i en het panna med lite fett."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Sautering använder en varm pannyta och relativt lite fett; bitarna täcks inte av olja eller vatten.",
+      "sourceIds": [
+        "source.methods",
+        "source.maillard"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.sautering-02",
+      "revision": 1,
+      "conceptId": "concept.sautering",
+      "variantKind": "application",
+      "prompt": "Du har skivad svamp som ska få brynt yta i en panna, inte kokas i sin vätska. Vilket arbetssätt passar bäst?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Sautera i omgångar så att pannan inte blir överfull."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Fylla pannan och tillsätta extra vatten för jämn temperatur."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Sänka skivorna helt i buljong och hålla dem strax under kokpunkten."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Lägga svampen tätt i en täckt ånginsats."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Mindre omgångar minskar temperaturfallet i pannan och underlättar avdunstning av den vätska som svampen släpper.",
+      "sourceIds": [
+        "source.methods",
+        "source.maillard"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.sautering-03",
+      "revision": 1,
+      "conceptId": "concept.sautering",
+      "variantKind": "cause-effect",
+      "prompt": "Varför motverkar en överfull panna ofta bryning vid sautering?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Råvarans proteiner löses genast ut i fettet."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Råvarorna kyler pannan och avger vätska som behöver avdunsta."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Fettet blir kemiskt identiskt med vatten när pannan fylls."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Råvarans stärkelse upphör att ta upp vatten."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Ytan förblir fuktigare när mycket vätska avges och temperaturen kan sjunka. Bryning gynnas av en hetare, torrare yta.",
+      "sourceIds": [
+        "source.methods",
+        "source.maillard"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.pochering-01",
+      "revision": 1,
+      "conceptId": "concept.pochering",
+      "variantKind": "definition",
+      "prompt": "Vad skiljer pochering från kraftig kokning?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Råvaran tillagas i ett tjockt lager upphettat fett."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Råvaran tillagas på en torr plåt utan vätska."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Råvaran tillagas i varm vätska utan kraftig bubblande kokning."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Råvaran tillagas enbart i ånga ovanför vätskan."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Pochering använder vätska vid en skonsammare temperatur än häftig kokning.",
+      "sourceIds": [
+        "source.methods",
+        "source.lingo"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.pochering-02",
+      "revision": 1,
+      "conceptId": "concept.pochering",
+      "variantKind": "application",
+      "prompt": "Du vill tillaga ett ömtåligt päron i kryddad vätska utan att det slås sönder av vild kokning. Vilken metod passar?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Fritering."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Sautering."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Grillning."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Pochering."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Varm, lugn vätska överför värme utan kraftig rörelse eller torr yta; därför är pochering användbart för päron.",
+      "sourceIds": [
+        "source.methods",
+        "source.lingo"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.pochering-03",
+      "revision": 1,
+      "conceptId": "concept.pochering",
+      "variantKind": "identification",
+      "prompt": "I vilket fall sker pochering snarare än ångkokning?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Päron ligger i varmt vin och småkokar inte häftigt."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Päron ligger på ett galler över varmt vatten."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Päron bryns direkt mot en het gjutjärnsyta."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Päron rostas i en torr, het ugn."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Vid pochering omger vätskan råvaran. Vid ångkokning är den i kontakt med ånga ovanför vätskan.",
+      "sourceIds": [
+        "source.methods",
+        "source.lingo"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.angkokning-01",
+      "revision": 1,
+      "conceptId": "concept.angkokning",
+      "variantKind": "definition",
+      "prompt": "Hur överförs värmen huvudsakligen till grönsaker i en ånginsats?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Genom direkt kontakt med en torr stekyta."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Genom kontakt med varm ånga som kondenserar på ytan."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Genom direkt kontakt med het olja."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Genom att grönsakerna ligger nedsänkta i vatten."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Vid ångkokning omges grönsakerna av ånga i stället för att vara i direkt kontakt med kokvattnet.",
+      "sourceIds": [
+        "source.methods",
+        "source.lingo"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.angkokning-02",
+      "revision": 1,
+      "conceptId": "concept.angkokning",
+      "variantKind": "application",
+      "prompt": "Du har en gryta, en perforerad insats och ett lock. Hur ska du placera broccoli för klassisk ångkokning?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "I ett oljebad som fyller insatsens hål."
+        },
+        {
+          "optionId": "option.b",
+          "text": "På utsidan av locket så att värme leds genom det."
+        },
+        {
+          "optionId": "option.c",
+          "text": "I insatsen ovanför vattenytan, med locket på."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Direkt mot grytans botten under vattenytan."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Insatsen håller grönsakerna ovanför vätskan och locket håller kvar ångan omkring dem.",
+      "sourceIds": [
+        "source.methods",
+        "source.lingo"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.angkokning-03",
+      "revision": 1,
+      "conceptId": "concept.angkokning",
+      "variantKind": "cause-effect",
+      "prompt": "Varför ger ångkokning normalt inte samma brynta yta som sautering?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Ångan tar bort allt naturligt socker innan tillagningen börjar."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Ångkokning förhindrar att proteiner överhuvudtaget förändras."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Vattenånga kan bara värma råvarans inre, inte ytan."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Ytan omges av fuktig ånga snarare än en het, relativt torr stekyta."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Ångmiljön håller ytan fuktig. Sautering har andra förutsättningar för hög yttemperatur och bryning.",
+      "sourceIds": [
+        "source.methods",
+        "source.lingo"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.brasering-01",
+      "revision": 1,
+      "conceptId": "concept.brasering",
+      "variantKind": "definition",
+      "prompt": "Vilken arbetsgång beskriver klassisk bräsering?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Bryn råvaran och tillaga den därefter långsamt under lock med lite vätska."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Koka råvaran kraftigt i riklig vätska och häll sedan bort vätskan."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Ångkoka råvaran och bryn den sedan i mycket fett."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Tillaga råvaran snabbt i en öppen, torr ugn."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Bräsering förenar typiskt torrvärmens bryning med fuktig, långsammare tillagning.",
+      "sourceIds": [
+        "source.lingo",
+        "source.methods"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.brasering-02",
+      "revision": 1,
+      "conceptId": "concept.brasering",
+      "variantKind": "application",
+      "prompt": "Endiver bryns först i en panna, därefter tillsätts lite fond och ett lock läggs på medan de mjuknar. Vad kallas metoden?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Grillning."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Bräsering."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Blanchering."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Pochering."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Den första bryningen och den efterföljande tillagningen i begränsad vätska under lock kännetecknar bräsering.",
+      "sourceIds": [
+        "source.lingo",
+        "source.methods"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.brasering-03",
+      "revision": 1,
+      "conceptId": "concept.brasering",
+      "variantKind": "cause-effect",
+      "prompt": "Vilken funktion har locket under den fuktiga fasen i bräsering?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Att göra vätskan varmare än en torr het panna oavsett temperatur."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Att avlägsna all vätska så att endast torrrostning återstår."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Att behålla ånga och begränsa avdunstning medan råvaran mjuknar."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Att förvandla fondens vatten till fett."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Lock håller kvar fukten och stödjer den långsamma tillagningen. En öppen kastrull avdunstar mer vatten.",
+      "sourceIds": [
+        "source.lingo",
+        "source.methods"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.blanchering-01",
+      "revision": 1,
+      "conceptId": "concept.blanchering",
+      "variantKind": "definition",
+      "prompt": "Vad avses ofta med blanchering av grönsaker i ett restaurangkök?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Lång sjudning tills grönsakerna faller sönder."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Långsam stekning i lite fett tills grönsakerna blir bruna."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Tillagning under lock ovanför en vätskeyta."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Kort kokning följd av snabb kylning för att avbryta tillagningen."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Blanchering är en kort värmebehandling. Snabb kylning används ofta för att stoppa fortsatt tillagning.",
+      "sourceIds": [
+        "source.methods"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.blanchering-02",
+      "revision": 1,
+      "conceptId": "concept.blanchering",
+      "variantKind": "application",
+      "prompt": "Du vill förbereda gröna bönor inför ett senare tillagningsmoment men behålla viss spänst. Vilken metod passar?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Blanchera dem kort och kyl dem sedan snabbt."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Bräsera dem länge med rikligt med fond."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Reducera bönorna i en öppen kastrull till en tjock massa."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Rosta dem länge tills de torkat helt."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "En kort blanchering påbörjar tillagningen; kylningen begränsar den fortsatta mjukningen.",
+      "sourceIds": [
+        "source.methods"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.blanchering-03",
+      "revision": 1,
+      "conceptId": "concept.blanchering",
+      "variantKind": "cause-effect",
+      "prompt": "Varför förs grönsaker ofta till kallt vatten efter blanchering?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "För att göra grönsakerna till en stabil emulsion."
+        },
+        {
+          "optionId": "option.b",
+          "text": "För att snabbt sänka temperaturen och bromsa fortsatt tillagning."
+        },
+        {
+          "optionId": "option.c",
+          "text": "För att få stärkelsen att brynas med aminosyror."
+        },
+        {
+          "optionId": "option.d",
+          "text": "För att öka vätskans kokpunkt så att den kokar häftigare."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Den korta värmebehandlingen fortsätter annars så länge råvaran är varm. Kylning gör processen lättare att kontrollera.",
+      "sourceIds": [
+        "source.methods"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.mirepoix-01",
+      "revision": 1,
+      "conceptId": "concept.mirepoix",
+      "variantKind": "definition",
+      "prompt": "Vilka tre grönsaker ingår typiskt i en klassisk fransk mirepoix?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Tomat, paprika och aubergine."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Kål, palsternacka och rödbeta."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Lök, morot och selleri."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Purjolök, vitlök och potatis."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "I klassisk fransk mirepoix kombineras lök, morot och selleri som aromatisk bas. Andra kök och variationer har andra baser.",
+      "sourceIds": [
+        "source.french",
+        "source.stock"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.mirepoix-02",
+      "revision": 1,
+      "conceptId": "concept.mirepoix",
+      "variantKind": "application",
+      "prompt": "Vad är huvudsyftet med att tillsätta mirepoix när du lagar grönsaksfond?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Att göra fonden till en oljeemulsion."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Att ge fonden konsistensen av smält gelatin genom enbart sellerin."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Att avlägsna allt salt genom bindning till moroten."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Att bygga upp fondens arom och smak."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Mirepoix bidrar med lösliga smak- och aromämnen. Den är inte en emulsifierare eller ett särskilt förtjockningsmedel.",
+      "sourceIds": [
+        "source.french",
+        "source.stock"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.mirepoix-03",
+      "revision": 1,
+      "conceptId": "concept.mirepoix",
+      "variantKind": "identification",
+      "prompt": "Vilken förberedelse stämmer bäst med mirepoix snarare än roux?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Att skära lök, morot och selleri för en smakbas."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Att röra samman fett och mjöl i en kastrull."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Att vispa in olja droppvis i en vattenfas."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Att koka bort vatten ur en färdig sås."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Mirepoix är grönsaksbasen. Roux är mjöl och fett som tillagas tillsammans, främst för redning.",
+      "sourceIds": [
+        "source.french",
+        "source.stock"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.roux-01",
+      "revision": 1,
+      "conceptId": "concept.roux",
+      "variantKind": "definition",
+      "prompt": "Vilka två beståndsdelar tillagas tillsammans i en klassisk roux?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Grädde och fond."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Mjöl och fett."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Äggula och vatten."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Socker och syra."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Roux består av mjöl tillagat i fett, exempelvis smör. Blandningen fungerar som redning när vätska tillsätts.",
+      "sourceIds": [
+        "source.stock",
+        "source.sauces",
+        "source.starch"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.roux-02",
+      "revision": 1,
+      "conceptId": "concept.roux",
+      "variantKind": "application",
+      "prompt": "Du ska göra en ljus béchamelsås. Vilken arbetsgång använder en klassisk ljus roux?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Kall mjölk och olja vispas samman till en dressing."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Äggula och citronsaft värms tills de blir mörkbruna."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Smör och mjöl tillagas kort innan mjölken arbetas in."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Mjölken kokas bort tills bara en liten mängd återstår."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Béchamel är en mjölkbaserad sås redd med roux. Ljus roux får inte den mörkbruna färg som används i vissa andra såser.",
+      "sourceIds": [
+        "source.stock",
+        "source.sauces",
+        "source.starch"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.roux-03",
+      "revision": 1,
+      "conceptId": "concept.roux",
+      "variantKind": "mechanism",
+      "prompt": "Varför tjocknar såsen när en roux kombineras med vätska och värms?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Fettet förångas och bildar fasta kristaller i såsen."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Mjölets proteiner blir omedelbart ren gelatin."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Stärkelsen övergår till olja som binder alla smakämnen."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Mjölets stärkelse tar upp vatten och sväller vid upphettning."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Roux sprider mjölet i fett; när vatten och värme tillkommer kan stärkelsegranuler svälla och förtjocka såsen.",
+      "sourceIds": [
+        "source.stock",
+        "source.sauces",
+        "source.starch"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.fond-01",
+      "revision": 1,
+      "conceptId": "concept.fond",
+      "variantKind": "definition",
+      "prompt": "Vad är en fonds huvudsakliga funktion i det klassiska köket?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "En smakbas att använda i exempelvis soppor, såser och grytor."
+        },
+        {
+          "optionId": "option.b",
+          "text": "En färdig redning som består av mjöl och fett."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Ett fast garnityr av mycket små grönsakstärningar."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Ett tillbehör av olja och vinäger som vispats ihop."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Fond är en smakrik kokvätska som kan ligga till grund för andra rätter; den behöver inte vara en färdig sås.",
+      "sourceIds": [
+        "source.stock",
+        "source.sauces",
+        "source.methods"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.fond-02",
+      "revision": 1,
+      "conceptId": "concept.fond",
+      "variantKind": "application",
+      "prompt": "Du vill bygga en grönsaksfond med mörkare, rostade toner. Vilket moment gör störst skillnad jämfört med en ljus fond?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Att tillsätta en kall oljeemulsion innan kokningen börjar."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Att bryna eller rosta råvarorna innan de får sjuda i vatten."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Att alltid vispa ner mjölk i fonden vid slutet."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Att enbart använda en finare sil utan att ändra tillagningen."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Bryningen ger färg och rostade smaktoner som följer med vid den senare extraktionen i vatten.",
+      "sourceIds": [
+        "source.stock",
+        "source.sauces",
+        "source.methods"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.fond-03",
+      "revision": 1,
+      "conceptId": "concept.fond",
+      "variantKind": "identification",
+      "prompt": "Du silar en långsamt sjuden vätska av aromatiska grönsaker för att använda den i flera andra rätter. Vad har du främst gjort?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "En brunoise."
+        },
+        {
+          "optionId": "option.b",
+          "text": "En vinaigrette."
+        },
+        {
+          "optionId": "option.c",
+          "text": "En grönsaksfond."
+        },
+        {
+          "optionId": "option.d",
+          "text": "En roux."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "En silad smakrik kokvätska som används som bas motsvarar fondens roll.",
+      "sourceIds": [
+        "source.stock",
+        "source.sauces",
+        "source.methods"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.reduktion-01",
+      "revision": 1,
+      "conceptId": "concept.reduktion",
+      "variantKind": "definition",
+      "prompt": "Vad innebär det att reducera en sås?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Att vispa ner fett så att vätskan blir en emulsion."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Att sila bort alla fasta ingredienser utan annan förändring."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Att tillaga mjöl och fett innan vätskan tillsätts."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Att koka bort en del av vätskan för att koncentrera innehållet."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Reduktion är avdunstning av vätska, främst vatten. En roux eller emulsion kan ändra konsistens på andra sätt.",
+      "sourceIds": [
+        "source.reduction",
+        "source.sauces"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.reduktion-02",
+      "revision": 1,
+      "conceptId": "concept.reduktion",
+      "variantKind": "application",
+      "prompt": "En salt fond har redan god smak men är för tunn. Vad behöver du särskilt beakta om du reducerar den?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Salthalten per volym kan bli högre när vatten avdunstar."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Salt förångas vanligen snabbare än vatten och försvinner därför."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Fonden blir automatiskt osaltad när den når halva volymen."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Saltets koncentration påverkas inte alls av vattenförlust."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Salt är i huvudsak kvar i kastrullen när vatten avdunstar, vilket kan göra att fonden blir alltför salt.",
+      "sourceIds": [
+        "source.reduction",
+        "source.sauces"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.reduktion-03",
+      "revision": 1,
+      "conceptId": "concept.reduktion",
+      "variantKind": "mechanism",
+      "prompt": "En liter vattenbaserad sås reduceras till ungefär en halv liter utan tillsatser. Vad händer med koncentrationen av ett löst ämne som inte förångas?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Den sjunker till ungefär en fjärdedel."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Den blir ungefär dubbelt så hög."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Den blir ungefär hälften så hög."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Den blir oförändrad."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Om mängden ämne bevaras men volymen halveras fördubblas koncentrationen ungefär. Detta gäller inte nödvändigtvis flyktiga aromer.",
+      "sourceIds": [
+        "source.reduction",
+        "source.sauces"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.emulsion-01",
+      "revision": 1,
+      "conceptId": "concept.emulsion",
+      "variantKind": "definition",
+      "prompt": "Vad är en emulsion i köket?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Ett skum där luft har bildat bubblor i en fast massa."
+        },
+        {
+          "optionId": "option.b",
+          "text": "En gel där stärkelse har svällt vid värme."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Små droppar av en vätska finfördelade i en annan vätska som den normalt inte blandar sig med."
+        },
+        {
+          "optionId": "option.d",
+          "text": "En lösning där salt lösts upp fullständigt i vatten."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Olja och vatten vill normalt separera. När den ena fasen finfördelas i den andra får man en emulsion.",
+      "sourceIds": [
+        "source.emulsion"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.emulsion-02",
+      "revision": 1,
+      "conceptId": "concept.emulsion",
+      "variantKind": "application",
+      "prompt": "Varför tillsätts olja successivt under kraftig vispning när man gör majonnäs?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "För att oljan ska förångas innan den blandas med äggulan."
+        },
+        {
+          "optionId": "option.b",
+          "text": "För att oljan ska bryta ner vattnet till fria aminosyror."
+        },
+        {
+          "optionId": "option.c",
+          "text": "För att oljan ska kristallisera till ett nätverk av stärkelse."
+        },
+        {
+          "optionId": "option.d",
+          "text": "För att oljan ska hinna finfördelas i små droppar i vattenfasen."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Gradvis tillsats och vispning hjälper till att skapa små droppar; emulgeringsmedel stabiliserar dem.",
+      "sourceIds": [
+        "source.emulsion"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.emulsion-03",
+      "revision": 1,
+      "conceptId": "concept.emulsion",
+      "variantKind": "mechanism",
+      "prompt": "Vilken roll spelar lecitin i äggula i en majonnäs?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Det hjälper till att stabilisera gränsytan mellan oljedroppar och vatten."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Det löser upp allt fett på molekylnivå till en verklig lösning."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Det gör att vattnet kokar redan vid rumstemperatur."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Det ger stärkelsegranuler en högre smältpunkt."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Lecitin har delar som interagerar med vatten respektive fett och underlättar stabilisering av droppytorna.",
+      "sourceIds": [
+        "source.emulsion"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.gelatinisering-01",
+      "revision": 1,
+      "conceptId": "concept.gelatinisering",
+      "variantKind": "definition",
+      "prompt": "Vad innebär stärkelsegelatinisering i matlagning?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Proteiner i mjöl binds till ett elastiskt glutennätverk."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Stärkelsegranuler tar upp vatten och sväller vid upphettning."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Socker bryts ned till bruna färg- och aromämnen vid torr upphettning."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Olja delas upp i små droppar och stabiliseras i vatten."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Stärkelsen förändras i närvaro av värme och vatten, vilket ofta gör blandningen tjockare.",
+      "sourceIds": [
+        "source.starch"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.gelatinisering-02",
+      "revision": 1,
+      "conceptId": "concept.gelatinisering",
+      "variantKind": "application",
+      "prompt": "Varför rörs majsstärkelse ofta ut i lite kall vätska innan den tillsätts i en varm sås?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "För att skapa en stabil emulsion av stärkelse och olja."
+        },
+        {
+          "optionId": "option.b",
+          "text": "För att utveckla ett glutennätverk i stärkelsen."
+        },
+        {
+          "optionId": "option.c",
+          "text": "För att sprida stärkelsen jämnt innan den börjar tjockna."
+        },
+        {
+          "optionId": "option.d",
+          "text": "För att karamellisera stärkelsen vid rumstemperatur."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Om torr stärkelse möter varm vätska lokalt kan ytlagret snabbt tjockna och kapsla in torra klumpar. En kall slurry fördelar partiklarna.",
+      "sourceIds": [
+        "source.starch"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.gelatinisering-03",
+      "revision": 1,
+      "conceptId": "concept.gelatinisering",
+      "variantKind": "mechanism",
+      "prompt": "Vilken förutsättning behövs för att stärkelse ska gelatiniseras på det sätt som reder en sås?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Enbart torrt mjöl och låg temperatur."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Enbart fett och frånvaro av vatten."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Stora mängder luft och mekanisk vispning utan vätska."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Tillräckligt med vatten och värme."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Stärkelsegranuler behöver både vätska och upphettning för att genomgå den förändring som ger förtjockning.",
+      "sourceIds": [
+        "source.starch"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.maillard-01",
+      "revision": 1,
+      "conceptId": "concept.maillard",
+      "variantKind": "definition",
+      "prompt": "Vilka ämnestyper deltar i Maillardreaktionen?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Reducerande sockerarter och aminogrupper."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Enbart rena sockerarter utan aminogrupper."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Olja och vatten utan lösta ämnen."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Stärkelse och vatten utan andra reaktanter."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Reaktionen sker mellan en reducerande sockerart och tillgängliga aminogrupper. Ren sockers karamellisering är en annan typ av process.",
+      "sourceIds": [
+        "source.maillard"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.maillard-02",
+      "revision": 1,
+      "conceptId": "concept.maillard",
+      "variantKind": "application",
+      "prompt": "Du vill ge tofu en kraftigt brynt yta. Vilken praktisk förändring gynnar ofta Maillardbryning?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Vispa tofun med kallt vatten till ett skum."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Torka ytan och stek i en het panna."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Låt ytan vara täckt av vatten och sjud försiktigt."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Tillaga tofun enbart i sval olja."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "En torrare yta kan nå högre temperatur under stekning utan att mycket tillförd värme först går åt till att förånga ytvatten.",
+      "sourceIds": [
+        "source.maillard"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.maillard-03",
+      "revision": 1,
+      "conceptId": "concept.maillard",
+      "variantKind": "identification",
+      "prompt": "Vilken situation är mest typisk för Maillardreaktionens bidrag till smaken?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Olja och vinäger som separerar efter vispning."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Majsstärkelse som börjar förtjocka en vattenbaserad sås."
+        },
+        {
+          "optionId": "option.c",
+          "text": "En brödyta som bryns under bakningen."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Rent strösocker som smälter och blir brunt i en kastrull."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Bröd innehåller både sockerarter och proteiner, och Maillardreaktionen bidrar till skorpans färg och arom. Ren upphettad sackaros karamelliseras.",
+      "sourceIds": [
+        "source.maillard"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.karamellisering-01",
+      "revision": 1,
+      "conceptId": "concept.karamellisering",
+      "variantKind": "definition",
+      "prompt": "Vilken beskrivning stämmer bäst med karamellisering?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Reducerande socker måste reagera med aminogrupper för att processen alls ska ske."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Stärkelsegranuler sväller i vatten och bildar en tjock vätska."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Fett fördelas som droppar i en annan vätska."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Sockerarter förändras vid upphettning och utvecklar bland annat färg och arom."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Karamellisering kan ske i rent socker utan tillsats av protein. Maillardreaktionen behöver aminogrupper.",
+      "sourceIds": [
+        "source.caramel",
+        "source.maillard"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.karamellisering-02",
+      "revision": 1,
+      "conceptId": "concept.karamellisering",
+      "variantKind": "identification",
+      "prompt": "Rent strösocker värms och blir bärnstensbrunt, utan tillsatt mjölk eller andra proteinkällor. Vilken process är mest relevant?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Karamellisering."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Stärkelsegelatinisering."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Emulgering."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Glutenbildning."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Vid upphettning kan socker genomgå kemiska förändringar som ger karamellens färg och arom.",
+      "sourceIds": [
+        "source.caramel",
+        "source.maillard"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.karamellisering-03",
+      "revision": 1,
+      "conceptId": "concept.karamellisering",
+      "variantKind": "mechanism",
+      "prompt": "Varför är det missvisande att kalla all brun färg från upphettning för Maillardreaktion?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Brynande livsmedel innehåller aldrig sockerarter."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Socker kan också karamelliseras utan att aminogrupper deltar."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Alla bruna ämnen måste ha utgått från stärkelse i vatten."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Maillardreaktionen ger endast vita färgämnen."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Flera kemiska processer ger bryning. Karamellisering och Maillardreaktion skiljs bland annat åt genom vilka reaktanter som behövs.",
+      "sourceIds": [
+        "source.caramel",
+        "source.maillard"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.gluten-01",
+      "revision": 1,
+      "conceptId": "concept.gluten",
+      "variantKind": "definition",
+      "prompt": "Vad bildas glutennätverket i en vetedeg främst av?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Mjölkfett som löses upp i salt."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Jästceller som övergår till ett elastiskt protein."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Veteproteiner som hydreras och samverkar."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Potatisstärkelse som karamelliseras."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Gliadin och glutenin i vete bidrar till glutenstrukturen när de kommer i kontakt med vatten och blandas.",
+      "sourceIds": [
+        "source.flour"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.gluten-02",
+      "revision": 1,
+      "conceptId": "concept.gluten",
+      "variantKind": "application",
+      "prompt": "Ett jäst vetebröd ska få en elastisk deg som kan hålla kvar gas. Vilken åtgärd främjar i regel nätverkets utveckling?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Värm torrt socker tills det karamelliseras och tillsätt det utan vatten."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Byt ut allt vetemjöl mot ren olja och vispa."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Undvik att mjölet överhuvudtaget kommer i kontakt med vätska."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Blanda mjöl med vatten och bearbeta degen lämpligt."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Hydrering och bearbetning kan utveckla glutennätverket, som sedan bär upp gasfyllda hålrum i degen.",
+      "sourceIds": [
+        "source.flour"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.gluten-03",
+      "revision": 1,
+      "conceptId": "concept.gluten",
+      "variantKind": "cause-effect",
+      "prompt": "Varför vill man ofta begränsa glutenutvecklingen i en mör, spröd vetemjölsdeg?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Ett starkt elastiskt nätverk tenderar att ge en segare struktur."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Gluten ger alltid en kraftig bitter smak oavsett mängd."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Gluten får allt vatten att avdunsta vid rumstemperatur."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Gluten gör att mjölets stärkelse blir rent fett."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "En spröd deg eftersträvar andra egenskaper än en elastisk bröddeg. Begränsad hydrering och bearbetning kan minska nätverkets utveckling.",
+      "sourceIds": [
+        "source.flour"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.potatisstruktur-01",
+      "revision": 1,
+      "conceptId": "concept.potatisstruktur",
+      "variantKind": "definition",
+      "prompt": "Vilken skillnad är vanligtvis mest relevant mellan fast och mjölig potatis?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Skillnaden gäller bara skalets färg, inte konsistensen."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Fast potatis håller oftare formen vid kokning; mjölig blir lättare sönderfallande."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Fast potatis saknar stärkelse helt medan mjölig består av ren stärkelse."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Mjölig potatis håller alltid formen bättre än fast i vätska."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Kategorierna beskriver kokegenskaper. Båda typerna innehåller stärkelse och det finns variation inom grupperna.",
+      "sourceIds": [
+        "source.potato"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.potatisstruktur-02",
+      "revision": 1,
+      "conceptId": "concept.potatisstruktur",
+      "variantKind": "application",
+      "prompt": "Du ska göra en kall potatissallad med tydliga hela skivor. Vilken råvara är ett rimligt förstaval?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "En potatis vald enbart efter röd skalfärg."
+        },
+        {
+          "optionId": "option.b",
+          "text": "En potatis vald enbart efter storlek."
+        },
+        {
+          "optionId": "option.c",
+          "text": "En fastkokande potatissort."
+        },
+        {
+          "optionId": "option.d",
+          "text": "En uttalat mjölig potatissort som lätt faller sönder."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Fastkokande potatis bibehåller i regel strukturen bättre, vilket passar en sallad med hela bitar.",
+      "sourceIds": [
+        "source.potato"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.potatisstruktur-03",
+      "revision": 1,
+      "conceptId": "concept.potatisstruktur",
+      "variantKind": "cause-effect",
+      "prompt": "Varför kan en mjölig potatissort vara mindre lämplig än en fast sort i en soppa där hela potatisbitar önskas?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Den mjöliga sorten innehåller inget vatten och kan inte värmas."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Den fasta sorten saknar stärkelse och löser därför inte upp sig."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Den mjöliga sorten blir alltid hårdare än den fasta sorten vid kokning."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Den mjöliga sorten tenderar att falla sönder lättare i vätskan."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Mjöliga sorter tenderar att brytas sönder lättare vid kokning, medan fasta sorter oftare håller formen. Det finns variation mellan olika sorter.",
+      "sourceIds": [
+        "source.potato"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.umami-01",
+      "revision": 1,
+      "conceptId": "concept.umami",
+      "variantKind": "definition",
+      "prompt": "Vad är umami?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "En grundsmak förknippad bland annat med glutamat."
+        },
+        {
+          "optionId": "option.b",
+          "text": "En doftkategori som bara kan uppfattas genom näsan."
+        },
+        {
+          "optionId": "option.c",
+          "text": "En kemisk beteckning för all sälta i mat."
+        },
+        {
+          "optionId": "option.d",
+          "text": "En tillagningsmetod som bygger på långsam kokning."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Umami är en grundsmak. Glutamat bidrar till den, men sälta och arom är separata sensoriska egenskaper.",
+      "sourceIds": [
+        "source.umami-taste",
+        "source.washoku"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.umami-02",
+      "revision": 1,
+      "conceptId": "concept.umami",
+      "variantKind": "mechanism",
+      "prompt": "Vilken kombination kan ge en förstärkt umamiupplevelse?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Rent fett och kvävgas."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Glutamat och inosinat."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Sackaros och mjölkstärkelse."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Citronsyra och rent vatten."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Glutamat och vissa nukleotider, till exempel inosinat, kan tillsammans ge en starkare umamieffekt än ämnena var för sig.",
+      "sourceIds": [
+        "source.umami-taste",
+        "source.washoku"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.umami-03",
+      "revision": 1,
+      "conceptId": "concept.umami",
+      "variantKind": "identification",
+      "prompt": "Vilken beskrivning skiljer umami från sälta?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Enbart en bränd arom som uppkommer vid grillning."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Den sura smaken som uppstår när pH sjunker."
+        },
+        {
+          "optionId": "option.c",
+          "text": "En fyllig smak kopplad till bland annat glutamat, inte nödvändigtvis hög salthalt."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Samma smak som salt, men alltid med lägre intensitet."
+        }
+      ],
+      "correctOptionId": "option.c",
+      "rationale": "Umami och sälta är skilda grundsmaker. Ett livsmedel kan bidra med umami utan att det förklaras enbart av salt.",
+      "sourceIds": [
+        "source.umami-taste",
+        "source.washoku"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.dashi-01",
+      "revision": 1,
+      "conceptId": "concept.dashi",
+      "variantKind": "definition",
+      "prompt": "Vad är dashi i det japanska köket?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "En risvinäger som främst används för syrlighet."
+        },
+        {
+          "optionId": "option.b",
+          "text": "En metod för att skära fisk i små kuber."
+        },
+        {
+          "optionId": "option.c",
+          "text": "En söt risbaserad efterrätt med karamell."
+        },
+        {
+          "optionId": "option.d",
+          "text": "En smakrik basvätska som används i flera olika rätter."
+        }
+      ],
+      "correctOptionId": "option.d",
+      "rationale": "Dashi är en buljongliknande bas som bärare av bland annat umamismak.",
+      "sourceIds": [
+        "source.washoku",
+        "source.washoku-book"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.dashi-02",
+      "revision": 1,
+      "conceptId": "concept.dashi",
+      "variantKind": "culture",
+      "prompt": "Vilken kombination är typisk för klassisk kombu-katsuobushi-dashi?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Kombutång och torkade bonitoflingor."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Morot och gräddfil."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Rosmarin och gräddmjölk."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Korianderfrön och risvinäger."
+        }
+      ],
+      "correctOptionId": "option.a",
+      "rationale": "Kombu bidrar med glutamat; katsuobushi bidrar bland annat med inosinat. Kombinationen är klassisk i japansk matlagning.",
+      "sourceIds": [
+        "source.washoku",
+        "source.washoku-book"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "questionId": "question.dashi-03",
+      "revision": 1,
+      "conceptId": "concept.dashi",
+      "variantKind": "application",
+      "prompt": "Du vill göra en dashi utan fisk men med traditionella ingredienser som bidrar med umami. Vilket val passar?",
+      "options": [
+        {
+          "optionId": "option.a",
+          "text": "Torkade bonitoflingor och shiitake."
+        },
+        {
+          "optionId": "option.b",
+          "text": "Kombu och torkad shiitake."
+        },
+        {
+          "optionId": "option.c",
+          "text": "Kombu och katsuobushi."
+        },
+        {
+          "optionId": "option.d",
+          "text": "Torkad ansjovis och kombu."
+        }
+      ],
+      "correctOptionId": "option.b",
+      "rationale": "Kombu och shiitake är fiskfria råvaror med umamibidrag. Katsuobushi, ansjovis och bonito är fisk.",
+      "sourceIds": [
+        "source.washoku",
+        "source.washoku-book"
+      ],
+      "shuffleAllowed": true,
+      "safetyCritical": false,
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "source.knife",
+      "revision": 1,
+      "title": "Kitchen Language: What Are The Basic Knife Cuts?",
+      "publisher": "MICHELIN Guide",
+      "editionOrDate": "Webbversion läst 2026-12-28",
+      "section": "Mise en place, uniform cuts, julienne, brunoise, chiffonade",
+      "url": "https://guide.michelin.com/en/article/dining-in/kitchen-language-what-are-the-different-knife-cuts",
+      "kind": "professional",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.french",
+      "revision": 1,
+      "title": "Why Study at a French Culinary Institute?",
+      "publisher": "Auguste Escoffier School of Culinary Arts",
+      "editionOrDate": "Webbversion läst 2026-12-28",
+      "section": "French cooking terminology: mise en place, knife cuts, mirepoix, roux",
+      "url": "https://www.escoffier.edu/blog/value-of-culinary-education/why-study-at-a-french-culinary-institute/",
+      "kind": "professional",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.methods",
+      "revision": 1,
+      "title": "Culinary Arts",
+      "publisher": "Pearson",
+      "editionOrDate": "Webb-PDF läst 2026-12-28",
+      "section": "Dry heat and moist heat cooking methods; stocks and sauces",
+      "url": "https://www.pearson.com/content/dam/global-store/en-us/schools/states/Utah/CulinaryArts.pdf",
+      "kind": "professional",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.lingo",
+      "revision": 1,
+      "title": "Culinary Lingo",
+      "publisher": "Academy of Nutrition and Dietetics",
+      "editionOrDate": "Webbversion läst 2026-12-28",
+      "section": "Cooking methods, particularly braising and simmering",
+      "url": "https://www.eatright.org/food/food-preparation/cooking-tips/culinary-lingo",
+      "kind": "professional",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.stock",
+      "revision": 1,
+      "title": "Foundation sauces and stocks (CTE instructional material)",
+      "publisher": "Illinois State Board of Education",
+      "editionOrDate": "Webb-PDF läst 2026-12-28",
+      "section": "Stocks: light and brown stock; roux and sauces",
+      "url": "https://www.isbe.net/CTEDocuments/FCS-L700083.pdf",
+      "kind": "official",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.sauces",
+      "revision": 1,
+      "title": "Professional Cooking, chapter 9",
+      "publisher": "Wayne Gisslen / Wiley (hosted by Escoffier School)",
+      "editionOrDate": "2018",
+      "section": "Sauce preparation, roux, reduction and deglazing",
+      "url": "https://resources.escoffier.edu/textbooks/gisslen/professional_cooking_09.pdf",
+      "kind": "professional",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.reduction",
+      "revision": 1,
+      "title": "3 Ways to Know When Your Sauce Has Reduced",
+      "publisher": "The Kitchn",
+      "editionOrDate": "2015; webbversion läst 2026-12-28",
+      "section": "Why reduce liquids when cooking?",
+      "url": "https://www.thekitchn.com/3-ways-to-know-when-your-sauce-has-reduced-226380",
+      "kind": "professional",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.emulsion",
+      "revision": 1,
+      "title": "Experiments In Food Science Laboratory Manual, Volume 2",
+      "publisher": "Mississippi State University Extension",
+      "editionOrDate": "Webbversion läst 2026-12-28",
+      "section": "Mayonnaise experiment: emulsion, lecithin, dispersing oil",
+      "url": "https://cto.extension.msstate.edu/publications/experiments-food-science-laboratory-manual-volume-2",
+      "kind": "academic",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.starch",
+      "revision": 1,
+      "title": "Types of Thickening Agents – Understanding Ingredients for the Canadian Baker",
+      "publisher": "BCcampus Open Education",
+      "editionOrDate": "Webbversion läst 2026-12-28",
+      "section": "Starches, cornstarch, use of starch as thickener",
+      "url": "https://opentextbc.ca/ingredients/chapter/types-of-thickening-agents/",
+      "kind": "academic",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.flour",
+      "revision": 1,
+      "title": "Flour in Baking – Understanding Ingredients for the Canadian Baker",
+      "publisher": "BCcampus Open Education",
+      "editionOrDate": "Webbversion läst 2026-12-28",
+      "section": "Gluten formation and role of wheat flour proteins",
+      "url": "https://opentextbc.ca/ingredients/chapter/flour-in-baking/",
+      "kind": "academic",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.maillard",
+      "revision": 1,
+      "title": "The Maillard Reaction",
+      "publisher": "Kansas State University Extension",
+      "editionOrDate": "2022-08-15",
+      "section": "Browning reactions of proteins/amino acids and sugars; distinction from caramelization",
+      "url": "https://www.k-state.edu/news/wild-west-district/articles/2022/08/the-maillard-reaction.html",
+      "kind": "academic",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.caramel",
+      "revision": 1,
+      "title": "Science of Candy: Caramelization & Caramels",
+      "publisher": "Exploratorium",
+      "editionOrDate": "Webbversion läst 2026-12-28",
+      "section": "Caramelization of sugar, distinction from browning involving proteins",
+      "url": "https://annex.exploratorium.edu/cooking/candy/caramels-story.html",
+      "kind": "academic",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.potato",
+      "revision": 1,
+      "title": "Foodservice Guide to Fresh Potatoes",
+      "publisher": "Potatoes USA",
+      "editionOrDate": "Webb-PDF läst 2026-12-28",
+      "section": "Starch and texture: mealy versus waxy potatoes, cooking applications",
+      "url": "https://potatoesusa.com/wp-content/uploads/Foodservice-Guide-to-Fresh-Potatoes.pdf",
+      "kind": "professional",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.washoku",
+      "revision": 1,
+      "title": "Dashi & Umami – Washoku World Challenge",
+      "publisher": "Ministry of Agriculture, Forestry and Fisheries, Japan (MAFF)",
+      "editionOrDate": "Arkivsida läst 2026-12-28",
+      "section": "Dashi ingredients, glutamate and inosinate, umami",
+      "url": "https://www.maff.go.jp/e/policies/market/washoku-world-challenge/en/learning_03.html",
+      "kind": "official",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.washoku-book",
+      "revision": 1,
+      "title": "Washoku: Traditional Japanese Food",
+      "publisher": "Ministry of Agriculture, Forestry and Fisheries, Japan (MAFF)",
+      "editionOrDate": "Engelskspråkig webb-PDF läst 2026-12-28",
+      "section": "Dashi ingredients, pp. 38–39: kombu, katsuo, dried shiitake. Not used for classification of basic tastes.",
+      "url": "https://www.maff.go.jp/j/shokusan/gaisyoku/pamphlet/pdf/washoku_english.pdf",
+      "kind": "official",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "sourceId": "source.umami-taste",
+      "revision": 1,
+      "title": "An Interview with Ole Mouritsen",
+      "publisher": "Columbia University Press",
+      "editionOrDate": "Webbversion läst 2026-12-28",
+      "section": "Umami as basic taste; glutamate and dashi; interaction with other tastes",
+      "url": "https://cup.columbia.edu/author-interviews/mouritsen-umami/",
+      "kind": "academic",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-28"
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "asset.julienne",
+      "revision": 1,
+      "path": "assets/julienne.png",
+      "sha256": "f95e09e0d011132bbb24076b6de8c5c97c16f27dd5ade7f74fe6573c77071804",
+      "mediaType": "image/png",
+      "neutralAltText": "Schematisk bild av morotsbitar formade som långa, smala stavar.",
+      "postAnswerDescription": "Julienne: tunna rektangulära stavar. Diagrammet är schematiskt och anger inga exakta mått.",
+      "origin": "original",
+      "rights": {
+        "status": "cleared",
+        "basis": "owned",
+        "licenseOrPermission": "Originalillustration skapad för projektet; inga externa bildkällor. Ingen generell återanvändningslicens beslutad.",
+        "attribution": "L'Institut des Hautes Études de la Patate (geometrisk illustration)"
+      },
+      "verificationStatus": "approved",
+      "verifiedOn": "2026-12-28"
+    },
+    {
+      "assetId": "asset.brunoise",
+      "revision": 1,
+      "path": "assets/brunoise.png",
+      "sha256": "f45998e19bf2edb8db3c5d824372251b6d4c652967782a2d6effc2e156354ef3",
+      "mediaType": "image/png",
+      "neutralAltText": "Schematisk bild av många små morotsbitar med ungefär lika långa kanter i alla riktningar.",
+      "postAnswerDescription": "Brunoise: mycket små, regelbundna kuber. Diagrammet är schematiskt och anger inga exakta mått.",
+      "origin": "original",
+      "rights": {
+        "status": "cleared",
+        "basis": "owned",
+        "licenseOrPermission": "Originalillustration skapad för projektet; inga externa bildkällor. Ingen generell återanvändningslicens beslutad.",
+        "attribution": "L'Institut des Hautes Études de la Patate (geometrisk illustration)"
+      },
+      "verificationStatus": "approved",
+      "verifiedOn": "2026-12-28"
+    }
+  ],
+  "retiredIds": {
+    "topicIds": [],
+    "conceptIds": [],
+    "questionIds": [],
+    "sourceIds": [],
+    "assetIds": []
+  }
+}

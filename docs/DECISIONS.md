@@ -57,3 +57,8 @@ JSON Schema Draft 2020-12 för kompletta snapshots, med en separat TypeScript-va
 ## ADR-007 – Studie- och repetitionsmotor (implementerad i 2B)
 
 Patate-baseline-1 använder 10 min återinlärning och fasta dagintervall 1/3/7/14/30/60/90/120/180, med skilda frågor och verklig 24 h fördröjd evidens i konceptstatus. Det är ett justerbart, versionsbundet heuristiskt första val. Explicit kalenderdag + UTC-epoch-ms. Pure-funktioner, append-only events, återuppbyggbar projektion, idempotent submission och verifierat studiepass. Före Androidpersistens krävs transaktionell append med unika event/presentation-ID:n + logghuvudkontroll. [Studie- och repetitionsmotor v1](STUDY-ENGINE-v1.md), [verifiering](VALIDATION-STAGE-2B.md). Lång replaysvarstid ska adresseras genom verifierbar cache/checkpoints och mobilmätning inför mogen app.
+
+
+## ADR-008 – Obegränsade studier (2C)
+
+Produktbeslut: inga förvalda dags- eller passtak, inte heller för nya koncept. Förfallna frågor och pedagogiskt prioriterade varianter först; därefter nya koncept och extraövning. Två mellanliggande svar om andra koncept eller tio minuter krävs även för extraövning; svar med kort mellanrum ska inte höja konceptstatus till befäst. Valfria tak och avstängd extraövning stöds i motorn, utan krav på att en inställningsvy byggs redan i 0.1. Gamla review events bevaras; väntande, ej registrerade presentationer skapas om. Se [studie- och repetitionsmotor](STUDY-ENGINE-v1.md) och [2C-verifiering](VALIDATION-STAGE-2C.md).

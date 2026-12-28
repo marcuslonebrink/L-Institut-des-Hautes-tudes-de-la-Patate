@@ -6,7 +6,7 @@ import { STUDY_MODEL_VERSION, StudyError } from "./types.ts";
 import type { AnswerInput, AnswerResult, CandidateReason, Catalog, ConceptProjection, Feedback, Presentation, ReviewEvent, SessionPlan, SessionStats, StudyProjection, StudySettings } from "./types.ts";
 import type { Question } from "../content/types.ts";
 
-export const DEFAULT_STUDY_SETTINGS:Readonly<StudySettings>=Object.freeze({questionLimit:10,newConceptLimit:3});
+export const DEFAULT_STUDY_SETTINGS:Readonly<StudySettings>=Object.freeze({questionLimit:null,newConceptLimit:null,continuePractice:true});
 /** Two intervening presentations from other concepts can permit a short
  * recovery variant, but never turn it into delayed mastery evidence. */
 const MIN_INTERVENING=2;
@@ -14,8 +14,13 @@ type Candidate={questionId:string;conceptId:string;reason:CandidateReason;rank:n
 const REASONS={ "revision-review":0,"delayed-variant":1,"recovery-variant":1,"due":2,"new-concept":3 } as const;
 
 function normalizedSettings(settings:StudySettings):StudySettings{
-  if(!settings||!Number.isSafeInteger(settings.questionLimit)||settings.questionLimit<1||settings.questionLimit>100||!Number.isSafeInteger(settings.newConceptLimit)||settings.newConceptLimit<0||settings.newConceptLimit>settings.questionLimit)throw new StudyError("invalid-settings","Passet får ha 1–100 frågor och 0–passlängd nya koncept.");
-  return {questionLimit:settings.questionLimit,newConceptLimit:settings.newConceptLimit};
+  const q=settings?.questionLimit,n=settings?.newConceptLimit;
+  if(!settings||!(q===null||(typeof q==="number"&&Number.isSafeInteger(q)&&q>=1))||
+     !(n===null||(typeof n==="number"&&Number.isSafeInteger(n)&&n>=0))||
+     (q!==null&&n!==null&&n>q)||
+     (settings.continuePractice!==undefined&&typeof settings.continuePractice!=="boolean"))
+    throw new StudyError("invalid-settings","Tak måste vara positiva heltal (nya koncept kan vara 0) eller null för obegränsat.");
+  return {questionLimit:q,newConceptLimit:n,continuePractice:settings.continuePractice??(q===null&&n===null)};
 }
 function sortedOptions(q:Readonly<Question>,seed:string):{optionId:string;text:string}[]{
   const options=q.options.map(o=>({optionId:o.optionId,text:o.text}));
@@ -53,13 +58,16 @@ function nextWithProjection(catalog:Catalog,events:readonly ReviewEvent[],projec
   const sessionEvents=events.filter(e=>e.sessionId===sessionId);
   const first=new Map<string,string>();
   for(const e of events)if(!first.has(e.conceptId))first.set(e.conceptId,e.sessionId);
-  const newConcepts=[...first.values()].filter(id=>id===sessionId).length,remaining=Math.max(0,settings.questionLimit-sessionEvents.length);
-  const dueIds=new Set(summary.dueQuestionIds),backlog=remaining>0&&dueIds.size>=remaining;
+  const newConcepts=[...first.values()].filter(id=>id===sessionId).length,remaining=settings.questionLimit===null?null:Math.max(0,settings.questionLimit-sessionEvents.length);
+  const atNewLimit=settings.newConceptLimit!==null&&newConcepts>=settings.newConceptLimit;
+  const dueIds=new Set(summary.dueQuestionIds),backlog=remaining!==null&&remaining>0&&dueIds.size>=remaining;
   const stats:SessionStats={answered:sessionEvents.length,correct:sessionEvents.filter(e=>e.correct).length,remaining,newConcepts,dueQuestions:dueIds.size,newConceptsPaused:backlog};
   const stop=(reason:Extract<SessionPlan,{kind:"stop"}>["reason"],nextCheckAtMs:number|null):SessionPlan=>({kind:"stop",reason,stats,nextCheckAtMs});
-  if(!remaining)return stop("session-limit",null);
+  if(remaining===0)return stop("session-limit",null);
   const candidates:Candidate[]=[];
   let earliest:number|null=null,blockedSpacing=false,hasNew=false;
+  const lastQuestionExposure=new Map<string,number>();
+  for(const event of events)lastQuestionExposure.set(event.questionId,event.sequence);
   const updateEarliest=(ms:number)=>{if(ms>nowMs&&(earliest===null||ms<earliest))earliest=ms;};
   for(const concept of Object.values(projection.concepts)){
     const ids=catalog.questionIdsByConcept.get(concept.conceptId)||[];
@@ -67,7 +75,7 @@ function nextWithProjection(catalog:Catalog,events:readonly ReviewEvent[],projec
     const last=concept.lastEvent;
     if(!concept.introduced){
       hasNew=true;
-      if(backlog||newConcepts>=settings.newConceptLimit)continue;
+      if(backlog||atNewLimit)continue;
       const id=pickFirst(catalog,ids);if(!id)continue;
       const prereqs=catalog.concepts.get(concept.conceptId)!.prerequisiteIds;
       const unmet=prereqs.filter(p=>projection.concepts[p]?.classification!=="mastered").length;
@@ -91,7 +99,7 @@ function nextWithProjection(catalog:Catalog,events:readonly ReviewEvent[],projec
     if(unseen.length&&!delayed)updateEarliest(Math.max(last.answeredAtMs+DAY_MS,nowMs+RECOVERY_MS));
     const recoveryAvailable=!backlog&&!last.correct&&ids.some(id=>id!==last.questionId&&!dueIds.has(id));
     if(!shortReady){
-      if(due.length||recoveryAvailable){
+      if(due.length||recoveryAvailable||settings.continuePractice){
         blockedSpacing=true;updateEarliest(last.answeredAtMs+RECOVERY_MS);
       }
       continue;
@@ -117,12 +125,25 @@ function nextWithProjection(catalog:Catalog,events:readonly ReviewEvent[],projec
       const id=pickVariant(catalog,alternatives,last,concept);
       if(id)candidates.push({questionId:id,conceptId:concept.conceptId,reason:"recovery-variant",rank:due.length?0:1,dueKey:conceptDue,need,preference:REASONS["recovery-variant"],unmet:0});
     }
+    // Intensive practice is a fallback, never a priority over real reviews,
+    // delayed variants, recovery or genuinely new concepts. The existing
+    // evidence and interval rules still apply to every answer.
+    if(settings.continuePractice){
+      if(unseen.length){
+        const id=pickVariant(catalog,[...unseen],last,concept)!;
+        candidates.push({questionId:id,conceptId:concept.conceptId,reason:"extra-variant",rank:3,dueKey:last.sequence,need,preference:0,unmet:0});
+      }
+      for(const id of ids){
+        if(projection.questions[id].status==="unseen"||dueIds.has(id))continue;
+        candidates.push({questionId:id,conceptId:concept.conceptId,reason:"extra-practice",rank:4,dueKey:lastQuestionExposure.get(id)??last.sequence,need,preference:id===last.questionId?1:0,unmet:0});
+      }
+    }
   }
   candidates.sort(compareCandidate);
   const chosen=candidates[0];
   if(!chosen){
     if(blockedSpacing)return stop(backlog?"backlog":"cooldown",earliest);
-    if(hasNew&&newConcepts>=settings.newConceptLimit)return stop("new-concept-limit",earliest);
+    if(hasNew&&atNewLimit)return stop("new-concept-limit",earliest);
     if(backlog)return stop("backlog",earliest);
     return stop("nothing-due",earliest);
   }

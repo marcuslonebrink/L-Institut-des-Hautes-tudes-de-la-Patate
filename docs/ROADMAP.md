@@ -22,8 +22,8 @@ Arbetet utförs i mindre verifierbara moment. Vid varje övergång ska resultat,
 
 - **2A – Datakontrakt (genomfört):** maskinläsbart schema, ID-policy, exempeldata, validator och felhantering; se [verifiering](VALIDATION-STAGE-2A.md).
 - **2B – Studie-/repetitionsmotor (genomfört):** rena funktioner, lagringsoberoende API, deterministiska tester inklusive missade dagar och fellärda koncept; se [verifiering](VALIDATION-STAGE-2B.md).
-- **2C – Pilotinnehåll:** redaktionell metod, omkring 20 koncept och 60–80 förklarade frågor som granskas innan de inkluderas i appen.
+- **2C – Pilotinnehåll (genomfört på prototypnivå):** 20 koncept, 62 frågor, 16 källor och två originalillustrationer. Obegränsat studiepass och kontroll av pilotpaketet; [verifiering](VALIDATION-STAGE-2C.md). AI-redaktionell granskning, oberoende sakkunniggranskning kvarstår.
 - **2D – Simulering:** virtuella studier över tid, variation, undvikande av överlast, uppföljning av kunskap på ny variant; dokumenterad begränsning av modellen.
 - **2E – Beslutspunkt:** verifiera datakontrakt, motor och prototyp av innehåll tillsammans. Gå inte till Androidskalet innan grunden är stabil.
 
-Nästa konkreta moment: 2C.
+Nästa konkreta moment: 2D.
