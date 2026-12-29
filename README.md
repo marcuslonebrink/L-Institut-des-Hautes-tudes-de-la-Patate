@@ -8,7 +8,9 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 5E: [tredje stora kunskapsexpansionen](docs/VALIDATION-STAGE-5E.md) – ny separat 0.4.0-kandidat med 100 koncept, 442 frågor, 115 faktakällor och 50 bilder (48 fotografier + två originaldiagram). 24 nya koncept, 112 nya frågor och 16 nya licensierade fotografier. Exakt additivt; 170 lokala kärntester, 25 webbläsarregressioner, schemagrind och offlineförhandsvisning godkända. Aktiva Androidversionen och studiehistoriken ändras först i 5F. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.4.0`.
+Etapp 5F: [fjärde kunskapsexpansionen](docs/VALIDATION-STAGE-5F.md) – ny separat 0.5.0-kandidat med 124 koncept, 554 frågor, 158 faktakällor och 66 bilder (64 CC-fotografier + två originaldiagram). 24 nya koncept, 112 nya frågor och 16 nya licensierade fotografier. Exakt additivt relativt 0.4.0; 178 lokala kärntester, schemagrind och offlineförhandsvisning. Ingen aktivering, migration eller ny APK. Arbetsmål minst 1 000 frågor genom 5J, samlad granskning i 5K och aktivering i 5L. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.5.0`.
+
+Etapp 5E: [tredje stora kunskapsexpansionen](docs/VALIDATION-STAGE-5E.md) – ny separat 0.4.0-kandidat med 100 koncept, 442 frågor, 115 faktakällor och 50 bilder (48 fotografier + två originaldiagram). 24 nya koncept, 112 nya frågor och 16 nya licensierade fotografier. Exakt additivt; 170 lokala kärntester, 25 webbläsarregressioner, schemagrind och offlineförhandsvisning godkända. Aktiva Androidversionen och studiehistoriken förblir oförändrade; enligt reviderad plan sker samlad aktivering i 5L. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.4.0`.
 
 Etapp 5D: [säker aktivering av kunskapsbank 0.3.0](docs/VALIDATION-STAGE-5D.md), Android 0.3.0-alpha.2 (versionCode 9). 76 koncept, 330 frågor, 34 bilder. Direkt 0.1.1 → 0.3.0 eller 0.2.0 → 0.3.0 med exakt bevarad blandhistorik, helkatalog- och prefixreplay, atomär scope-CAS och inga ändringar i frågebanken. [CI godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52578262704): 162 kärntester, 25 webbläsartester och 15/15 native; ren installation, direkt och sekventiell uppgradering, exakt 73 tidigare eventrader och 75 svar efter non-debug release och omstart offline. Privat 0.3.0-alpha.2 signerad och verifierad. Fysisk acceptans återstår.
 
@@ -57,6 +59,7 @@ Etapp 3D: [automatiserad uppgraderings- och releasegrind godkänd](https://githu
 - [Andra kunskapsexpansionen 5C](docs/VALIDATION-STAGE-5C.md)
 - [Aktivering och migrering 5D](docs/VALIDATION-STAGE-5D.md)
 - [Kunskapsexpansion 5E](docs/VALIDATION-STAGE-5E.md)
+- [Kunskapsexpansion 5F](docs/VALIDATION-STAGE-5F.md)
 - [Redaktionell kvalitetsgrind 3C](docs/PILOT-EDITORIAL-AUDIT-3C.md)
 - [Enhetsacceptans](docs/ANDROID-ACCEPTANCE.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)
