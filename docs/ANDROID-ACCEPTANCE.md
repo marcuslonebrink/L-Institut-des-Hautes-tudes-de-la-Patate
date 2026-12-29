@@ -14,7 +14,8 @@ Kör endast med en separat testprofil eller emulator. Använd aldrig en faktisk 
 | Stora systemtexter / liten skärm | 200 % systemtext, liten telefon, stående och liggande; ingen horisontell scroll, knappar och innehåll nåbara via vertikal scroll | 320 CSS-px + 200 % DOM-text stress godkänd; Androidinställning ej körd |
 | Statusfält / navigation | Ingen överlappning med systemfält; tryckytor, tillbaka/hem och handhavande stämmer | Ej körd |
 | Lång historik | Mät p50/p95 plan/sparning och kallstart med syntetiska 100/1 000/10 000 events, ingen förlust, rimlig väntan | Mobilmätning kvarstår |
-| Uppdatering av app med samma scope | Installera verifierat bygge med samma signerare över tidigare test-APK, exakt identisk och fortsatt användbar historik | 3D CI-grind implementerad, resultat återstår |
+| Uppdatering av app med samma scope | Installera verifierat bygge med samma signerare över tidigare test-APK, exakt identisk och fortsatt användbar historik | [Godkänd i CI: versionCode 3 → 4, samma UID, exakt 72 tidigare events och nytt 73:e event](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52465965298); fysisk privat signerare ej testad |
+| Icke-debuggbart releasebygge i emulator | Samma certifikat, appprivat historik, verklig native tillgänglighets- och tryckautomation, offline | [Godkänd: 73 före och 74 efter nytt svar och force-stop](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52465965298); fysisk enhet ej testad |
 | Ny innehållsscope | Vägras utan modifiering till dess att explicit migration godkänts | Native scopekonflikttest godkänt; migration saknas |
 
 En debug-APK är inte en release. Första testdistributionen ska använda ett medvetet valt uppdaterings-/signeringsförfarande. Ingen automatisk nollställning vid förlust eller inkompatibilitet.
