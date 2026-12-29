@@ -30,6 +30,7 @@ jobs:
       - run: npm run validate:pilot
       - run: npm run validate:expansion
       - run: npm run validate:stage5c
+      - run: npm run validate:stage5e
       - run: npm run validate:fixture
       - run: node design/prototype-smoke.cjs
       - run: npx --no-install playwright install --with-deps chromium --only-shell
@@ -40,6 +41,8 @@ jobs:
           node tests/expansion-preview-check.mjs "$RUNNER_TEMP/patate-expansion.html"
           node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-stage5c.html" 0.3.0
           node tests/expansion-preview-check.mjs "$RUNNER_TEMP/patate-stage5c.html" 0.3.0
+          node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-stage5e.html" 0.4.0
+          node tests/expansion-preview-check.mjs "$RUNNER_TEMP/patate-stage5e.html" 0.4.0
 
   android-build:
     runs-on: ubuntu-24.04

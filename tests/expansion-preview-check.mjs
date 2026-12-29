@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 const version=process.argv[3]??"0.2.0";
-const expected={"0.2.0":{added:156,newPhotos:16,images:18,questions:218,concepts:52,baking:4},"0.3.0":{added:112,newPhotos:16,images:34,questions:330,concepts:76,baking:9}}[version];
+const expected={"0.2.0":{added:156,newPhotos:16,images:18,questions:218,concepts:52,baking:4},"0.3.0":{added:112,newPhotos:16,images:34,questions:330,concepts:76,baking:9},"0.4.0":{added:112,newPhotos:16,images:50,questions:442,concepts:100,baking:10}}[version];
 if(!expected)throw Error("Unknown candidate version");
 const file=process.argv[2];if(!file)throw Error("Usage: node tests/expansion-preview-check.mjs path.html");
 const browser=await chromium.launch();
@@ -69,8 +69,14 @@ try{
   assert.equal(await page.locator("#query").inputValue(),"大根");
   await page.locator("#query").fill("طحينة");
   assert.equal(await page.locator("#library-count").innerText(),"1 begrepp");
-  if(version==="0.3.0"){
+  if(version==="0.3.0"||version==="0.4.0"){
     for(const term of ["고추장","湯種","昆布","هريسة"]){
+      await page.locator("#query").fill(term);
+      assert.equal(await page.locator("#library-count").innerText(),"1 begrepp",term);
+    }
+  }
+  if(version==="0.4.0"){
+    for(const term of ["Χαλλούμι","김치","पनीर","azafrán"]){
       await page.locator("#query").fill(term);
       assert.equal(await page.locator("#library-count").innerText(),"1 begrepp",term);
     }

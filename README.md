@@ -8,6 +8,8 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
+Etapp 5E: [tredje stora kunskapsexpansionen](docs/VALIDATION-STAGE-5E.md) – ny separat 0.4.0-kandidat med 100 koncept, 442 frågor, 115 faktakällor och 50 bilder (48 fotografier + två originaldiagram). 24 nya koncept, 112 nya frågor och 16 nya licensierade fotografier. Exakt additivt; 170 lokala kärntester, 25 webbläsarregressioner, schemagrind och offlineförhandsvisning godkända. Aktiva Androidversionen och studiehistoriken ändras först i 5F. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.4.0`.
+
 Etapp 5D: [säker aktivering av kunskapsbank 0.3.0](docs/VALIDATION-STAGE-5D.md), Android 0.3.0-alpha.2 (versionCode 9). 76 koncept, 330 frågor, 34 bilder. Direkt 0.1.1 → 0.3.0 eller 0.2.0 → 0.3.0 med exakt bevarad blandhistorik, helkatalog- och prefixreplay, atomär scope-CAS och inga ändringar i frågebanken. [CI godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52578262704): 162 kärntester, 25 webbläsartester och 15/15 native; ren installation, direkt och sekventiell uppgradering, exakt 73 tidigare eventrader och 75 svar efter non-debug release och omstart offline. Privat 0.3.0-alpha.2 signerad och verifierad. Fysisk acceptans återstår.
 
 Etapp 5C: [andra stora kunskapsexpansionen](docs/VALIDATION-STAGE-5C.md) – separat 0.3.0-kandidat med 76 koncept, 330 frågor, 78 faktakällor och 34 bilder (32 fotografiska, två originaldiagram). 24 nya koncept, 112 nya frågor, 16 nya individuellt käll- och licenskontrollerade fotografier. Tidigare koncept, frågor, källor och bildfiler oförändrade. 158 kärntester, 24 browsertester, fristående offlineförhandsvisning och lokal schemagrind. Historisk kandidatnivå inför 5D; vid 5C var aktiva Androidbanken fortfarande 0.2.0. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.3.0`.
@@ -54,6 +56,7 @@ Etapp 3D: [automatiserad uppgraderings- och releasegrind godkänd](https://githu
 - [Innehållsaktivering och migrering 5B](docs/VALIDATION-STAGE-5B.md)
 - [Andra kunskapsexpansionen 5C](docs/VALIDATION-STAGE-5C.md)
 - [Aktivering och migrering 5D](docs/VALIDATION-STAGE-5D.md)
+- [Kunskapsexpansion 5E](docs/VALIDATION-STAGE-5E.md)
 - [Redaktionell kvalitetsgrind 3C](docs/PILOT-EDITORIAL-AUDIT-3C.md)
 - [Enhetsacceptans](docs/ANDROID-ACCEPTANCE.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)
