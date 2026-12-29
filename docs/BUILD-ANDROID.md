@@ -13,7 +13,7 @@
 | Android Gradle Plugin / Gradle | 8.13.0 / 8.14.3 |
 | Android SDK | min 24, compile/target 36; Build-Tools 35.0.0 (AGP:s val) och 36.0.0 (verifieringsverktyg) |
 | Paket-ID | `se.institutpatate.app`, lokalt utvecklingsval |
-| Appversion | `0.2.0-dev.2`, versionCode 6 (4B kandidat, pilot 0.1.1) |
+| Appversion | `0.2.0-dev.2`, versionCode 6 (4B privat testversion, pilot 0.1.1) |
 | SQLite | Androids inbyggda SQLite via egen liten Capacitor-Java-brygga; inget extra SQLite-plugin |
 
 Npm-beroenden har exakta direkta versioner och innehållsintegritet/transitiva versioner i `package-lock.json`. Gradle-wrappern anger distributionens SHA-256; wrapper-JAR kontrollerades mot den officiella checksumman. Versionsriktningen 8.x och API 36 följer [Capacitor 8:s Android-dokumentation](https://capacitorjs.com/docs/v8/android/setting-target-sdk). Använd [SDK Manager](https://developer.android.com/tools/sdkmanager) för Android SDK; installera **JDK**, inte endast JRE. Appen bygger mot minSdk 24, men kräver dessutom modern, uppdaterad system-WebView (Vite-target Chrome 111; faktisk äldsta stödda WebView ska enhetstestas). Det är inte ett löfte om fungerande app på alla Android 7-enheter.
@@ -78,4 +78,4 @@ Samma privata alfa-certifikat (pinnat offentligt certifikatfingeravtryck), samma
 
 ## 4B
 
-Samma privata alfa-certifikat och pilot, versionCode 6. CI uppgraderar från oföränderlig 4A-baseline 5 → 6, med bibliotek och konceptprogression offline samt bevarad historik och non-debug releaseprov. [4B-verifiering](VALIDATION-STAGE-4B.md).
+Samma privata alfa-certifikat och pilot, versionCode 6. [Godkänd CI 52474892930](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52474892930): oföränderlig 4A-baseline 5 → 6, samma UID, exakt 72 events före och efter båda läsvyerna offline, 73 efter nytt svar, 74 efter non-debug release och force-stop. 11/11 native instrumentering, fysisk privat uppgradering kvar. [4B-verifiering](VALIDATION-STAGE-4B.md).

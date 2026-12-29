@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 4B pågår: konceptprogression, dagens svar, separat förfall och faktisk fördröjd evidens i en läsvy utan ändrad studiehistorik, mot samma pilot 0.1.1. [4B-verifiering](docs/VALIDATION-STAGE-4B.md). 4A rapporterades fungera bra på fysisk telefon, även med uppfälld stor skärm.
+Etapp 4B: [automatiserad verifiering godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52474892930), privat 0.2.0-dev.2 levererad; konceptprogression, dagens svar, separat förfall och faktisk fördröjd evidens i en läsvy utan ändrad studiehistorik, mot samma pilot 0.1.1. [4B-verifiering](docs/VALIDATION-STAGE-4B.md). 4A rapporterades fungera bra på fysisk telefon, även med uppfälld stor skärm.
 
 Etapp 4A: [automatiserad verifiering godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52469770740); privat test-APK 0.2.0-dev.1 levererad. Bibliotek och sökning med alla 20 begrepp, sex ämnesområden, originaltermer, lokala bilder och källor; oförändrad pilot 0.1.1. Se [4A-verifiering](docs/VALIDATION-STAGE-4A.md). Första privata alfa rapporterades fungera bra på fysisk telefon. Detaljerad fysisk acceptans kvarstår.
 
