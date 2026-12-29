@@ -2,7 +2,7 @@
  * Not bundled into Android/web; the mobile adapter must implement the
  * same transaction contract. No automatic data migrations. */
 import { createHash } from "node:crypto";
-import { OLD_SCOPE, NEW_SCOPE, historicalScopeAllowed, type ExpansionRequest, type ExpansionSnapshot } from "../study/expansion.ts";
+import { OLD_SCOPE, NEW_SCOPE, allowedExpansion, equalScope, historicalScopeAllowed, type ExpansionRequest, type ExpansionSnapshot } from "../study/expansion.ts";
 import { DatabaseSync } from "node:sqlite";
 import { existsSync } from "node:fs";
 import { validEntityId, validId, validVersion } from "../study/clock.ts";
@@ -85,13 +85,15 @@ function expansionSnapshot(db:DatabaseSync):ExpansionSnapshot {
   if(meta.length!==1||meta[0].singleton!==1||meta[0].schema_version!==1)throw new StudyError("invalid-storage","Ogiltig loggmetadata.");
   const rows=db.prepare("SELECT sequence,event_id,presentation_id,body FROM study_event ORDER BY sequence").all();
   const head={packId:String(meta[0].pack_id),contentVersion:String(meta[0].content_version),count:rows.length,lastEventId:rows.length?String(rows.at(-1)!.event_id):null};
-  assertHead(head,OLD_SCOPE);
+  const scope=equalScope(head,OLD_SCOPE)?OLD_SCOPE:equalScope(head,NEW_SCOPE)?NEW_SCOPE:null;
+  if(!scope)throw new StudyError("storage-scope-mismatch","Ingen tillåten källa för uppgradering.");
+  assertHead(head,scope);
   const digest=createHash("sha256");
   const events=rows.map((row,i)=>{
     const bytes=Buffer.from(String(row.body),"utf8"),length=Buffer.alloc(4);
     length.writeUInt32BE(bytes.length);digest.update(length);digest.update(bytes);
     const e=JSON.parse(String(row.body)) as ReviewEvent;
-    if(!e||row.sequence!==i+1||e.sequence!==row.sequence||e.eventId!==row.event_id||e.presentationId!==row.presentation_id||!historicalScopeAllowed(OLD_SCOPE,e))
+    if(!e||row.sequence!==i+1||e.sequence!==row.sequence||e.eventId!==row.event_id||e.presentationId!==row.presentation_id||!historicalScopeAllowed(scope,e))
       throw new StudyError("invalid-storage","Ogiltig loggrad.");
     return e;
   });
@@ -111,13 +113,14 @@ export function inspectNodeExpansion(path:string):ExpansionSnapshot {
   return expandTransaction(path,false,expansionSnapshot);
 }
 export function activateNodeExpansion(path:string,input:ExpansionRequest):LedgerHead {
-  assertHead(input.expected,OLD_SCOPE);
+  if(!input.target||!allowedExpansion(input.expected,input.target))throw new StudyError("invalid-storage","Ogiltig uppgraderingsbegäran.");
+  assertHead(input.expected,input.expected);
   if(!/^[a-f0-9]{64}$/.test(input.fingerprint))throw new StudyError("invalid-storage","Ogiltigt fingeravtryck.");
   return expandTransaction(path,true,db=>{
     const current=expansionSnapshot(db);
     if(!sameHead(current.head,input.expected)||current.fingerprint!==input.fingerprint)throw new StudyError("storage-conflict","Historiken ändrades.");
-    const result=db.prepare("UPDATE study_scope SET content_version=? WHERE singleton=1 AND schema_version=1 AND pack_id=? AND content_version=?").run(NEW_SCOPE.contentVersion,OLD_SCOPE.packId,OLD_SCOPE.contentVersion);
+    const result=db.prepare("UPDATE study_scope SET content_version=? WHERE singleton=1 AND schema_version=1 AND pack_id=? AND content_version=?").run(input.target.contentVersion,input.expected.packId,input.expected.contentVersion);
     if(result.changes!==1)throw new StudyError("storage-conflict","Historiken ändrades.");
-    return {...current.head,...NEW_SCOPE};
+    return {...current.head,...input.target};
   });
 }

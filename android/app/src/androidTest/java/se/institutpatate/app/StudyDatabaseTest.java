@@ -165,20 +165,23 @@ public class StudyDatabaseTest {
         }
     }
 
+    private JSONObject target() throws Exception {
+        return new JSONObject().put("packId","pack.gastronomy-core").put("contentVersion","0.3.0");
+    }
     @Test public void fixedExpansionPreservesRowsAndRejectsOldAppend() throws Exception {
         scope = new StudyDatabase.Scope("pack.gastronomy-core","0.1.1");
         JSONObject first = firstEvent();
         try (StudyDatabase db = StudyDatabase.open(file,scope,true)) {
             db.append(db.readHead(),first);
             JSONObject snapshot=StudyDatabase.inspectExpansion(file);
-            JSONObject result=StudyDatabase.activateExpansion(file,snapshot.getJSONObject("head"),snapshot.getString("fingerprint"));
-            assertEquals("0.2.0",result.getString("contentVersion"));
+            JSONObject result=StudyDatabase.activateExpansion(file,snapshot.getJSONObject("head"),target(),snapshot.getString("fingerprint"));
+            assertEquals("0.3.0",result.getString("contentVersion"));
             assertThrows(StudyDatabase.StoreException.class,db::readHead);
         }
-        try (StudyDatabase db=StudyDatabase.open(file,new StudyDatabase.Scope(scope.packId,"0.2.0"),false)) {
+        try (StudyDatabase db=StudyDatabase.open(file,new StudyDatabase.Scope(scope.packId,"0.3.0"),false)) {
             assertEquals(first.toString(),db.read().getJSONArray("events").getJSONObject(0).toString());
             assertThrows(StudyDatabase.StoreException.class,()->db.append(db.readHead(),event(2,"synthetic-2","p.synthetic.2.1")));
-            scope=new StudyDatabase.Scope(scope.packId,"0.2.0");
+            scope=new StudyDatabase.Scope(scope.packId,"0.3.0");
             assertEquals("committed",db.append(db.readHead(),event(2,"synthetic-2","p.synthetic.2.1")).getString("kind"));
         }
     }
@@ -191,8 +194,57 @@ public class StudyDatabaseTest {
             db.execSQL("UPDATE study_event SET body=body||' ' WHERE sequence=1");
         }
         StudyDatabase.StoreException error=assertThrows(StudyDatabase.StoreException.class,
-            ()->StudyDatabase.activateExpansion(file,snapshot.getJSONObject("head"),snapshot.getString("fingerprint")));
+            ()->StudyDatabase.activateExpansion(file,snapshot.getJSONObject("head"),target(),snapshot.getString("fingerprint")));
         assertEquals("storage-conflict",error.code);
         assertEquals("0.1.1",StudyDatabase.inspectExpansion(file).getJSONObject("head").getString("contentVersion"));
+    }
+
+    @Test public void mixedPriorScopesAndRollbackRemainExact() throws Exception {
+        scope=new StudyDatabase.Scope("pack.gastronomy-core","0.1.1");
+        JSONObject first=firstEvent();
+        try (StudyDatabase db=StudyDatabase.open(file,scope,true)) { db.append(db.readHead(),first); }
+        // Synthetic fixture emulates the already verified 5B metadata transition.
+        try (SQLiteDatabase raw=SQLiteDatabase.openDatabase(file.getPath(),null,SQLiteDatabase.OPEN_READWRITE)) {
+            raw.execSQL("UPDATE study_scope SET content_version='0.2.0'");
+        }
+        scope=new StudyDatabase.Scope(scope.packId,"0.2.0");
+        JSONObject second=event(2,"synthetic-2","p.synthetic.2.1");
+        try (StudyDatabase db=StudyDatabase.open(file,scope,false)) {
+            db.append(db.readHead(),second);
+        }
+        JSONObject snapshot=StudyDatabase.inspectExpansion(file);
+        assertEquals("0.2.0",snapshot.getJSONObject("head").getString("contentVersion"));
+        try (SQLiteDatabase raw=SQLiteDatabase.openDatabase(file.getPath(),null,SQLiteDatabase.OPEN_READWRITE)) {
+            raw.execSQL("CREATE TRIGGER stop_migration BEFORE UPDATE ON study_scope BEGIN SELECT RAISE(ABORT,'synthetic'); END;");
+        }
+        assertThrows(Exception.class,()->StudyDatabase.activateExpansion(file,snapshot.getJSONObject("head"),target(),snapshot.getString("fingerprint")));
+        assertEquals(snapshot.toString(),StudyDatabase.inspectExpansion(file).toString());
+        try (SQLiteDatabase raw=SQLiteDatabase.openDatabase(file.getPath(),null,SQLiteDatabase.OPEN_READWRITE)) {
+            raw.execSQL("DROP TRIGGER stop_migration");
+        }
+        JSONObject wrongTarget=target().put("contentVersion","0.4.0");
+        assertThrows(StudyDatabase.StoreException.class,()->StudyDatabase.activateExpansion(file,snapshot.getJSONObject("head"),wrongTarget,snapshot.getString("fingerprint")));
+        assertEquals(snapshot.toString(),StudyDatabase.inspectExpansion(file).toString());
+        JSONObject result=StudyDatabase.activateExpansion(file,snapshot.getJSONObject("head"),target(),snapshot.getString("fingerprint"));
+        assertEquals("0.3.0",result.getString("contentVersion"));
+        try (StudyDatabase db=StudyDatabase.open(file,new StudyDatabase.Scope(scope.packId,"0.3.0"),false)) {
+            assertEquals(snapshot.getJSONArray("events").toString(),db.read().getJSONArray("events").toString());
+            assertEquals(first.toString(),db.read().getJSONArray("events").getJSONObject(0).toString());
+            assertEquals(second.toString(),db.read().getJSONArray("events").getJSONObject(1).toString());
+            assertThrows(StudyDatabase.StoreException.class,()->db.append(db.readHead(),event(3,"bad-old","p.synthetic.3.2")));
+            scope=new StudyDatabase.Scope(scope.packId,"0.3.0");
+            assertEquals("committed",db.append(db.readHead(),event(3,"synthetic-3","p.synthetic.3.2")).getString("kind"));
+        }
+    }
+
+    @Test public void unsupportedSourceIsNeverActivated() throws Exception {
+        scope=new StudyDatabase.Scope("pack.gastronomy-core","0.1.0");
+        try (StudyDatabase db=StudyDatabase.open(file,scope,true)) {
+            db.append(db.readHead(),firstEvent());
+            JSONObject head=db.readHead();
+            assertThrows(StudyDatabase.StoreException.class,()->StudyDatabase.inspectExpansion(file));
+            assertThrows(StudyDatabase.StoreException.class,()->StudyDatabase.activateExpansion(file,head,target(),"0000000000000000000000000000000000000000000000000000000000000000"));
+            assertEquals(1,db.readHead().getLong("count"));
+        }
     }
 }

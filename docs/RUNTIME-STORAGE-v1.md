@@ -52,3 +52,7 @@ En runtime som upptäcker förändrad logg verifierar hela snapshoten, inklusive
 
 ## Tillägg 5B
 Det enda explicita migreringsundantaget är 0.1.1 → 0.2.0 för pack.gastronomy-core (se [5B](VALIDATION-STAGE-5B.md)). Aktiva scope måste fortfarande matcha exakt för normal läsning/append; nytt scope får vid replay läsa historiska 0.1.1-events, men aldrig appended events med den gamla versionen. Ingen generisk migration eller reset.
+
+## Tillägg 5D
+
+Aktivt scope är nu 0.3.0 i 5D-källkoden. Native övergång till detta scope får endast ske från 0.1.1 eller 0.2.0 med snapshot-CAS, aldrig från godtycklig tidigare eller framtida version. Normal läsning från aktiv scope tillåter oförändrade historiska 0.1.1/0.2.0-events, medan append kräver exakt 0.3.0. Vid blandhistorik kontrolleras även pilotprefix mot pilotens katalog före dubbel replay, så att senare fråge-ID:n inte felaktigt godkänns i äldre events. 0.1.1 → 0.2.0 finns kvar i Node-referensen enbart för att återge historisk 5B och verifiera sekventiell uppgradering. Native målet är fast 0.3.0. Se [5D](VALIDATION-STAGE-5D.md).

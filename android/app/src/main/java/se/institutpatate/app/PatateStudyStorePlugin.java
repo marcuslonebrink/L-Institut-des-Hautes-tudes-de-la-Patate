@@ -63,6 +63,6 @@ public class PatateStudyStorePlugin extends Plugin {
         expand(call, StudyDatabase::inspectExpansion);
     }
     @PluginMethod public void activateExpansion(PluginCall call) {
-        expand(call, file -> StudyDatabase.activateExpansion(file,call.getObject("expected"),call.getString("fingerprint")));
+        expand(call, file -> StudyDatabase.activateExpansion(file,call.getObject("expected"),call.getObject("target"),call.getString("fingerprint")));
     }
 }

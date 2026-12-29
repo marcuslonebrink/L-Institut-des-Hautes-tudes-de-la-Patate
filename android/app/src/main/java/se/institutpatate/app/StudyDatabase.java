@@ -27,7 +27,16 @@ final class StudyDatabase implements AutoCloseable {
     private static final long MAX_SAFE_INTEGER = 9007199254740991L;
     private static final int SCHEMA_VERSION = 1;
     private static Scope oldScope() throws StoreException { return new Scope("pack.gastronomy-core","0.1.1"); }
-    private static Scope newScope() throws StoreException { return new Scope("pack.gastronomy-core","0.2.0"); }
+    private static Scope middleScope() throws StoreException { return new Scope("pack.gastronomy-core","0.2.0"); }
+    private static Scope newScope() throws StoreException { return new Scope("pack.gastronomy-core","0.3.0"); }
+    private static boolean priorScope(Scope scope) throws StoreException {
+        return scope.matches(oldScope()) || scope.matches(middleScope());
+    }
+    private static boolean historicalAllowed(Scope active, Scope event) throws StoreException {
+        return active.matches(event) ||
+            (active.matches(middleScope()) && event.matches(oldScope())) ||
+            (active.matches(newScope()) && priorScope(event));
+    }
     private final SQLiteDatabase db;
     private final Scope scope;
 
@@ -221,7 +230,7 @@ final class StudyDatabase implements AutoCloseable {
                 presentationId.length() > 128 ||
                 !presentationId.matches("p\\.[A-Za-z0-9_-]{1,80}\\.[1-9][0-9]*\\.(0|[1-9][0-9]*)") ||
                 !presentationId.equals(string(event, "presentationId")) ||
-                !(scope.matches(Scope.from(event)) || (historical && scope.matches(newScope()) && oldScope().matches(Scope.from(event))))) {
+                !(historical ? historicalAllowed(scope,Scope.from(event)) : scope.matches(Scope.from(event)))) {
             throw new StoreException("invalid-storage", "Loggens radidentitet stämmer inte.");
         }
     }
@@ -270,14 +279,18 @@ final class StudyDatabase implements AutoCloseable {
     }
 
     static JSONObject inspectExpansion(File file) throws Exception {
+        // Inspect only these two exact historical scopes. A malformed or
+        // corrupt ledger is not retried as another version.
+        try (StudyDatabase store = open(file,middleScope(),false)) { return store.snapshot(); }
+        catch (StoreException error) { if (!"storage-scope-mismatch".equals(error.code)) throw error; }
         try (StudyDatabase store = open(file,oldScope(),false)) { return store.snapshot(); }
     }
 
-    static JSONObject activateExpansion(File file, JSONObject expectedJson, String fingerprint) throws Exception {
+    static JSONObject activateExpansion(File file, JSONObject expectedJson, JSONObject targetJson, String fingerprint) throws Exception {
         Head expected = Head.from(expectedJson);
-        if (!expected.scope.matches(oldScope()) || fingerprint == null || !fingerprint.matches("[a-f0-9]{64}"))
+        if (!priorScope(expected.scope) || !newScope().matches(Scope.from(targetJson)) || fingerprint == null || !fingerprint.matches("[a-f0-9]{64}"))
             throw new StoreException("invalid-storage","Ogiltig uppgraderingsbegäran.");
-        try (StudyDatabase store = open(file,oldScope(),false)) {
+        try (StudyDatabase store = open(file,expected.scope,false)) {
             store.db.beginTransaction();
             try {
                 store.requireDurableWrite();
@@ -287,7 +300,7 @@ final class StudyDatabase implements AutoCloseable {
                 ContentValues values = new ContentValues();
                 values.put("content_version",newScope().contentVersion);
                 if (store.db.update("study_scope",values,"singleton=1 AND schema_version=1 AND pack_id=? AND content_version=?",
-                    new String[]{oldScope().packId,oldScope().contentVersion}) != 1)
+                    new String[]{expected.scope.packId,expected.scope.contentVersion}) != 1)
                     throw new StoreException("storage-conflict","Historiken ändrades under uppgraderingen.");
                 JSONObject result = new Head(newScope(),expected.count,expected.lastEventId).json();
                 store.db.setTransactionSuccessful();

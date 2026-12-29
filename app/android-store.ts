@@ -1,5 +1,5 @@
 import { Capacitor, registerPlugin } from "@capacitor/core";
-import { NEW_SCOPE, validateExpansionSnapshot, type ExpansionSnapshot, type ExpansionRequest } from "../core/study/expansion.ts";
+import { ACTIVE_SCOPE, OLD_SCOPE, NEW_SCOPE, equalScope, validateExpansionSnapshot, type ExpansionSnapshot, type ExpansionRequest } from "../core/study/expansion.ts";
 import type { Catalog } from "../core/study/types.ts";
 import { canonical } from "../core/content/schema-validator.ts";
 import { assertHead, sameHead } from "../core/study/store.ts";
@@ -64,25 +64,27 @@ export async function connectStudyBridge(scopeInput: StudyScope, bridge: NativeS
   });
 }
 
-export async function connectExpandedStudyBridge(old:Catalog,next:Catalog,bridge:NativeStudyBridge):Promise<StudyEventStore>{
-  try{return await connectStudyBridge(NEW_SCOPE,bridge);}
+export async function connectExpandedStudyBridge(old:Catalog,middle:Catalog,next:Catalog,bridge:NativeStudyBridge):Promise<StudyEventStore>{
+  try{return await connectStudyBridge(ACTIVE_SCOPE,bridge);}
   catch(e){if(!(e instanceof StudyError)||e.code!=="storage-scope-mismatch"||!bridge.inspectExpansion||!bridge.activateExpansion)throw e;}
   const snapshot=await nativeCall(()=>bridge.inspectExpansion!({}));
-  const request=validateExpansionSnapshot(old,next,snapshot);
+  const source=equalScope(snapshot.head,OLD_SCOPE)?old:equalScope(snapshot.head,NEW_SCOPE)?middle:null;
+  if(!source)throw new StudyError("storage-scope-mismatch",safeMessages["storage-scope-mismatch"]);
+  const request=validateExpansionSnapshot(source,next,snapshot,old);
   const updated=await nativeCall(()=>bridge.activateExpansion!(request));
-  const expected={...request.expected,...NEW_SCOPE};
-  assertHead(updated,NEW_SCOPE);
+  const expected={...request.expected,...ACTIVE_SCOPE};
+  assertHead(updated,ACTIVE_SCOPE);
   if(!sameHead(updated,expected))throw new StudyError("invalid-storage","Ogiltig uppgraderingsbekräftelse.");
-  const store=await connectStudyBridge(NEW_SCOPE,bridge);
+  const store=await connectStudyBridge(ACTIVE_SCOPE,bridge);
   const after=await store.read();
   if(!sameHead(after.head,expected)||canonical(after.events)!==canonical(snapshot.events))
     throw new StudyError("invalid-storage","Historiken kunde inte verifieras efter uppgraderingen.");
   return store;
 }
 
-export async function openAndroidStudyStore(scope: StudyScope, expansion?:{old:Catalog;next:Catalog}): Promise<StudyEventStore> {
+export async function openAndroidStudyStore(scope: StudyScope, expansion?:{old:Catalog;middle:Catalog;next:Catalog}): Promise<StudyEventStore> {
   if (Capacitor.getPlatform() !== "android" || !Capacitor.isPluginAvailable("PatateStudyStore")) {
     throw new StudyError("storage-unavailable", "Beständig studielagring kräver Androidversionen.");
   }
-  return expansion ? connectExpandedStudyBridge(expansion.old,expansion.next,nativeBridge) : connectStudyBridge(scope, nativeBridge);
+  return expansion ? connectExpandedStudyBridge(expansion.old,expansion.middle,expansion.next,nativeBridge) : connectStudyBridge(scope, nativeBridge);
 }

@@ -34,7 +34,7 @@ def offline():
 
 assert shell("getprop", "ro.kernel.qemu") == "1"
 offline()
-assert re.search(r"versionCode=8\b", shell("dumpsys", "package", app))
+assert re.search(r"versionCode=9\b", shell("dumpsys", "package", app))
 # A production-shaped test APK must deny shell app-UID access.
 denied = adb("shell", "run-as", app, "id", check=False)
 assert denied.returncode != 0 and "not debuggable" in (denied.stderr + denied.stdout).lower()
@@ -100,30 +100,30 @@ def history(count):
 
 launch()
 exact("Fortsätt träna", enabled=True)
-history(73)
+history(74)
 # The library is visible in the real non-debuggable app. Only the user's
 # deliberate taps drive it; there is no CDP or storage access.
 click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Bibliotek" for v in labels(n)),
            "open library", "up"))
-find(lambda n: "52 begrepp" in labels(n), "offline library count")
+find(lambda n: "76 begrepp" in labels(n), "offline library count")
 shell("input", "keyevent", "4")
 exact("Fortsätt träna", enabled=True)
-history(73)
+history(74)
 print("PASS: non-debuggable release opens offline library via native tap and returns with unchanged answer count.")
 # Open progression from the native accessibility UI and return without writing.
 click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Visa min progression" for v in labels(n)),
            "open progression", "up"))
 exact("Mina studier")
 exact("Besvarade frågor totalt", scroll="down")
-exact("73", scroll="down")
+exact("74", scroll="down")
 shell("input", "keyevent", "4")
 exact("Fortsätt träna", enabled=True)
-history(73)
+history(74)
 print("PASS: non-debuggable release opens offline progression via native tap with unchanged answer count.")
 # Scroll back and enter a real new question, without WebView debug support.
 click(exact("Fortsätt träna", scroll="up", enabled=True))
 pack = json.loads((Path(__file__).resolve().parents[2] /
-                   "content/candidates/gastronomy-core-0.2.0/pack.json").read_text())
+                   "content/candidates/gastronomy-core-0.3.0/pack.json").read_text())
 options = {o["text"] for q in pack["questions"] for o in q["options"]}
 radio = find(lambda n: n.get("enabled") == "true" and
              (n.get("class") == "android.widget.RadioButton" or bool(labels(n) & options)),
@@ -139,8 +139,8 @@ exact("Svaret är sparat.", scroll="down")
 shell("am", "force-stop", app)
 launch()
 exact("Fortsätt träna", enabled=True)
-history(74)
+history(75)
 offline()
 shell("am", "force-stop", app)
 shell("rm", "-f", remote_dump)
-print("PASS: non-debuggable release replacement, native accessibility/tap study flow, 73 prior answers and 74 after new answer + restart while offline.")
+print("PASS: non-debuggable release replacement, native accessibility/tap study flow, 74 prior answers and 75 after new answer + restart while offline.")

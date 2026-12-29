@@ -54,10 +54,9 @@ adb shell dumpsys webviewupdate | grep -m1 'Current WebView package' || true
 # Install the actual immutable 4C predecessor first, not the new build.
 : "${PATATE_BASELINE_APK:?Missing verified baseline APK}"
 : "${PATATE_CI_RELEASE_APK:?Missing verified release APK}"
-adb install "$PATATE_BASELINE_APK"
+
 : "${PATATE_CI_DEBUG_APK:?Missing verified candidate debug APK}"
 : "${PATATE_CI_INSTRUMENT_APK:?Missing signed instrumentation APK}"
-adb install "$PATATE_CI_INSTRUMENT_APK"
 # Use the actual installed production bundle, not an injected test bridge.
 # The unique AVD is offline before the app initially loads.
 adb shell cmd connectivity airplane-mode enable
@@ -66,15 +65,27 @@ adb shell svc data disable
 [[ "$(adb shell settings get global airplane_mode_on | tr -d '\r')" == 1 ]]
 [[ "$(adb shell settings get global wifi_on | tr -d '\r')" == 0 ]]
 export PATATE_DISPOSABLE_EMULATOR=1
+# Independent fresh, direct, and sequential scenarios. Only synthetic
+# app data on this freshly created CI AVD is deleted between scenarios.
+adb install "$PATATE_CI_DEBUG_APK"
+node tests/android/installed-flow.mjs fresh
+[[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
+adb uninstall se.institutpatate.app
+adb install "$PATATE_BASELINE_APK"
+node tests/android/installed-flow.mjs direct
+[[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
+adb uninstall se.institutpatate.app
+adb install "$PATATE_BASELINE_APK"
+adb install "$PATATE_CI_INSTRUMENT_APK"
 node tests/android/installed-flow.mjs
 
 # Test native SQLite against the *updated* debug application.
 # The app and its tests are run on the real Android OS. A successful adb
-# process exit is not enough: AndroidJUnitRunner must actually report 13 cases.
+# process exit is not enough: AndroidJUnitRunner must actually report 15 cases.
 instrument="$RUNNER_TEMP/patate-instrumentation.log"
 timeout 240 adb shell am instrument -w -r \
   se.institutpatate.app.test/androidx.test.runner.AndroidJUnitRunner | tee "$instrument"
-tr -d '\r' < "$instrument" | grep -E '^OK \(13 tests?\)$'
+tr -d '\r' < "$instrument" | grep -E '^OK \(15 tests?\)$'
 if grep -E 'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|shortMsg=' "$instrument"; then exit 1; fi
 # Replace the updated debug build with the non-debuggable candidate, same signer and scope.
 adb install -r "$PATATE_CI_RELEASE_APK"

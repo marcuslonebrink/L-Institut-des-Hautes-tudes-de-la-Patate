@@ -83,3 +83,8 @@ Samma privata alfa-certifikat och pilot, versionCode 6. [Godkänd CI 52474892930
 ## 4C
 
 Samma privata certifikat, paket-ID och pilot, versionCode 7 (0.2.0-alpha.1). Oföränderlig 4B-baseline 6 → 7 i CI. Ny liten native navigationsbrygga, systemets fontScale, safe-area och enhetsprov med riktig Android systemtillbaka, stor text och rotation. Lokalt byggda debug-, non-debug release- och instrumenterings-APK med verifierat paketinnehåll; [CI 52478369673 godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52478369673): 11/11 native, exakt 72 tidigare events efter uppgradering och navigation, 73 efter nästa svar, 74 efter non-debug release och force-stop. Riktig 200 % systemtext, liten visningsyta, rotation och systemtillbaka godkända. Se [4C-verifiering](VALIDATION-STAGE-4C.md).
+
+
+## 5D
+
+Android 0.3.0-alpha.2, versionCode 9, paket-ID och privata certifikatet oförändrade. 76 koncept, 330 frågor och lokala bilder; migreringsgrind mot båda tidigare scopes. Bygg och signera enligt samma låsta verktygskedja; `tests/verify-android-apk.py` verifierar 32 WebP och två PNG. CI bygger båda pinnade föregångarna och testar fräsch installation, direkt och sekventiell uppgradering, Androidomstart och non-debug release. Se [5D-verifiering](VALIDATION-STAGE-5D.md) för verifieringsstatus.

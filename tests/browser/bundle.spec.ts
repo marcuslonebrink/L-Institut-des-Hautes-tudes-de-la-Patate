@@ -17,17 +17,17 @@ test("production bundle validates the expanded bank and all local images", async
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Välkommen till köket." })).toBeVisible();
   await expect(page.getByText("Det lokala kunskapspaketet är tekniskt validerat.")).toBeVisible();
-  await expect(page.getByText("218", { exact: true })).toBeVisible();
-  await expect(page.getByText("52", { exact: true })).toBeVisible();
+  await expect(page.getByText("330", { exact: true })).toBeVisible();
+  await expect(page.getByText("76", { exact: true })).toBeVisible();
   await expect(page.getByText("Beständig studielagring kräver Androidversionen. Webbversionen tillkommer senare.")).toBeVisible();
   await expect(page.getByRole("button", { name: /Börja träna|Fortsätt träna/ })).toHaveCount(0);
-  expect([...new Set(images)].length).toBe(18);
+  expect([...new Set(images)].length).toBe(34);
   expect(unexpected).toEqual([]);
   expect(pageErrors).toEqual([]);
 });
 
 test("production bundle fails closed if a packaged illustration is corrupt", async ({ page }) => {
-  await page.route("**/tempeh-*.webp", route => route.fulfill({
+  await page.route("**/celeriac-*.webp", route => route.fulfill({
     status: 200, contentType: "image/webp", body: Buffer.from("synthetically corrupted illustration"),
   }));
   await page.goto("/");

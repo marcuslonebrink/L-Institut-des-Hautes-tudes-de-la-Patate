@@ -1,5 +1,6 @@
 import previous from "../content/packs/gastronomy-core/pack.json";
-import pack from "../content/candidates/gastronomy-core-0.2.0/pack.json";
+import intermediate from "../content/candidates/gastronomy-core-0.2.0/pack.json";
+import pack from "../content/candidates/gastronomy-core-0.3.0/pack.json";
 import { assertAdditiveExpansion } from "../core/study/expansion.ts";
 import type { ContentPack } from "../core/content/types.ts";
 import { makeKnowledgeLibrary } from "../core/library/index.ts";
@@ -11,12 +12,12 @@ import type { AssetReader } from "../core/content/types.ts";
 
 // Only the release expansion and its local images are bundled. Never load a pack
 // from a URL supplied by the user or expose synthetic fixtures to the app.
-const urls = import.meta.glob<string>("../content/candidates/gastronomy-core-0.2.0/assets/*.{png,jpg,jpeg,webp}", {
+const urls = import.meta.glob<string>("../content/candidates/gastronomy-core-0.3.0/assets/*.{png,jpg,jpeg,webp}", {
   eager: true,
   query: "?url",
   import: "default",
 });
-const prefix = "../content/candidates/gastronomy-core-0.2.0/";
+const prefix = "../content/candidates/gastronomy-core-0.3.0/";
 export function bundledAssetUrl(path: string): string | undefined {
   return Object.hasOwn(urls, prefix + path) ? urls[prefix + path] : undefined;
 }
@@ -28,9 +29,11 @@ export const readBundledAsset: AssetReader = async (path) => {
   return new Uint8Array(await response.arrayBuffer());
 };
 async function validatedCatalogs(){
-  const [old,next]=await Promise.all([previous,pack].map(p=>makeStudyCatalog(p,{mode:"release",readAsset:readBundledAsset})));
+  const [old,middle,next]=await Promise.all([previous,intermediate,pack].map(p=>makeStudyCatalog(p,{mode:"release",readAsset:readBundledAsset})));
+  assertAdditiveExpansion(previous as ContentPack,intermediate as ContentPack);
+  assertAdditiveExpansion(intermediate as ContentPack,pack as ContentPack);
   assertAdditiveExpansion(previous as ContentPack,pack as ContentPack);
-  return {old,next};
+  return {old,middle,next};
 }
 export async function openBundledPilot() { return (await validatedCatalogs()).next; }
 
