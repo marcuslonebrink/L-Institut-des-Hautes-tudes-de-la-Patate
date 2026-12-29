@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 3C: automatiserad Android- och innehållsverifiering godkänd; fysisk enhetsacceptans kvarstår. Den reviderade pilotbanken 0.1.1 har 20 koncept, 62 frågor, 19 källor och två originalillustrationer. Fråge- och källgranskning skärpte distraktorer och minskade längdbias; 127 kärntester och 12 webbläsartester godkända lokalt. Fri obegränsad träning, frivillig kunskapskontroll och appprivat native SQLite. [Installerat Android-test](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52384016670) godkänt: 11/11 native testfall, 70 följdfrågor offline, 72 exakt bevarade events efter force-stop och verklig Android-omstart. Fysisk enhets-/TalkBack-acceptans, oberoende sakgranskning, licens och uppdateringsgrind kvarstår. Ingen användar-APK har publicerats.
+Etapp 3D pågår: privat, icke-debuggbar första testversion 0.1.0-alpha.1, uppgraderingsgrind och fysisk enhetsacceptans. Etapp 3C:s automatiserade Android- och innehållsverifiering är godkänd. Den reviderade pilotbanken 0.1.1 har 20 koncept, 62 frågor, 19 källor och två originalillustrationer. Fråge- och källgranskning skärpte distraktorer och minskade längdbias; 127 kärntester och 12 webbläsartester godkända lokalt. Fri obegränsad träning, frivillig kunskapskontroll och appprivat native SQLite. [Installerat Android-test](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52384016670) godkänt: 11/11 native testfall, 70 följdfrågor offline, 72 exakt bevarade events efter force-stop och verklig Android-omstart. Fysisk enhets-/TalkBack-acceptans, oberoende sakgranskning, licens och uppdateringsgrind kvarstår. Ingen användar-APK har publicerats.
 
 ## Dokumentation
 
@@ -29,6 +29,7 @@ Etapp 3C: automatiserad Android- och innehållsverifiering godkänd; fysisk enhe
 - [Verifiering av etapp 3A](docs/VALIDATION-STAGE-3A.md)
 - [Verifiering av etapp 3B](docs/VALIDATION-STAGE-3B.md)
 - [Verifiering av etapp 3C](docs/VALIDATION-STAGE-3C.md)
+- [Verifiering av etapp 3D](docs/VALIDATION-STAGE-3D.md)
 - [Redaktionell kvalitetsgrind 3C](docs/PILOT-EDITORIAL-AUDIT-3C.md)
 - [Enhetsacceptans](docs/ANDROID-ACCEPTANCE.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)
@@ -57,7 +58,7 @@ npm run study:runtime-benchmark
 node core/content/validate-cli.ts --mode release path/to/pack.json
 ```
 
-Fixturepaketet är syntetiskt och får aldrig ingå i produktionsinnehåll. Motorn är en ren deterministisk baslinje; det faktiska [pilotpaketet](content/packs/gastronomy-core/pack.json) är separat. Simuleringen och den appnära runtimen använder samma reducer. En Node SQLite-referensadapter verifierar beständig lagring; Androidadaptern har körts i native instrumentering på API 35; hela installerade appflödet och fysisk enhetsverifiering återstår. Webb behöver en separat kompatibel adapter.
+Fixturepaketet är syntetiskt och får aldrig ingå i produktionsinnehåll. Motorn är en ren deterministisk baslinje; det faktiska [pilotpaketet](content/packs/gastronomy-core/pack.json) är separat. Simuleringen och den appnära runtimen använder samma reducer. En Node SQLite-referensadapter verifierar beständig lagring; Androidadaptern har körts i native instrumentering på API 35; hela installerade appflödet är verifierat i API 35-emulator, fysisk enhetsverifiering återstår. Webb behöver en separat kompatibel adapter.
 
 ## Integritet och rättigheter
 

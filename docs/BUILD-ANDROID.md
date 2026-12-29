@@ -1,4 +1,4 @@
-# Bygggrund för Android (3A–3C)
+# Bygggrund för Android (3A–3D)
 
 ## Fastlagd första byggkombination
 
@@ -13,7 +13,7 @@
 | Android Gradle Plugin / Gradle | 8.13.0 / 8.14.3 |
 | Android SDK | min 24, compile/target 36; Build-Tools 35.0.0 (AGP:s val) och 36.0.0 (verifieringsverktyg) |
 | Paket-ID | `se.institutpatate.app`, lokalt utvecklingsval |
-| Appversion | `0.1.0-dev.2`, versionCode 3 (reviderad pilot och 3C-testversion) |
+| Appversion | `0.1.0-alpha.1`, versionCode 4 (privat testversion, pilot 0.1.1) |
 | SQLite | Androids inbyggda SQLite via egen liten Capacitor-Java-brygga; inget extra SQLite-plugin |
 
 Npm-beroenden har exakta direkta versioner och innehållsintegritet/transitiva versioner i `package-lock.json`. Gradle-wrappern anger distributionens SHA-256; wrapper-JAR kontrollerades mot den officiella checksumman. Versionsriktningen 8.x och API 36 följer [Capacitor 8:s Android-dokumentation](https://capacitorjs.com/docs/v8/android/setting-target-sdk). Använd [SDK Manager](https://developer.android.com/tools/sdkmanager) för Android SDK; installera **JDK**, inte endast JRE. Appen bygger mot minSdk 24, men kräver dessutom modern, uppdaterad system-WebView (Vite-target Chrome 111; faktisk äldsta stödda WebView ska enhetstestas). Det är inte ett löfte om fungerande app på alla Android 7-enheter.
@@ -43,7 +43,7 @@ Androids `app/src/main/assets/public`, Capacitors genererade konfigurationsfiler
 
 ## Det avgränsade skalet (3A) och studiecykeln (3B)
 
-Appen startar React-vyn med Institutets färger och öppnar det bundlade pilotpaketet med ordinarie releasevalidator och lokala bildbytes. UI visar teknisk godkännandestatus endast efter lyckad validering. Felaktig bild eller paket stoppar aktivering. Bundlingen importerar inte fixturepaket, Node SQLite-adapter eller externa nätbilder. Nativeprojektet har egen enkel P-monogramikon (legacy- och adaptive-resurser) och skoggrön splash, inte Capacitors standardsymbol. Visuell acceptans av Androidikonen och systemfält på riktig enhet återstår.
+Appen startar React-vyn med Institutets färger och öppnar det bundlade pilotpaketet med ordinarie releasevalidator och lokala bildbytes. UI visar teknisk godkännandestatus endast efter lyckad validering. Felaktig bild eller paket stoppar aktivering. Bundlingen importerar inte fixturepaket, Node SQLite-adapter eller externa nätbilder. Nativeprojektet har originalgenererad potatisikon med vattniga ögon och pussmun (legacy- och adaptive-resurser) och skoggrön splash, inte Capacitors standardsymbol. Visuell acceptans av Androidikonen och systemfält på riktig enhet återstår.
 
 3B kopplar in riktig fri träning och frivillig kunskapskontroll. Den ordinarie appen innehåller ingen testbrygga, testdata i användardatabas, alternativ webblagring eller skenbart fungerande studiepass utan native SQLite. Enhetsverifiering av beständigheten återstår. Debug-APK:n är en intern byggartefakt, inte en användarversion; ingen APK publiceras före faktisk installation och godkända releasegrindar. Androidmanifestet har avstängd appbackup och cleartext, inget Firebase-/Google Services-beroende eller onödig FileProvider. Capacitors Internet-behörighet finns kvar för WebView-kompatibilitet; appen gör inga externa anrop i produktionspaketets testade startflöde. Detta är inte ett påstående om nätverksisolering på alla enheter.
 
@@ -67,3 +67,7 @@ Därefter ska appen installeras och studier faktiskt köras offline samt efter p
 ## Emulator i CI (3C)
 
 Det versionshanterade arbetsflödet installerar också officiell API 35 Google APIs x86_64-systemimage och emulator, i en isolerad GitHub-hosted runner. KVM krävs för detta jobb. [3C:s verifierade körning](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52384016670) gav 11/11 godkända AndroidJUnitRunner-testfall och fullständig installerad appcykel i flygplansläge med adb och debug-WebView, inklusive 72 events och verklig Android-omstart. Se [3C-verifiering](VALIDATION-STAGE-3C.md). Observera att inga fungerande uppdateringar mellan innehållsscope 0.1.0 och 0.1.1 påstås; de tidigare APK:erna har aldrig delats.
+
+## Privat testbygge (3D)
+
+Bygg `./gradlew --no-daemon :app:assembleRelease` efter ny `npm run android:sync`. Det unsigned releasebygget har appfelsökning avstängd. `scripts/sign-private-test-apk.sh` signerar med en redan etablerad privat testnyckel och verifierar innehåll, version, zipalign och signatur. Ingen nyckel eller APK publiceras i repositoryt. CI använder en separat ephemeral testsignerare och kör tidigare verifierad 3C-baseline → 3D med bevarad syntetisk historik. Se [3D-verifiering](VALIDATION-STAGE-3D.md).

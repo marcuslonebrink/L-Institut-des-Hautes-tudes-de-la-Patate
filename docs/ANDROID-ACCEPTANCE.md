@@ -1,4 +1,4 @@
-# Enhetsacceptans före 3D
+# Enhetsacceptans för privat testversion
 
 Kör endast med en separat testprofil eller emulator. Använd aldrig en faktisk befintlig användares studieloggar, tidszoner eller nätverksinställningar i automatiska destruktiva tester. Inga användarhistoriker, skärmdumpar med personuppgifter eller testnycklar i repo.
 
@@ -14,7 +14,7 @@ Kör endast med en separat testprofil eller emulator. Använd aldrig en faktisk 
 | Stora systemtexter / liten skärm | 200 % systemtext, liten telefon, stående och liggande; ingen horisontell scroll, knappar och innehåll nåbara via vertikal scroll | 320 CSS-px + 200 % DOM-text stress godkänd; Androidinställning ej körd |
 | Statusfält / navigation | Ingen överlappning med systemfält; tryckytor, tillbaka/hem och handhavande stämmer | Ej körd |
 | Lång historik | Mät p50/p95 plan/sparning och kallstart med syntetiska 100/1 000/10 000 events, ingen förlust, rimlig väntan | Mobilmätning kvarstår |
-| Uppdatering av app med samma scope | Installera verifierat bygge med samma signerare över tidigare test-APK, exakt identisk och fortsatt användbar historik | 3D, ej körd |
+| Uppdatering av app med samma scope | Installera verifierat bygge med samma signerare över tidigare test-APK, exakt identisk och fortsatt användbar historik | 3D CI-grind implementerad, resultat återstår |
 | Ny innehållsscope | Vägras utan modifiering till dess att explicit migration godkänts | Native scopekonflikttest godkänt; migration saknas |
 
 En debug-APK är inte en release. Första testdistributionen ska använda ett medvetet valt uppdaterings-/signeringsförfarande. Ingen automatisk nollställning vid förlust eller inkompatibilitet.

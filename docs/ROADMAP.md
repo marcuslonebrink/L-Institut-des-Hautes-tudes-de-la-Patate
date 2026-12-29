@@ -1,6 +1,6 @@
 # Projektfärdplan
 
-L'Institut des Hautes Études de la Patate · revision 0.8 · 2026-12-28
+L'Institut des Hautes Études de la Patate · revision 0.9 · 2026-12-29
 
 Målet är en seriös utbildning i praktisk gastronomi och matkultur, med en återhållsamt humoristisk akademiidentitet. Android först, webb på sikt. Appen och innehållet är på svenska med gastronomiska originaltermer.
 
@@ -31,6 +31,6 @@ Arbetet utförs i mindre verifierbara moment. Vid varje övergång ska resultat,
 - **3A – Bygggrund (genomfört på byggnivå):** låst React/Vite/TypeScript/Capacitor, strikt typkontroll, verkligt webbläsartest och lyckad lokal Android debugkompilering inklusive Androidtest-APK. Egen native SQLite-brygga vald, diagnostiskt minnesprov kompilerat (ej kört på Android). Se [3A-verifiering](VALIDATION-STAGE-3A.md) och [byggguide](BUILD-ANDROID.md). Ingen distribuerad APK eller verifierad Androidruntime.
 - **3B – Vertikal studiecykel (genomfört på implementations- och byggnivå):** riktig pilotbank, validerad runtime och appprivat Android-SQLite; först sparning, sedan feedback; fri träning, frivillig kontroll, förfall och passresultat. Native adapter och instrumenterade tester kompilerade. Se [3B-verifieringen](VALIDATION-STAGE-3B.md).
 - **3C – Enhet och innehåll (automatiserad grind godkänd):** verklig API 35-emulator, [11/11 native testfall och installerat offline-/omstartstest godkända](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52384016670). 70 följdfrågor offline, 72 events bevarade efter force-stop och verklig Android-omstart. Redaktionell omgranskning av alla 62 frågor, pilot 0.1.1; [3C-verifiering](VALIDATION-STAGE-3C.md), [innehållsrevision](PILOT-EDITORIAL-AUDIT-3C.md) och [enhetsacceptans](ANDROID-ACCEPTANCE.md). Fysisk Android/TalkBack, oberoende sakgranskning och licens kvarstår.
-- **3D – Verifierad första test-APK:** reproducerbar byggkedja och installera uppdatering med bibehållen historik. Ge en tydligt märkt testversion först efter godkända kontroller. Migration vid nytt innehåll kräver separat verifiering.
+- **3D – Verifierad första test-APK (pågår):** version 0.1.0-alpha.1, privat icke-debuggbart bygge, oförändrad pilot 0.1.1, isolerad 3C → 3D-uppgraderingsgrind och releaseprov. [3D-verifiering](VALIDATION-STAGE-3D.md). Fysisk acceptans krävs; migration vid nytt innehåll kräver separat verifiering.
 
-Nästa konkreta moment: förbered fysisk enhetsacceptans och en kontrollerad 3D-testdistribution; genomför test på telefon, uppdateringsprov och licens-/signeringsbeslut innan allmän distribution. Ingen publicerad användarrelease.
+Nästa konkreta moment: verifiera 3D:s uppgraderings- och releasegrind, leverera privat test-APK och genomför fysisk enhetsacceptans. Licens och långsiktig signering krävs innan allmän distribution. Ingen publicerad användarrelease.

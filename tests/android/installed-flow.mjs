@@ -292,6 +292,31 @@ try {
   await launch(); await home(72); await stop();
   assert.deepEqual(await databaseSnapshot(72), after);
   console.log("PASS: true Android guest reboot, still offline, identical committed history.");
+  // The installed old version has a real, nonempty ledger. Upgrade in place;
+  // no uninstall, data reset, backup/restore or content change.
+  const packageInfo = () => shell("dumpsys", "package", app);
+  const uid = info => info.match(/(?:userId|appId)=(\d+)/)?.[1];
+  const version = info => Number(info.match(/versionCode=(\d+)/)?.[1]);
+  const beforeInfo = packageInfo();
+  assert.equal(version(beforeInfo), 3);
+  assert.match(uid(beforeInfo) ?? "", /^\d+$/);
+  const candidate = "android/app/build/outputs/apk/debug/app-debug.apk";
+  assert.match(adb("install", "-r", candidate).toString(), /Success/);
+  const updatedInfo = packageInfo();
+  assert.equal(version(updatedInfo), 4);
+  assert.equal(uid(updatedInfo), uid(beforeInfo));
+  assert.deepEqual(await databaseSnapshot(72), after);
+  await verifyOffline();
+  await launch(); await start(72);
+  await answer(true);
+  await button("Avsluta passet"); await button("Till startsidan");
+  await home(73);
+  await stop();
+  const updated = await databaseSnapshot(73);
+  assert.deepEqual(updated.slice(0, 72), after);
+  assert.equal(updated[72].correct, true);
+  console.log("PASS: real package update 3 -> 4, same UID, exact 72-event history, new 73rd answer saved after update.");
+
 } finally {
   detach();
 }
