@@ -4,6 +4,7 @@ import { Capacitor } from "@capacitor/core";
 import { openBundledPilot, openBundledStudy } from "./pilot.ts";
 import { Identity, StudyApp } from "./study-app.tsx";
 import { StudyError } from "../core/study/types.ts";
+import { version as appVersion } from "../package.json";
 import "./style.css";
 
 type Boot =
@@ -62,7 +63,7 @@ function App() {
         </>}
       </section>
     </>}
-    <footer>Institut de la Patate · Testversion 0.3.0-alpha.1</footer>
+    <footer>Institut de la Patate · Testversion {appVersion}</footer>
   </main>;
 }
 

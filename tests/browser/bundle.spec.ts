@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+const {version}=JSON.parse(await readFile(new URL("../../package.json",import.meta.url),"utf8"));
 
 test("production bundle validates the expanded bank and all local images", async ({ page }) => {
   const unexpected: string[] = [];
@@ -18,6 +20,7 @@ test("production bundle validates the expanded bank and all local images", async
   await expect(page.getByRole("heading", { name: "Välkommen till köket." })).toBeVisible();
   await expect(page.getByText("Det lokala kunskapspaketet är tekniskt validerat.")).toBeVisible();
   await expect(page.getByText("330", { exact: true })).toBeVisible();
+  await expect(page.locator("footer")).toContainText("Testversion "+version);
   await expect(page.getByText("76", { exact: true })).toBeVisible();
   await expect(page.getByText("Beständig studielagring kräver Androidversionen. Webbversionen tillkommer senare.")).toBeVisible();
   await expect(page.getByRole("button", { name: /Börja träna|Fortsätt träna/ })).toHaveCount(0);
