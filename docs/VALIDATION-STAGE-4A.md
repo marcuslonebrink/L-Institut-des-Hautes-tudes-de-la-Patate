@@ -23,4 +23,15 @@ Första privata alfa 0.1.0-alpha.1 rapporterades fungera bra på fysisk telefon 
 - Bygg och verifiera privata test-APK:n med samma alfa-certifikat och högre versionCode. Ingen APK/signering eller faktisk studiedata i offentlig repo.
 - Isolerad Android API 35: bygg oföränderlig 3D-baseline (`01abbe09a70e593ca92227e9a00f0e38737d5b05`) och kandidat, samma temporära CI-certifikat. Faktisk uppgradering 4 → 5 efter 72 offline-events och omstart. Besök biblioteket, lokalsök, läs koncept, bild och källor och verifiera oförändrade SQLite-events; svara därefter igen och kontrollera den icke-debuggbara varianten via native UI och appomstart. Detta är inte fysisk användaracceptans eller en uppgradering med den privata signeraren.
 
-Slutligt resultat för 4A avläses separat från CI/byggloggar. 4B/4C återstår; ingen generell offentlig licens eller distribution beslutad. Bibliotekets fakta är den tidigare AI-redaktionellt granskade bankens innehåll (inte oberoende sakkunniggranskat). Inga nya källpåståenden har genererats.
+## Lokala verifierade resultat
+
+- 134/134 Node-tester, typkontroll och båda innehållsvalidatorerna: 0 fel, 0 varningar. Schema 2020-12 och ogiltiga strukturella varianter godkända.
+- **16/16 lokala Chromiumprov**, däribland fyra biblioteksprov. Det sista extra stressprovet lades till efter att CI påbörjats, och öppnar alla 20 artiklar vid 320 CSS-px och 200 % text utan horisontell överbredd eller studieevents. Full lokal omkörning av alla 16 grön. Visuell granskning av träfflista och Julienne-artikel utförd på mobilbredd.
+- Lokalt kompilerat debug, release och Androidtest-APK. Privata icke-debuggbara test-APK: 3 270 828 bytes, versionCode 5, SHA-256 `2f051b0edfd8e0079433c0fd394a768baa05a4f50938a32e3537f6473a361477`. Signatur v2/v3 och zipalign, byteidentiska produktionsfiler samt pixelidentiska ikonlager godkända. Exakt samma signerarfingeravtryck som 0.1.0-alpha.1 (versionCode 4), separat från CI-signatur. Inga nyckelfiler eller testdata i paketet.
+- Pilotpaketets Git-blob SHA `ef0fdd1d4b8892de93b083eabed724a447a8ebd1` är oförändrad från 3D.
+
+## Slutligt CI-resultat
+
+[CI 52469770740](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52469770740): båda jobben godkända, 134/134 kärntester, 15/15 browserprov (före det extra lokala provet), oförändrat validerat pilotpaket, 11/11 native instrumentering. Android API 35 med WebView 124.0.6367.219: 70 svar offline, verklig gastomstart och exakt 72 sparade events; uppgradering 4 → 5 med samma temporära CI-certifikat och UID. Biblioteket söktes offline, bild och källor visades, sökningen återställdes och historiken ändrades inte. Nytt svar gav 73 events; icke-debuggbart releasebygge nådde biblioteket via native tryck och bevarade 73 events, nytt studiesvar och force-stop gav 74.
+
+Automatiserad grind godkänd. Privat signerad APK levererad; fysisk uppgradering och TalkBack återstår.  4B/4C återstår; ingen generell offentlig licens eller distribution beslutad. Bibliotekets fakta är den tidigare AI-redaktionellt granskade bankens innehåll (inte oberoende sakkunniggranskat). Inga nya källpåståenden har genererats.

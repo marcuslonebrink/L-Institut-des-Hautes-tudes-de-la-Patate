@@ -422,3 +422,23 @@ test("library works by keyboard at 320px and 200% text with no horizontal overfl
   await noOverflow();
   expect(await native.rows()).toHaveLength(0);
 });
+
+test("every concept article is reachable at 320px and 200% text, with no clipping or stored answers", async ({page,native})=>{
+  await page.setViewportSize({width:320,height:640});
+  await home(page,0);
+  await page.evaluate(()=>{document.documentElement.style.fontSize="200%";});
+  await page.getByRole("button",{name:"Bibliotek",exact:true}).click();
+  const search=page.getByRole("searchbox",{name:"Sök begrepp"});
+  for(const concept of pack.concepts) {
+    await search.fill(concept.title);
+    const card=page.locator(".concept-card").filter({has:page.locator(".concept-name",{hasText:new RegExp("^"+concept.title.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$")})});
+    await expect(card).toHaveCount(1);
+    await card.click();
+    await expect(page.getByRole("heading",{name:concept.title,exact:true})).toBeFocused();
+    await expect(page.locator(".source-list li")).toHaveCount(concept.sourceIds.length);
+    await expect.poll(()=>page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=document.documentElement.clientWidth+1),{message:concept.title}).toBe(true);
+    await page.getByRole("button",{name:"Till träfflistan"}).click();
+    await expect(search).toHaveValue(concept.title);
+  }
+  expect(await native.rows()).toHaveLength(0);
+});
