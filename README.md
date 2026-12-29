@@ -8,6 +8,8 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
+Etapp 4B pågår: konceptprogression, dagens svar, separat förfall och faktisk fördröjd evidens i en läsvy utan ändrad studiehistorik, mot samma pilot 0.1.1. [4B-verifiering](docs/VALIDATION-STAGE-4B.md). 4A rapporterades fungera bra på fysisk telefon, även med uppfälld stor skärm.
+
 Etapp 4A: [automatiserad verifiering godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52469770740); privat test-APK 0.2.0-dev.1 levererad. Bibliotek och sökning med alla 20 begrepp, sex ämnesområden, originaltermer, lokala bilder och källor; oförändrad pilot 0.1.1. Se [4A-verifiering](docs/VALIDATION-STAGE-4A.md). Första privata alfa rapporterades fungera bra på fysisk telefon. Detaljerad fysisk acceptans kvarstår.
 
 Etapp 3D: [automatiserad uppgraderings- och releasegrind godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52465965298); privat, icke-debuggbar första testversion 0.1.0-alpha.1 byggd och verifierad. Fysisk enhetsacceptans kvarstår. Etapp 3C:s automatiserade Android- och innehållsverifiering är godkänd. Den reviderade pilotbanken 0.1.1 har 20 koncept, 62 frågor, 19 källor och två originalillustrationer. Fråge- och källgranskning skärpte distraktorer och minskade längdbias; 127 kärntester och 12 webbläsartester godkända lokalt. Fri obegränsad träning, frivillig kunskapskontroll och appprivat native SQLite. [Installerat Android-test](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52384016670) godkänt: 11/11 native testfall, 70 följdfrågor offline, 72 exakt bevarade events efter force-stop och verklig Android-omstart. 3D bevarade exakt 72 events genom en riktig versionsuppdatering och sparade därefter ett 73:e. Icke-debuggbart releaseprov gav 74 sparade svar efter appomstart offline. Fysisk enhets-/TalkBack-acceptans, oberoende sakgranskning, innehållsmigration och licens kvarstår. Privat test-APK levererad, ingen offentlig APK eller signeringsnyckel publicerad.
@@ -33,6 +35,7 @@ Etapp 3D: [automatiserad uppgraderings- och releasegrind godkänd](https://githu
 - [Verifiering av etapp 3C](docs/VALIDATION-STAGE-3C.md)
 - [Verifiering av etapp 3D](docs/VALIDATION-STAGE-3D.md)
 - [Verifiering av etapp 4A](docs/VALIDATION-STAGE-4A.md)
+- [Verifiering av etapp 4B](docs/VALIDATION-STAGE-4B.md)
 - [Redaktionell kvalitetsgrind 3C](docs/PILOT-EDITORIAL-AUDIT-3C.md)
 - [Enhetsacceptans](docs/ANDROID-ACCEPTANCE.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)

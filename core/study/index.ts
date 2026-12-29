@@ -8,3 +8,5 @@ export { KNOWLEDGE_CHECK_SETTINGS } from "./session.ts";
 export { describeStudyProgress, controlAvailability } from "./progress.ts";
 export * from "./store.ts";
 export { openStudyRuntime } from "./runtime.ts";
+export { describeDetailedStudyProgress } from "./detail-progress.ts";
+export type { ConceptProgress, DetailedStudyProgress, ControlState } from "./detail-progress.ts";

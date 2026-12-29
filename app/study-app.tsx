@@ -6,6 +6,8 @@ import type { AnswerInput, Presentation, SessionPlan, SessionStats } from "../co
 import { StudyError } from "../core/study/types.ts";
 import { bundledImage } from "./pilot.ts";
 import { LibraryView } from "./library-view.tsx";
+import { ProgressView } from "./progress-view.tsx";
+import type { DetailedStudyProgress } from "../core/study/detail-progress.ts";
 import type { KnowledgeLibrary } from "../core/library/index.ts";
 import { createStudyId, formatStudyTime, studyTime } from "./study-clock.ts";
 
@@ -21,6 +23,7 @@ type Issue = { message: string; action: "retry" | "new-question" | "edit" };
 type Screen =
   | { kind: "home" }
   | { kind: "library" }
+  | { kind: "progression" }
   | { kind: "question"; session: Session; plan: QuestionPlan }
   | { kind: "feedback"; session: Session; plan: QuestionPlan; result: AnswerResult; stats: Stats }
   | { kind: "stop"; session: Session; plan: StopPlan }
@@ -72,13 +75,15 @@ function ControlDescription({ progress }: { progress: Progress }) {
   return <p>Det finns inga tidigare obesvarade kontrollvarianter kvar i den studerade frågebanken. Du kan fortsätta träna fritt.</p>;
 }
 
-function Home({ progress, error, busy, onStart, refresh, onLibrary, restoreLibraryFocus }: {
+function Home({ progress, error, busy, onStart, refresh, onLibrary, restoreLibraryFocus, onProgression, restoreProgressFocus }: {
   progress: Progress | null; error: string | null; busy: boolean;
-  onStart: (mode: Mode) => void; refresh: () => void; onLibrary: () => void; restoreLibraryFocus: boolean;
+  onStart: (mode: Mode) => void; refresh: () => void; onLibrary: () => void; restoreLibraryFocus: boolean; onProgression: () => void; restoreProgressFocus: boolean;
 }) {
   const available = !!progress && !error && !busy;
   const libraryButton = useRef<HTMLButtonElement>(null);
+  const progressButton = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (restoreLibraryFocus) libraryButton.current?.focus({preventScroll:true}); },[restoreLibraryFocus]);
+  useEffect(() => { if (restoreProgressFocus && progress) progressButton.current?.focus(); }, [restoreProgressFocus, !!progress]);
   return <>
     <Identity />
     <h1>Välkommen till köket.</h1>
@@ -114,6 +119,7 @@ function Home({ progress, error, busy, onStart, refresh, onLibrary, restoreLibra
           `${progress.delayedFirstAnswers.correct} av ${progress.delayedFirstAnswers.attempted} rätt` : "Inga ännu"}</dd></div>
       </dl>
       <p className="subtle">Bankstatus och fördröjda svar är olika mått, inte bevis på praktisk kompetens.</p>
+      <button ref={progressButton} className="secondary" onClick={onProgression} disabled={!available}>Visa min progression</button>
     </section>}
   </>;
 }
@@ -221,6 +227,9 @@ function StopView({ plan, session, busy, retry }: { plan: StopPlan; session: Ses
 export function StudyApp({ runtime, library }: { runtime: StudyRuntime; library: KnowledgeLibrary }) {
   const [screen, setScreen] = useState<Screen>({ kind: "home" });
   const [restoreLibraryFocus,setRestoreLibraryFocus] = useState(false);
+  const [restoreProgressFocus,setRestoreProgressFocus] = useState(false);
+  const [detailed,setDetailed] = useState<DetailedStudyProgress|null>(null);
+  const [detailError,setDetailError] = useState<string|null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [progressError, setProgressError] = useState<string | null>(null);
   const [refresh, setRefresh] = useState(0);
@@ -249,6 +258,23 @@ export function StudyApp({ runtime, library }: { runtime: StudyRuntime; library:
     load();
     return () => { active = false; window.clearInterval(timer); document.removeEventListener("visibilitychange", visibility); };
   }, [screen.kind, runtime, refresh]);
+
+  useEffect(() => {
+    if (screen.kind !== "progression") return;
+    let active = true;
+    const load = () => {
+      const {nowMs,logicalStudyDay}=studyTime();
+      void runtime.detailedProgress(nowMs,logicalStudyDay).then(
+        value=>{if(active){setDetailed(value);setDetailError(null);}},
+        error=>{if(active){setDetailed(null);setDetailError(readError(error));}}
+      );
+    };
+    const timer=window.setInterval(load,60_000);
+    const visibility=()=>{if(!document.hidden)load();};
+    document.addEventListener("visibilitychange",visibility);
+    load();
+    return ()=>{active=false;window.clearInterval(timer);document.removeEventListener("visibilitychange",visibility);};
+  },[screen.kind,runtime,refresh]);
 
   function clearPending() {
     pendingRef.current = null; setPending(null);
@@ -310,13 +336,20 @@ export function StudyApp({ runtime, library }: { runtime: StudyRuntime; library:
   }
 
   if (screen.kind === "home") return <Home progress={progress} error={progressError} busy={busy}
-    onStart={mode => { setRestoreLibraryFocus(false); void getPlan({ id: createStudyId(), mode }, emptyStats); }}
+    onStart={mode => { setRestoreLibraryFocus(false); setRestoreProgressFocus(false); void getPlan({ id: createStudyId(), mode }, emptyStats); }}
     refresh={() => setRefresh(n => n + 1)}
     restoreLibraryFocus={restoreLibraryFocus}
-    onLibrary={() => { if (!busyRef.current && !pendingRef.current) { setRestoreLibraryFocus(false); setScreen({kind:"library"}); } }}/>;
+    restoreProgressFocus={restoreProgressFocus}
+    onProgression={()=>{if(!busyRef.current && !pendingRef.current){setRestoreLibraryFocus(false);setRestoreProgressFocus(false);setDetailed(null);setDetailError(null);setScreen({kind:"progression"});}}}
+    onLibrary={() => { if (!busyRef.current && !pendingRef.current) { setRestoreLibraryFocus(false); setRestoreProgressFocus(false); setScreen({kind:"library"}); } }}/>;
   if (screen.kind === "library") return <>
     <Identity compact/>
     <LibraryView library={library} onHome={() => { setProgress(null); setProgressError(null); setRestoreLibraryFocus(true); setScreen({kind:"home"}); }}/>
+  </>;
+  if (screen.kind === "progression") return <>
+    <Identity compact/>
+    <ProgressView library={library} progress={detailed} error={detailError} onRetry={()=>setRefresh(n=>n+1)}
+      onHome={()=>{setProgress(null);setProgressError(null);setRestoreProgressFocus(true);setScreen({kind:"home"});}}/>
   </>;
   if (screen.kind === "summary") return <>
     <Identity compact />

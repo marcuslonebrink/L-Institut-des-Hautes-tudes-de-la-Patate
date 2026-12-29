@@ -298,13 +298,13 @@ try {
   const uid = info => info.match(/(?:userId|appId)=(\d+)/)?.[1];
   const version = info => Number(info.match(/versionCode=(\d+)/)?.[1]);
   const beforeInfo = packageInfo();
-  assert.equal(version(beforeInfo), 4);
+  assert.equal(version(beforeInfo), 5);
   assert.match(uid(beforeInfo) ?? "", /^\d+$/);
   const candidate = process.env.PATATE_CI_DEBUG_APK;
   assert.ok(candidate?.startsWith(process.env.RUNNER_TEMP + "/"), "CI-only candidate location");
   assert.match(adb("install", "-r", candidate).toString(), /Success/);
   const updatedInfo = packageInfo();
-  assert.equal(version(updatedInfo), 5);
+  assert.equal(version(updatedInfo), 6);
   assert.equal(uid(updatedInfo), uid(beforeInfo));
   assert.deepEqual(await databaseSnapshot(72), after);
   await verifyOffline();
@@ -332,6 +332,29 @@ try {
   await home(72); await stop();
   assert.deepEqual(await databaseSnapshot(72), after);
   console.log("PASS: real offline library search, local illustration and sources, return query preserved, ledger unchanged.");
+  await launch(); await home(72);
+  await button("Visa min progression");
+  await poll(()=>cdp.evaluate(()=>document.querySelectorAll(".progress-card").length),n=>n===20,"20 concept progress cards");
+  const bank = projectStudy(catalog, after), studied = Object.values(bank.concepts).filter(c=>c.introduced).length;
+  const overview = await cdp.evaluate(()=>Object.fromEntries([...document.querySelectorAll(".progress-overview dl > div")].map(e=>[e.querySelector("dt").textContent,e.querySelector("dd").textContent])));
+  assert.equal(overview["Besvarade frågor totalt"],"72");
+  assert.equal(overview["Nya"],String(20-studied));
+  assert.equal(overview["Behöver övas"],String(Object.values(bank.concepts).filter(c=>c.classification==="needs-practice").length));
+  const expected = Object.values(bank.concepts).find(c=>c.introduced);
+  const title = pack.concepts.find(c=>c.conceptId===expected.conceptId).title;
+  assert.equal(await cdp.evaluate(title=>{
+    const card=[...document.querySelectorAll(".progress-card")].find(b=>b.querySelector(".concept-name").textContent===title);
+    if(!card)return false;card.click();return true;
+  },title),true);
+  await poll(()=>cdp.evaluate(()=>document.querySelector(".progress-detail h1")?.textContent),x=>x===title,"actual concept progress detail");
+  const attempts = await cdp.evaluate(()=>[...document.querySelectorAll(".progress-detail dl > div")].find(x=>x.querySelector("dt").textContent==="Registrerade svar totalt")?.querySelector("dd").textContent);
+  assert.equal(attempts,String(expected.totalAttempts));
+  await cdp.evaluate(()=>document.querySelector("button.library-back").click());
+  await poll(()=>cdp.evaluate(()=>document.querySelectorAll(".progress-card").length),n=>n===20,"return progress list");
+  await cdp.evaluate(()=>document.querySelector("button.library-back").click());
+  await home(72);await stop();
+  assert.deepEqual(await databaseSnapshot(72),after);
+  console.log("PASS: real offline progression reads exact concept/aggregate counts from verified ledger, without modifying 72 events.");
   await launch(); await start(72);
   await answer(true);
   await button("Avsluta passet"); await button("Till startsidan");
@@ -340,7 +363,7 @@ try {
   const updated = await databaseSnapshot(73);
   assert.deepEqual(updated.slice(0, 72), after);
   assert.equal(updated[72].correct, true);
-  console.log("PASS: real package update 4 -> 5, same UID, exact 72-event history, new 73rd answer saved after update.");
+  console.log("PASS: real package update 5 -> 6, same UID, exact 72-event history, new 73rd answer saved after update.");
 
 } finally {
   detach();

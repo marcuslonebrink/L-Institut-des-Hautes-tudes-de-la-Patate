@@ -131,3 +131,22 @@ button { min-width: 0; max-width: 100%; }
 .source-link { color: #215744; display: inline-flex; align-items: center; min-height: 44px; margin-top: .25rem; font-size: .85rem; text-underline-offset: .15em; }
 .library-article, .library-controls, .concept-name, .concept-terms, .concept-topic, .source-link { overflow-wrap: anywhere; }
 @media (max-width: 350px) { .library-controls { padding: .85rem; } .concept-card { padding: .75rem; } }
+
+/* 4B: descriptive progress, deliberately no estimated mastery percentages. */
+.progress-overview { margin-top: 1.15rem; }
+.progress-hero { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8.5rem),1fr)); gap: .75rem; }
+.progress-hero > div { background:#e9e9dc; padding:.85rem; border-radius:.6rem; min-width:0; }
+.progress-hero p { margin:0; font-size:.86rem; color:#52665a; font-weight:650; overflow-wrap:anywhere; }
+.progress-hero strong { display:block; font: 2rem/1.2 Georgia,serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; margin-top:.3rem; }
+.progress-hero strong span { font-size:.7em; color:#52665a; }
+.progress-controls h2 { margin-bottom:.85rem; }
+.progress-controls select + label { margin-top:.85rem; }
+.progress-card .progress-status, .progress-detail .progress-status { display:block; width:fit-content; max-width:100%; overflow-wrap:anywhere; padding:.23rem .55rem; margin:.4rem 0; border-radius:.35rem; border:1px solid; font-size:.8rem; font-weight:650; line-height:1.35; }
+.progress-status.status-new { background:#ece7d9; color:#4e5143; border-color:#c3bdad; }
+.progress-status.status-learning { background:#f1e7ca; color:#615021; border-color:#c9b57d; }
+.progress-status.status-needs-practice { background:#f6e2d9; color:#813e30; border-color:#d29a88; }
+.progress-status.status-mastered { background:#dce9db; color:#215d42; border-color:#9bb59b; }
+.progress-detail-section { border-top:1px solid #c9c7b5; margin-top:1.25rem; padding-top:1.1rem; overflow-wrap:anywhere; }
+.progress-detail-section h3 { font:1.3rem/1.2 Georgia,serif; margin:0; }
+.progress-detail .study-stats dd { overflow-wrap:anywhere; }
+.progress-detail h1:focus, #progress-filter-heading:focus { outline:none; }

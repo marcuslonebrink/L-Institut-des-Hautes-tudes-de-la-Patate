@@ -1,6 +1,6 @@
 # Enhetsacceptans för privat testversion
 
-Första privata alfa rapporterades fungera bra på en fysisk telefon; specifika prov och enhetsinformation är inte dokumenterade. Kör endast med en separat testprofil eller emulator. Använd aldrig en faktisk befintlig användares studieloggar, tidszoner eller nätverksinställningar i automatiska destruktiva tester. Inga användarhistoriker, skärmdumpar med personuppgifter eller testnycklar i repo.
+Första privata alfa och uppdaterad 4A-version rapporterades fungera bra på en fysisk telefon, även uppfälld med stor skärm (4A); specifika prov och enhetsinformation är inte dokumenterade. Kör endast med en separat testprofil eller emulator. Använd aldrig en faktisk befintlig användares studieloggar, tidszoner eller nätverksinställningar i automatiska destruktiva tester. Inga användarhistoriker, skärmdumpar med personuppgifter eller testnycklar i repo.
 
 | Test | Förväntat resultat / kriterium | Status |
 |---|---|---|

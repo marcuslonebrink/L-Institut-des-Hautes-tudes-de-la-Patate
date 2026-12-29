@@ -3,6 +3,7 @@ import type { AssetReader } from "../content/types.ts";
 import { makeStudyCatalog } from "./catalog.ts";
 import { createStudyReplayCursor } from "./ledger.ts";
 import { describeStudyProgress } from "./progress.ts";
+import { describeDetailedStudyProgress } from "./detail-progress.ts";
 import { DEFAULT_STUDY_SETTINGS, nextWithProjection, prepareAnswer } from "./session.ts";
 import { afterAppend, assertHead, sameHead } from "./store.ts";
 import type { LedgerHead, StudyEventStore } from "./store.ts";
@@ -75,6 +76,9 @@ export async function openStudyRuntime(input:unknown,options:{store:StudyEventSt
   function progress(nowMs:number,logicalStudyDay:string){
     return serial(async()=>{await sync();return describeStudyProgress(catalog,cursor.snapshot(),nowMs,logicalStudyDay);});
   }
+  function detailedProgress(nowMs:number,logicalStudyDay:string){
+    return serial(async()=>{await sync();return describeDetailedStudyProgress(catalog,cursor.snapshot(),events,nowMs,logicalStudyDay);});
+  }
   function snapshot(){return serial(async()=>{await sync();return cursor.snapshot();});}
-  return Object.freeze({plan,submit,progress,snapshot});
+  return Object.freeze({plan,submit,progress,detailedProgress,snapshot});
 }

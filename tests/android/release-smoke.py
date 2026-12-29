@@ -34,7 +34,7 @@ def offline():
 
 assert shell("getprop", "ro.kernel.qemu") == "1"
 offline()
-assert re.search(r"versionCode=5\b", shell("dumpsys", "package", app))
+assert re.search(r"versionCode=6\b", shell("dumpsys", "package", app))
 # A production-shaped test APK must deny shell app-UID access.
 denied = adb("shell", "run-as", app, "id", check=False)
 assert denied.returncode != 0 and "not debuggable" in (denied.stderr + denied.stdout).lower()
@@ -111,6 +111,16 @@ click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Til
 exact("Fortsätt träna", enabled=True)
 history(73)
 print("PASS: non-debuggable release opens offline library via native tap and returns with unchanged answer count.")
+# Open progression from the native accessibility UI and return without writing.
+click(exact("Visa min progression", scroll="down", enabled=True))
+exact("Mina studier")
+exact("Besvarade frågor totalt", scroll="down")
+exact("73", scroll="down")
+click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Till startsidan" for v in labels(n)),
+           "back to home from progression", "up"))
+exact("Fortsätt träna", enabled=True)
+history(73)
+print("PASS: non-debuggable release opens offline progression via native tap with unchanged answer count.")
 # Scroll back and enter a real new question, without WebView debug support.
 click(exact("Fortsätt träna", scroll="up", enabled=True))
 pack = json.loads((Path(__file__).resolve().parents[2] /

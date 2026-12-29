@@ -13,7 +13,7 @@ tools="$ANDROID_HOME/build-tools/36.0.0"
 unsigned="$root/android/app/build/outputs/apk/release/app-release-unsigned.apk"
 python3 "$root/tests/verify-android-apk.py" "$unsigned"
 info=$("$tools/aapt" dump badging "$unsigned")
-[[ "$info" == *"name='se.institutpatate.app' versionCode='5' versionName='0.2.0-dev.1'"* ]]
+[[ "$info" == *"name='se.institutpatate.app' versionCode='6' versionName='0.2.0-dev.2'"* ]]
 ! grep -q '^application-debuggable' <<<"$info"
 mkdir -p "$(dirname "$output")"
 tmp=$(mktemp -d)

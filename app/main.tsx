@@ -62,7 +62,7 @@ function App() {
         </>}
       </section>
     </>}
-    <footer>Institut de la Patate · Testversion 0.2.0-dev.1</footer>
+    <footer>Institut de la Patate · Testversion 0.2.0-dev.2</footer>
   </main>;
 }
 

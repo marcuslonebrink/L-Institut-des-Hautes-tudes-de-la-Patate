@@ -442,3 +442,106 @@ test("every concept article is reachable at 320px and 200% text, with no clippin
   }
   expect(await native.rows()).toHaveLength(0);
 });
+
+async function openProgress(page:Page) {
+  await page.getByRole("button",{name:"Visa min progression"}).click();
+  await expect(page.getByRole("heading",{name:"Mina studier",exact:true})).toBeFocused();
+  await expect(page.locator(".progress-overview")).toBeVisible();
+}
+const progressValue=(page:Page,label:string)=>page.locator(".progress-overview dl > div").filter({has:page.getByText(label,{exact:true})}).locator("dd");
+const currentDayCount=(page:Page)=>page.locator(".progress-hero > div").filter({hasText:"Svar idag"}).locator("strong");
+function progressCard(page:Page,title:string){return page.locator(".progress-card").filter({has:page.getByText(title,{exact:true})});}
+
+test("concept overview reflects a new day, then a delayed correct answer; viewing is read-only",async({page,native},testInfo)=>{
+  await home(page,0);await openProgress(page);
+  await expect(progressValue(page,"Nya")).toHaveText("20");
+  await expect(currentDayCount(page)).toHaveText("0");
+  await expect(page.getByRole("list",{name:"Konceptprogression"}).getByRole("button")).toHaveCount(20);
+  await page.getByLabel("Kunskapsläge").selectOption("mastered");
+  await expect(page.getByRole("heading",{name:"Inga begrepp i urvalet"})).toBeVisible();
+  await page.getByRole("button",{name:"Visa alla begrepp"}).click();
+  await page.getByLabel("Kunskapsområde").selectOption("topic.science");
+  await expect(page.locator(".progress-card")).toHaveCount(5);
+  await page.getByRole("button",{name:"Till startsidan"}).click();
+  await expect(page.getByRole("button",{name:"Visa min progression"})).toBeFocused();
+  await start(page);const a=await answer(page,true);
+  await expect(page.getByRole("button",{name:"Visa min progression"})).toHaveCount(0);
+  await page.getByRole("button",{name:"Avsluta passet"}).click();await page.getByRole("button",{name:"Till startsidan"}).click();
+  await expect(historyCount(page)).toHaveText("1");
+  const title=pack.concepts.find(c=>c.conceptId===a.question.conceptId)!.title,first=await native.rows();
+  await openProgress(page);
+  await expect(currentDayCount(page)).toHaveText("1");
+  await expect(progressValue(page,"Under inlärning")).toHaveText("1");
+  await page.getByLabel("Kunskapsläge").selectOption("learning");
+  await progressCard(page,title).click();
+  await expect(page.getByRole("heading",{name:title,exact:true})).toBeFocused();
+  await expect(page.getByText(/Tidigast .*Ny studiedag krävs/)).toBeVisible();
+  await expect(page.getByText("Inga observationer ännu.")).toBeVisible();
+  await page.getByRole("button",{name:"Till konceptöversikten"}).click();
+  await expect(page.getByLabel("Kunskapsläge")).toHaveValue("learning");
+  await expect(progressCard(page,title)).toBeFocused();
+  expect(await native.rows()).toEqual(first);
+  await page.clock.setFixedTime(new Date(t0+DAY_MS+1000));
+  await page.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
+  await expect(currentDayCount(page)).toHaveText("0");
+  await expect(progressValue(page,"Begrepp möjliga att kontrollera nu")).toHaveText("1");
+  await expect(progressCard(page,title)).toContainText("Kontroll möjlig");
+  await page.getByRole("button",{name:"Till startsidan"}).click();
+  await page.getByRole("button",{name:"Starta kunskapskontroll"}).click();
+  const b=await answer(page,true);expect(b.question.conceptId).toBe(a.question.conceptId);
+  await page.getByRole("button",{name:"Avsluta passet"}).click();await page.getByRole("button",{name:"Till startsidan"}).click();
+  await expect(historyCount(page)).toHaveText("2");
+  const prefix=await native.rows();
+  await openProgress(page);
+  await expect(currentDayCount(page)).toHaveText("1");
+  await expect(progressValue(page,"Befästa i frågebanken")).toHaveText("1");
+  await expect(progressValue(page,"Första fördröjda svar")).toHaveText("1 av 1 rätt");
+  await page.screenshot({path:testInfo.outputPath("progress-overview.png"),fullPage:true});
+  await page.getByLabel("Kunskapsläge").selectOption("mastered");
+  await progressCard(page,title).click();
+  await expect(page.getByText("Befäst i frågebanken",{exact:true})).toBeVisible();
+  await expect(page.getByText("1 av 1 rätt",{exact:true})).toBeVisible();
+  await page.screenshot({path:testInfo.outputPath("progress-detail.png"),fullPage:true});
+  expect(await native.rows()).toEqual(prefix);
+  expect(native.appendInputs).toHaveLength(2);
+});
+
+test("wrong delayed observation is not mastery; progress fails closed on clock rollback and recovers",async({page,native})=>{
+  await home(page,0);await start(page);const a=await answer(page,true);
+  await page.getByRole("button",{name:"Avsluta passet"}).click();await page.getByRole("button",{name:"Till startsidan"}).click();
+  await page.clock.setFixedTime(new Date(t0+DAY_MS+1000));await home(page,1);
+  await page.getByRole("button",{name:"Starta kunskapskontroll"}).click();await answer(page,false);
+  await page.getByRole("button",{name:"Avsluta passet"}).click();await page.getByRole("button",{name:"Till startsidan"}).click();
+  await expect(historyCount(page)).toHaveText("2");
+  const prefix=await native.rows();
+  await openProgress(page);
+  await expect(progressValue(page,"Behöver övas")).toHaveText("1");
+  await expect(progressValue(page,"Första fördröjda svar")).toHaveText("0 av 1 rätt");
+  await progressCard(page,pack.concepts.find(c=>c.conceptId===a.question.conceptId)!.title).click();
+  await expect(page.getByText("Behöver övas",{exact:true})).toBeVisible();
+  await expect(page.getByText("0 av 1 rätt",{exact:true})).toBeVisible();
+  await page.clock.setFixedTime(new Date(t0));await page.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
+  await expect(page.getByRole("alert")).toContainText("Kontrollera telefonens datum");
+  await expect(page.getByText("0 av 1 rätt",{exact:true})).toHaveCount(0);
+  await page.clock.setFixedTime(new Date(t0+DAY_MS+1000));
+  await page.getByRole("button",{name:"Försök igen"}).click();
+  await expect(page.getByText("0 av 1 rätt",{exact:true})).toBeVisible();
+  expect(await native.rows()).toEqual(prefix);
+});
+
+test("all progression cards and details fit 320px at 200% and an unfolded-size viewport",async({page,native})=>{
+  await page.setViewportSize({width:320,height:640});await home(page,0);
+  await page.evaluate(()=>{document.documentElement.style.fontSize="200%";});
+  await openProgress(page);
+  const noOverflow=async()=>await expect.poll(()=>page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=document.documentElement.clientWidth+1)).toBe(true);
+  await noOverflow();
+  for(const entry of pack.concepts){
+    const card=progressCard(page,entry.title);await card.focus();await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading",{name:entry.title,exact:true})).toBeFocused();
+    await expect(page.getByText("Inga observationer ännu.")).toBeVisible();await noOverflow();
+    await page.getByRole("button",{name:"Till konceptöversikten"}).click();await expect(card).toBeFocused();
+  }
+  await page.setViewportSize({width:840,height:720});
+  await noOverflow();await progressCard(page,pack.concepts[0].title).click();await noOverflow();
+  expect(await native.rows()).toEqual([]);
+});

@@ -38,7 +38,7 @@ Testaren har rapporterat att den privata 3D-test-APK:n fungerar bra på fysisk t
 ## Etapp 4: Alfa 0.2
 
 - **4A – Bibliotek och sökning (automatiserad verifiering godkänd):** releasevaliderad, oföränderlig läsmodell, sökning på titel/originalterm/synonym, ämnesfilter, begreppsartiklar med bilder, källor och förkunskaper. Ingen ändring av studiehistorik eller innehållsscope. [Verifiering](VALIDATION-STAGE-4A.md).
-- **4B – Progression (nästa):** en egen, transparent översikt över konceptstatus, förfall och faktisk fördröjd evidens. Inga påhittade kompetensprocent.
+- **4B – Progression (pågår):** en egen, transparent översikt över konceptstatus, förfall och faktisk fördröjd evidens. Inga påhittade kompetensprocent. [Verifiering](VALIDATION-STAGE-4B.md).
 - **4C – Gränssnitt och enhetsacceptans:** sammanhållen navigation, fysisk Android- och TalkBack-kontroll, förstoring, små skärmar och uppdateringsprov. Avgränsad privat 0.2-testversion.
 
 Licens, signerbackup och framtida migrations-/exportprov krävs innan allmän distribution. Ingen publicerad användarrelease.

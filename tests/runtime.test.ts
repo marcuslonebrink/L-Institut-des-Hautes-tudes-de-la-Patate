@@ -139,3 +139,23 @@ test("release pilot assets, free rotation, delayed controls and persistence work
     assert.deepEqual(await rt.snapshot(),projectStudy(catalog,(await store.read()).events));
   }finally{store.close();await rm(tmp,{recursive:true,force:true});}
 });
+
+test("detailed progress reads verified ledger without appends and refreshes across runtimes",()=>withStore(async(store,path)=>{
+  const rt=await runtime(store),other=openNodeSqliteStore(path,scope);
+  try{
+    const rt2=await runtime(other);
+    const before=await rt.detailedProgress(start,day(start));
+    assert.equal(before.todayAnswers,0);
+    const a=answer(await rt2.plan(args(start)),"detail-a");
+    await rt2.submit(a);
+    const stable=await other.read();
+    const d=await rt.detailedProgress(start,day(start));
+    assert.equal(d.todayAnswers,1);
+    assert.equal(d.summary.totalAnswers,1);
+    assert.equal(d.concepts.find(c=>c.conceptId===a.presentation.conceptId)?.attempts,1);
+    assert.deepEqual(await rt.detailedProgress(start,day(start)),d);
+    assert.deepEqual(await store.read(),stable);
+    assert.equal((await rt.detailedProgress(start+DAY_MS,day(start+DAY_MS))).todayAnswers,0);
+    assert.deepEqual(await store.read(),stable);
+  }finally{other.close();}
+}));
