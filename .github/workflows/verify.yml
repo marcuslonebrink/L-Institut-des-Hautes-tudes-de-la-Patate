@@ -28,10 +28,15 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run validate:pilot
+      - run: npm run validate:expansion
       - run: npm run validate:fixture
       - run: node design/prototype-smoke.cjs
       - run: npx --no-install playwright install --with-deps chromium --only-shell
       - run: npm run test:bundle
+      - name: Standalone expansion preview (offline and visual assets)
+        run: |
+          node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-expansion.html"
+          node tests/expansion-preview-check.mjs "$RUNNER_TEMP/patate-expansion.html"
 
   android-build:
     runs-on: ubuntu-24.04

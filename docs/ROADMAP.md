@@ -41,6 +41,10 @@ Testaren har rapporterat att den privata 3D-test-APK:n fungerar bra på fysisk t
 - **4B – Progression (automatiserad verifiering godkänd):** en egen, transparent översikt över konceptstatus, förfall och faktisk fördröjd evidens. Inga påhittade kompetensprocent. [Verifiering](VALIDATION-STAGE-4B.md).
 - **4C – Gränssnitt och enhetsacceptans (automatiserad verifiering godkänd):** systemtillbaka, fokusförflyttning, säker passdialog, responsiva vyer, native textskala och uppdateringsprov. Privat 0.2.0-alpha.1 levererad; [CI godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52478369673); fysisk 4C/TalkBack återstår. [Verifiering](VALIDATION-STAGE-4C.md).
 
-Nästa avgränsade moment: etapp 5, med innehålls-/scopehantering och källgranskad expansion.
+## Etapp 5: Kunskapsbanken
+
+- **5A – Första större innehållsexpansionen (redaktionell pilot- och lokal verifieringsnivå):** additiv 0.2.0-kandidat med 52 koncept, 218 frågor, 49 källor, 18 illustrationer. 32 nya koncept, över 150 nya frågor, 16 nya originalgenererade fotolika undervisningsbilder och ny Bageri/konditori-kategori; varje gammalt koncept får ny frågevariant. Samtliga pilotposter exakt oförändrade. [Verifiering](VALIDATION-STAGE-5A.md). Fristående offlineförhandsvisning; ingen ny APK eller aktivering av nytt scope.
+- **5B – Bevarad historik och innehållsaktivering (nästa):** atomär, explicit scopeövergång från 0.1.1 till 0.2.0; oförändrade historiska events, försvarbar återspelning, rollback och verklig Androiduppdatering. Först efter automatiserad grind tillåts privat APK med den större banken.
+- **5C och senare – Innehållspaket:** fortsätt med råvaror, matens kemi, ägg, spannmål, baljväxter, fler såser/bakprinciper, regional matkultur och visuell problemlösning. Säkerhetskritiska ämnen får separat officiell källgranskning och säkerhetsmetadata. Varje snapshot genomgår samma oförändrade-ID-/bild-/editorsgrind.
 
 Licens, signerbackup och framtida migrations-/exportprov krävs innan allmän distribution. Ingen publicerad användarrelease.
