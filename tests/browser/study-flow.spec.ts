@@ -533,15 +533,25 @@ test("all progression cards and details fit 320px at 200% and an unfolded-size v
   await page.setViewportSize({width:320,height:640});await home(page,0);
   await page.evaluate(()=>{document.documentElement.style.fontSize="200%";});
   await openProgress(page);
-  const noOverflow=async()=>await expect.poll(()=>page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=document.documentElement.clientWidth+1)).toBe(true);
-  await noOverflow();
+  // Deliberately use a wider fallback font in this stress test as well as
+  // varying viewport size. Diagnose the actual overflowing nodes if a CI
+  // system's font metrics differ again.
+  await page.addStyleTag({content:"main, main button, main select, main p, main dt, main dd { font-family: Verdana, Arial, sans-serif !important; }"});
+  const noOverflow=async(label:string)=>await expect.poll(()=>page.evaluate(()=>{
+    const width=document.documentElement.clientWidth;
+    const total=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth);
+    return total<=width+1 ? [] : [...document.querySelectorAll("main *")].filter(e=>{
+      const r=e.getBoundingClientRect();return r.right>width+1 || r.left < -1;
+    }).slice(0,8).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent?.slice(0,100),right:Math.round(e.getBoundingClientRect().right),width,total})).concat({tag:"viewport",cls:"",text:"",right:total,width,total});
+  }),{message:label}).toEqual([]);
+  await noOverflow("overview");
   for(const entry of pack.concepts){
     const card=progressCard(page,entry.title);await card.focus();await page.keyboard.press("Enter");
     await expect(page.getByRole("heading",{name:entry.title,exact:true})).toBeFocused();
-    await expect(page.getByText("Inga observationer ännu.")).toBeVisible();await noOverflow();
+    await expect(page.getByText("Inga observationer ännu.")).toBeVisible();await noOverflow(entry.title);
     await page.getByRole("button",{name:"Till konceptöversikten"}).click();await expect(card).toBeFocused();
   }
   await page.setViewportSize({width:840,height:720});
-  await noOverflow();await progressCard(page,pack.concepts[0].title).click();await noOverflow();
+  await noOverflow("unfolded overview");await progressCard(page,pack.concepts[0].title).click();await noOverflow("unfolded detail");
   expect(await native.rows()).toEqual([]);
 });

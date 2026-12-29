@@ -150,3 +150,11 @@ button { min-width: 0; max-width: 100%; }
 .progress-detail-section h3 { font:1.3rem/1.2 Georgia,serif; margin:0; }
 .progress-detail .study-stats dd { overflow-wrap:anywhere; }
 .progress-detail h1:focus, #progress-filter-heading:focus { outline:none; }
+
+/* Long Swedish compound words and font differences must wrap even in detail
+   labels and navigation. Do not mask overflow with clipping. */
+.progress-overview, .progress-detail, .progress-card { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.progress-detail .entry-topic { overflow-wrap:anywhere; }
+.progress-back > span:first-child { flex:none; }
+.progress-back .progress-back-label { min-width:0; max-width:100%; color:inherit; font:inherit; overflow-wrap:anywhere; }
+.progress-detail-section, .progress-detail .study-stats > div { min-width:0; }

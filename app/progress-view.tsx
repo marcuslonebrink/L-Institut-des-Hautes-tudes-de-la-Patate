@@ -81,7 +81,7 @@ export function ProgressView({library, progress, error, onRetry, onHome}: {
   const summary=progress?.summary;
   return <>
     <nav className="library-nav" aria-label="Progressionsnavigering">
-      <button className="library-back" onClick={entryId ? ()=>setEntryId(null) : onHome}><span aria-hidden="true">‹</span> {entryId ? "Till konceptöversikten" : "Till startsidan"}</button>
+      <button className="library-back progress-back" onClick={entryId ? ()=>setEntryId(null) : onHome}><span aria-hidden="true">‹</span><span className="progress-back-label">{entryId ? "Till konceptöversikten" : "Till startsidan"}</span></button>
     </nav>
     {error ? <section className="panel problem" role="alert">
       <h1 ref={heading} tabIndex={-1}>Progressionen kunde inte visas</h1><p>{error}</p>
