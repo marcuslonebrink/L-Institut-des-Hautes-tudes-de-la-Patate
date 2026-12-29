@@ -18,7 +18,7 @@ Första privata alfa och uppdaterad 4A-version rapporterades fungera bra på en 
 | Icke-debuggbart releasebygge i emulator | Samma certifikat, appprivat historik, verklig native tillgänglighets- och tryckautomation, offline | [Godkänd: 73 före och 74 efter nytt svar och force-stop](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52465965298); fysisk enhet ej testad |
 | 4A API 35 emulator: uppgradering och bibliotek | Bibliotekssökning, lokala bilder/källor, återställt sökord, exakt samma studiehistorik (72), fortsatt svar och offline-release (74) | [Godkänd 4 → 5, 11/11 native](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52469770740); fysisk privat uppgradering och TalkBack återstår |
 | 4B API 35 emulator: uppgradering och progression | 72 events oförändrade, per-koncept och aggregat från riktig ledger, offline bibliotek/progression, 73 efter nytt svar, 74 efter release med native tryck och omstart | [Godkänd 5 → 6, 11/11 native](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52474892930); fysisk 4B-uppgradering och TalkBack återstår |
-| Ny innehållsscope | Vägras utan modifiering till dess att explicit migration godkänts | Native scopekonflikttest godkänt; migration saknas |
+| Ny innehållsscope | Vägras utan modifiering till dess att explicit migration godkänts | 5B implementerad explicit 0.1.1 → 0.2.0; lokal replay/SHA-CAS/rollback-test; fysisk och CI-acceptans enligt [5B](VALIDATION-STAGE-5B.md) |
 
 En debug-APK är inte en release. Första testdistributionen ska använda ett medvetet valt uppdaterings-/signeringsförfarande. Ingen automatisk nollställning vid förlust eller inkompatibilitet.
 

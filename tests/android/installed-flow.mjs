@@ -24,9 +24,9 @@ assert.equal(shell("getprop", "ro.kernel.qemu"), "1");
 assert.equal(shell("settings", "get", "global", "airplane_mode_on"), "1");
 assert.equal(shell("settings", "get", "global", "wifi_on"), "0");
 
-const dir = new URL("../../content/packs/gastronomy-core/", import.meta.url);
-const pack = JSON.parse(await readFile(new URL("pack.json", dir), "utf8"));
-const catalog = await makeStudyCatalog(pack, { mode: "release", readAsset: p => readFile(new URL(p, dir)) });
+let dir = new URL("../../content/packs/gastronomy-core/", import.meta.url);
+let pack = JSON.parse(await readFile(new URL("pack.json", dir), "utf8"));
+let catalog = await makeStudyCatalog(pack, { mode: "release", readAsset: p => readFile(new URL(p, dir)) });
 const matches = (fn, name) => {
   if (!fn) throw new Error("Missing " + name);
   return fn;
@@ -148,7 +148,7 @@ function state() {
       selected: r.checked, enabled: !r.disabled && !r.closest("fieldset")?.disabled,
     })) : [],
     image: img ? { alt: img.alt, loaded: img.complete && img.naturalWidth > 0 } : null,
-    description: text(".question-image figcaption"),
+    description: text(".question-image figcaption > span:first-child") || text(".question-image figcaption"),
     feedback: text(".feedback h3"), saved: text(".saved"),
     rationale: document.querySelector(".feedback > p")?.textContent?.trim() ?? "",
     summary: text(".summary-score"), count: text(".session-count"),
@@ -212,6 +212,7 @@ async function answer(correct, duplicate = false) {
   }
 }
 
+let rawPrefix = null;
 async function databaseSnapshot(expected) {
   // Called only while the brand-new test app is force-stopped. Read only the
   // actual test ledger through run-as, in memory/temp folder; no upload.
@@ -225,6 +226,9 @@ async function databaseSnapshot(expected) {
       assert.equal(db.prepare("PRAGMA integrity_check").get().integrity_check, "ok");
       const rows = db.prepare("SELECT sequence,event_id,presentation_id,body FROM study_event ORDER BY sequence").all();
       assert.equal(rows.length, expected);
+      assert.equal(db.prepare("SELECT content_version FROM study_scope").get().content_version,pack.contentVersion);
+      if(expected===72 && !rawPrefix)rawPrefix=rows;
+      if(expected>=72 && rawPrefix)assert.deepEqual(rows.slice(0,72),rawPrefix);
       rows.forEach((r, i) => assert.equal(r.sequence, i + 1));
       assert.equal(new Set(rows.map(r => r.event_id)).size, expected);
       assert.equal(new Set(rows.map(r => r.presentation_id)).size, expected);
@@ -298,17 +302,24 @@ try {
   const uid = info => info.match(/(?:userId|appId)=(\d+)/)?.[1];
   const version = info => Number(info.match(/versionCode=(\d+)/)?.[1]);
   const beforeInfo = packageInfo();
-  assert.equal(version(beforeInfo), 6);
+  assert.equal(version(beforeInfo), 7);
   assert.match(uid(beforeInfo) ?? "", /^\d+$/);
   const candidate = process.env.PATATE_CI_DEBUG_APK;
   assert.ok(candidate?.startsWith(process.env.RUNNER_TEMP + "/"), "CI-only candidate location");
   assert.match(adb("install", "-r", candidate).toString(), /Success/);
   const updatedInfo = packageInfo();
-  assert.equal(version(updatedInfo), 7);
+  assert.equal(version(updatedInfo), 8);
   assert.equal(uid(updatedInfo), uid(beforeInfo));
   assert.deepEqual(await databaseSnapshot(72), after);
   await verifyOffline();
   await launch(); await home(72);
+  const priorProjection=projectStudy(catalog,after);
+  dir=new URL("../../content/candidates/gastronomy-core-0.2.0/",import.meta.url);
+  pack=JSON.parse(await readFile(new URL("pack.json",dir),"utf8"));
+  catalog=await makeStudyCatalog(pack,{mode:"release",readAsset:p=>readFile(new URL(p,dir))});
+  const migratedProjection=projectStudy(catalog,after);
+  for(const [id,value] of Object.entries(priorProjection.concepts))assert.deepEqual(migratedProjection.concepts[id],value);
+  for(const [id,value] of Object.entries(priorProjection.questions))assert.deepEqual(migratedProjection.questions[id],value);
   // Real installed WebView, validated bank, no injected bridge or network.
   // Read a concept and its illustration, return to the same query, and
   // prove that simply visiting the library did not append an event.
@@ -316,7 +327,7 @@ try {
     const b = document.querySelector("button.open-library"); if (!b || b.disabled) return false;
     b.click(); return true;
   }), true);
-  await poll(() => cdp.evaluate(() => document.querySelectorAll(".concept-card").length), x=>x===20, "20 library concepts");
+  await poll(() => cdp.evaluate(() => document.querySelectorAll(".concept-card").length), x=>x===52, "52 library concepts");
   await cdp.evaluate(() => document.querySelector("#library-search").focus());
   await cdp.send("Input.insertText",{text:"julienne"});
   await poll(() => cdp.evaluate(() => Array.from(document.querySelectorAll(".concept-name"),e=>e.textContent)), x=>x.length===1 && x[0]==="Julienne", "library search result");
@@ -328,7 +339,16 @@ try {
   })), x=>x.title==="Julienne" && x.image>0 && x.sources>0, "library detail with local illustration and sources");
   await cdp.evaluate(() => document.querySelector("button.library-back").click());
   await poll(() => cdp.evaluate(() => document.querySelector("#library-search")?.value), x=>x==="julienne", "preserved library query");
-  await cdp.evaluate(() => document.querySelector("button.library-back").click());
+  await cdp.evaluate(() => {
+    const input=document.querySelector("#library-search");
+    const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;
+    setter.call(input,"Fänkål");input.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+  await poll(()=>cdp.evaluate(()=>[...document.querySelectorAll(".concept-name")].map(e=>e.textContent)),x=>x.length===1&&x[0]==="Fänkål","photographic library result");
+  await cdp.evaluate(()=>document.querySelector(".concept-card").click());
+  await poll(()=>cdp.evaluate(()=>({image:document.querySelector(".library-image img")?.naturalWidth,credit:document.querySelector(".library-image .image-credit")?.textContent,links:document.querySelectorAll(".library-image .image-credit a").length})),x=>x.image>0&&x.credit.includes("CC")&&x.links===2,"offline photograph and credit");
+  await cdp.evaluate(()=>document.querySelector("button.library-back").click());
+  await cdp.evaluate(()=>document.querySelector("button.library-back").click());
   await home(72); await stop();
   assert.deepEqual(await databaseSnapshot(72), after);
   console.log("PASS: real offline library search, local illustration and sources, return query preserved, ledger unchanged.");
@@ -337,11 +357,11 @@ try {
     const b=[...document.querySelectorAll(".home-study-nav button")].find(b=>b.textContent.includes("Visa min progression"));
     if(!b || b.disabled)return false;b.click();return true;
   }),true);
-  await poll(()=>cdp.evaluate(()=>document.querySelectorAll(".progress-card").length),n=>n===20,"20 concept progress cards");
+  await poll(()=>cdp.evaluate(()=>document.querySelectorAll(".progress-card").length),n=>n===52,"52 concept progress cards");
   const bank = projectStudy(catalog, after), studied = Object.values(bank.concepts).filter(c=>c.introduced).length;
   const overview = await cdp.evaluate(()=>Object.fromEntries([...document.querySelectorAll(".progress-overview dl > div")].map(e=>[e.querySelector("dt").textContent,e.querySelector("dd").textContent])));
   assert.equal(overview["Besvarade frågor totalt"],"72");
-  assert.equal(overview["Nya"],String(20-studied));
+  assert.equal(overview["Nya"],String(52-studied));
   assert.equal(overview["Behöver övas"],String(Object.values(bank.concepts).filter(c=>c.classification==="needs-practice").length));
   const expected = Object.values(bank.concepts).find(c=>c.introduced);
   const title = pack.concepts.find(c=>c.conceptId===expected.conceptId).title;
@@ -355,7 +375,7 @@ try {
   // Actual Android key, not a synthetic DOM click. The reading view must
   // preserve its filter/selection and not exit the app or change its ledger.
   shell("input","keyevent","4");
-  await poll(()=>cdp.evaluate(()=>document.querySelectorAll(".progress-card").length),n=>n===20,"system back returns progress list");
+  await poll(()=>cdp.evaluate(()=>document.querySelectorAll(".progress-card").length),n=>n===52,"system back returns progress list");
   await poll(()=>cdp.evaluate(()=>document.activeElement?.querySelector(".concept-name")?.textContent),x=>x===title,"system back restores progress card focus");
   shell("input","keyevent","4");
   await home(72);await stop();
@@ -429,7 +449,8 @@ try {
   const updated = await databaseSnapshot(73);
   assert.deepEqual(updated.slice(0, 72), after);
   assert.equal(updated[72].correct, true);
-  console.log("PASS: real package update 6 -> 7, same UID, exact 72-event history, new 73rd answer saved after update.");
+  assert.equal(updated[72].contentVersion,"0.2.0");
+  console.log("PASS: real package update 7 -> 8, same UID, exact 72-event history, new 73rd answer saved after update.");
 
 } finally {
   detach();

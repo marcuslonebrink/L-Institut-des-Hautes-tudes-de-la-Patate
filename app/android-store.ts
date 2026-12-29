@@ -1,9 +1,14 @@
 import { Capacitor, registerPlugin } from "@capacitor/core";
-import { assertHead } from "../core/study/store.ts";
+import { NEW_SCOPE, validateExpansionSnapshot, type ExpansionSnapshot, type ExpansionRequest } from "../core/study/expansion.ts";
+import type { Catalog } from "../core/study/types.ts";
+import { canonical } from "../core/content/schema-validator.ts";
+import { assertHead, sameHead } from "../core/study/store.ts";
 import type { LedgerHead, StorageAppend, StorageAppendResult, StoredLedger, StudyEventStore, StudyScope } from "../core/study/store.ts";
 import { StudyError } from "../core/study/types.ts";
 
 export interface NativeStudyBridge {
+  inspectExpansion?(input: Record<string, never>): Promise<ExpansionSnapshot>;
+  activateExpansion?(input: ExpansionRequest): Promise<LedgerHead>;
   open(input: { scope: StudyScope }): Promise<LedgerHead>;
   readHead(input: { scope: StudyScope }): Promise<LedgerHead>;
   read(input: { scope: StudyScope }): Promise<StoredLedger>;
@@ -15,6 +20,7 @@ const safeMessages: Record<string, string> = {
   "invalid-storage": "Den lokala studiehistoriken är ofullständig eller skadad. Den har inte nollställts.",
   "unsupported-storage": "Studiehistorikens lagringsversion stöds inte.",
   "storage-scope-mismatch": "Studiehistoriken tillhör en annan innehållsversion. Den bevaras tills en migrering finns.",
+  "storage-conflict": "Historiken ändrades under uppgraderingen. Försök igen.",
   "storage-error": "Den lokala studiehistoriken kunde inte läsas eller sparas.",
 };
 function normalizeNativeError(error: unknown): StudyError {
@@ -58,9 +64,25 @@ export async function connectStudyBridge(scopeInput: StudyScope, bridge: NativeS
   });
 }
 
-export async function openAndroidStudyStore(scope: StudyScope): Promise<StudyEventStore> {
+export async function connectExpandedStudyBridge(old:Catalog,next:Catalog,bridge:NativeStudyBridge):Promise<StudyEventStore>{
+  try{return await connectStudyBridge(NEW_SCOPE,bridge);}
+  catch(e){if(!(e instanceof StudyError)||e.code!=="storage-scope-mismatch"||!bridge.inspectExpansion||!bridge.activateExpansion)throw e;}
+  const snapshot=await nativeCall(()=>bridge.inspectExpansion!({}));
+  const request=validateExpansionSnapshot(old,next,snapshot);
+  const updated=await nativeCall(()=>bridge.activateExpansion!(request));
+  const expected={...request.expected,...NEW_SCOPE};
+  assertHead(updated,NEW_SCOPE);
+  if(!sameHead(updated,expected))throw new StudyError("invalid-storage","Ogiltig uppgraderingsbekräftelse.");
+  const store=await connectStudyBridge(NEW_SCOPE,bridge);
+  const after=await store.read();
+  if(!sameHead(after.head,expected)||canonical(after.events)!==canonical(snapshot.events))
+    throw new StudyError("invalid-storage","Historiken kunde inte verifieras efter uppgraderingen.");
+  return store;
+}
+
+export async function openAndroidStudyStore(scope: StudyScope, expansion?:{old:Catalog;next:Catalog}): Promise<StudyEventStore> {
   if (Capacitor.getPlatform() !== "android" || !Capacitor.isPluginAvailable("PatateStudyStore")) {
     throw new StudyError("storage-unavailable", "Beständig studielagring kräver Androidversionen.");
   }
-  return connectStudyBridge(scope, nativeBridge);
+  return expansion ? connectExpandedStudyBridge(expansion.old,expansion.next,nativeBridge) : connectStudyBridge(scope, nativeBridge);
 }

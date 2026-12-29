@@ -49,4 +49,20 @@ public class PatateStudyStorePlugin extends Plugin {
     @PluginMethod public void append(PluginCall call) {
         execute(call, false, store -> store.append(call.getObject("expected"), call.getObject("event")));
     }
+    private interface ExpansionOperation { JSONObject run(File file) throws Exception; }
+    private void expand(PluginCall call, ExpansionOperation operation) {
+        try {
+            call.resolve(JSObject.fromJSONObject(operation.run(getContext().getDatabasePath(DATABASE_NAME))));
+        } catch (StudyDatabase.StoreException error) {
+            call.reject(error.getMessage(), error.code);
+        } catch (Exception error) {
+            call.reject("Lokal studiehistorik kunde inte hanteras.", "storage-error");
+        }
+    }
+    @PluginMethod public void inspectExpansion(PluginCall call) {
+        expand(call, StudyDatabase::inspectExpansion);
+    }
+    @PluginMethod public void activateExpansion(PluginCall call) {
+        expand(call, file -> StudyDatabase.activateExpansion(file,call.getObject("expected"),call.getString("fingerprint")));
+    }
 }

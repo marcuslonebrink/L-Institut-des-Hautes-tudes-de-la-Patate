@@ -3,21 +3,22 @@ import { readFile, mkdtemp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openNodeSqliteStore } from "../../core/storage/node-sqlite.ts";
+import { openNodeSqliteStore, inspectNodeExpansion, activateNodeExpansion } from "../../core/storage/node-sqlite.ts";
 import { makeStudyCatalog, planNextQuestion, submitAnswer, DAY_MS } from "../../core/study/index.ts";
 import type { ReviewEvent } from "../../core/study/types.ts";
+import type { ExpansionRequest } from "../../core/study/expansion.ts";
 import type { StorageAppend, StudyScope } from "../../core/study/store.ts";
 import { StudyError } from "../../core/study/types.ts";
 import type { ContentPack } from "../../core/content/types.ts";
 
-const directory = new URL("../../content/packs/gastronomy-core/", import.meta.url);
+const directory = new URL("../../content/candidates/gastronomy-core-0.2.0/", import.meta.url);
 const pack: ContentPack = JSON.parse(await readFile(new URL("pack.json", directory), "utf8"));
 const catalog = await makeStudyCatalog(pack, { mode: "release", readAsset: path => readFile(new URL(path, directory)) });
 const scope = { packId: catalog.packId, contentVersion: catalog.contentVersion };
 const t0 = Date.UTC(2026, 0, 3, 10);
 const startTime = new Date(t0);
 
-type BridgeParams = Partial<StorageAppend> & { scope: StudyScope };
+type BridgeParams = Partial<StorageAppend & ExpansionRequest> & { scope: StudyScope };
 
 class Harness {
   readonly appendInputs: StorageAppend[] = [];
@@ -32,6 +33,9 @@ class Harness {
   async call(pluginName: string, method: string, params: BridgeParams) {
     try {
       if (pluginName !== "PatateStudyStore") throw new Error("Unexpected bridge call");
+      if (this.failOpen) throw new StudyError("storage-scope-mismatch","Synthetic scope error");
+      if(method==="inspectExpansion")return {ok:true,value:inspectNodeExpansion(this.database)};
+      if(method==="activateExpansion")return {ok:true,value:activateNodeExpansion(this.database,params as ExpansionRequest)};
       if (params.scope.packId !== scope.packId || params.scope.contentVersion !== scope.contentVersion || this.failOpen)
         throw new StudyError("storage-scope-mismatch", "Synthetic scope error");
       if (method !== "open" && !existsSync(this.database)) throw new StudyError("invalid-storage", "Missing test database");
@@ -91,7 +95,7 @@ const test = base.extend<{ native: Harness }>({
       w.patateTestBack=()=>{ for(const callback of [...listeners.values()])callback();return listeners.size; };
       w.Capacitor = {
         PluginHeaders: [{ name: "PatateStudyStore",
-          methods: ["open", "readHead", "read", "append"].map(name => ({ name, rtype: "promise" })) },
+          methods: ["open", "readHead", "read", "append", "inspectExpansion", "activateExpansion"].map(name => ({ name, rtype: "promise" })) },
           {name:"PatateNavigation",methods:[{name:"addListener",rtype:"callback"},{name:"removeListener",rtype:"promise"},{name:"background",rtype:"promise"}]}],
         nativeCallback: (plugin:string,method:string,params:{eventName:string},callback:()=>void)=>{
           if(plugin!=="PatateNavigation"||method!=="addListener"||params.eventName!=="backButton")throw Error("Unexpected native callback");
@@ -278,12 +282,12 @@ test("voluntary delayed control requires elapsed time, selects an unanswered var
   expect((await native.rows()).length).toBe(2);
 });
 
-test("unlimited 70-answer pass includes the two image questions with neutral alt text", async ({ page, native }, testInfo) => {
-  test.setTimeout(120_000);
+test("unlimited 230-answer pass includes all eighteen image questions with neutral alt text", async ({ page, native }, testInfo) => {
+  test.setTimeout(240_000);
   await home(page, 0);
   await start(page);
   const seenImages = new Set<string>();
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 230; i++) {
     await expect(page.locator("form").getByRole("radio")).toHaveCount(4);
     await expect(page.locator("form").getByRole("radio").first()).toBeEnabled();
     const question = await currentQuestion(page);
@@ -297,15 +301,15 @@ test("unlimited 70-answer pass includes the two image questions with neutral alt
       seenImages.add(asset.assetId);
       await answer(page);
       await expect(page.getByText(asset.postAnswerDescription, { exact: true })).toBeVisible();
-      await expect(page.locator(".question-image .image-credit")).toHaveText(asset.rights.attribution);
+      await expect(page.locator(".question-image .image-credit")).toContainText(asset.rights.attribution);
     } else await answer(page);
-    if (i !== 69) await page.getByRole("button", { name: "Nästa fråga" }).click();
+    if (i !== 229) await page.getByRole("button", { name: "Nästa fråga" }).click();
   }
-  expect(seenImages.size).toBe(2);
-  await expect(page.locator(".session-count")).toHaveText("70 besvarade frågor");
+  expect(seenImages.size).toBe(18);
+  await expect(page.locator(".session-count")).toHaveText("230 besvarade frågor");
   await page.getByRole("button", { name: "Avsluta passet" }).click();
-  await expect(page.locator(".summary-score")).toHaveText("70 / 70");
-  expect((await native.rows()).length).toBe(70);
+  await expect(page.locator(".summary-score")).toHaveText("230 / 230");
+  expect((await native.rows()).length).toBe(230);
 });
 
 test("scope failure fails closed, no synthetic empty ledger or start action", async ({ page, native }) => {
@@ -362,7 +366,7 @@ test("library searches approved terms offline, intersects categories, resets emp
   });
   await page.getByRole("button",{name:"Bibliotek",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Bibliotek",exact:true})).toBeFocused();
-  await expect(page.getByRole("list",{name:"Begrepp"}).getByRole("button")).toHaveCount(20);
+  await expect(page.getByRole("list",{name:"Begrepp"}).getByRole("button")).toHaveCount(52);
   const query=page.getByRole("searchbox",{name:"Sök begrepp"});
   const topic=page.getByLabel("Kunskapsområde");
   await query.fill("SAUTE");
@@ -371,14 +375,14 @@ test("library searches approved terms offline, intersects categories, resets emp
   await expect(page.getByRole("heading",{name:"Inga träffar"})).toBeVisible();
   await page.getByRole("button",{name:"Visa alla begrepp"}).click();
   await expect(query).toBeFocused();
-  await expect(page.locator(".concept-name")).toHaveCount(20);
+  await expect(page.locator(".concept-name")).toHaveCount(52);
   await query.fill("だし");
   await expect(page.locator(".concept-name")).toHaveText("Dashi");
   await query.fill("förvallning");
   await expect(page.locator(".concept-name")).toHaveText("Blanchering");
   await page.getByRole("button",{name:"Rensa",exact:true}).click();
   await topic.selectOption("topic.science");
-  await expect(page.locator(".concept-name")).toHaveCount(5);
+  await expect(page.locator(".concept-name")).toHaveCount(pack.concepts.filter(c=>c.topicIds.includes("topic.science")).length);
   await page.screenshot({path:testInfo.outputPath("library-filter.png")});
   expect(external).toEqual([]);
   expect(native.appendInputs).toHaveLength(0);
@@ -421,6 +425,7 @@ test("library concept detail, local image, references and prerequisite navigatio
 });
 
 test("library works by keyboard at 320px and 200% text with no horizontal overflow", async ({page,native})=>{
+  test.setTimeout(120_000);
   await page.setViewportSize({width:320,height:640});
   await home(page,0);
   await page.evaluate(()=>{document.documentElement.style.fontSize="200%";});
@@ -442,6 +447,7 @@ test("library works by keyboard at 320px and 200% text with no horizontal overfl
 });
 
 test("every concept article is reachable at 320px and 200% text, with no clipping or stored answers", async ({page,native})=>{
+  test.setTimeout(120_000);
   await page.setViewportSize({width:320,height:640});
   await home(page,0);
   await page.evaluate(()=>{document.documentElement.style.fontSize="200%";});
@@ -472,14 +478,14 @@ function progressCard(page:Page,title:string){return page.locator(".progress-car
 
 test("concept overview reflects a new day, then a delayed correct answer; viewing is read-only",async({page,native},testInfo)=>{
   await home(page,0);await openProgress(page);
-  await expect(progressValue(page,"Nya")).toHaveText("20");
+  await expect(progressValue(page,"Nya")).toHaveText("52");
   await expect(currentDayCount(page)).toHaveText("0");
-  await expect(page.getByRole("list",{name:"Konceptprogression"}).getByRole("button")).toHaveCount(20);
+  await expect(page.getByRole("list",{name:"Konceptprogression"}).getByRole("button")).toHaveCount(52);
   await page.getByLabel("Kunskapsläge").selectOption("mastered");
   await expect(page.getByRole("heading",{name:"Inga begrepp i urvalet"})).toBeVisible();
   await page.getByRole("button",{name:"Visa alla begrepp"}).click();
   await page.getByLabel("Kunskapsområde").selectOption("topic.science");
-  await expect(page.locator(".progress-card")).toHaveCount(5);
+  await expect(page.locator(".progress-card")).toHaveCount(pack.concepts.filter(c=>c.topicIds.includes("topic.science")).length);
   await page.getByRole("button",{name:"Till startsidan"}).click();
   await expect(page.getByRole("button",{name:"Visa min progression"})).toBeFocused();
   await start(page);const a=await answer(page,true);
@@ -672,4 +678,30 @@ test("wide layouts browse in columns; narrow landscape, large type and modal rem
   await expect(page.locator('input:checked')).toHaveCount(1);
   await noOverflow();
   expect(await native.rows()).toEqual([]);
+});
+
+
+test("real expanded bundle migrates an existing pilot ledger and continues", async({page,native})=>{
+  const oldDir=new URL("../../content/packs/gastronomy-core/",import.meta.url);
+  const old=await makeStudyCatalog(JSON.parse(await readFile(new URL("pack.json",oldDir),"utf8")),{mode:"release",readAsset:p=>readFile(new URL(p,oldDir))});
+  const oldStore=openNodeSqliteStore(native.database,old);
+  const prefix:ReviewEvent[]=[];
+  try {
+    for(let i=0;i<4;i++){
+      const p=planNextQuestion(old,prefix,{sessionId:"pilot-before-expansion",nowMs:t0,logicalStudyDay:"2026-01-03"});
+      if(p.kind!=="question")throw Error("No pilot question");
+      const q=old.questions.get(p.presentation.questionId)!;
+      const e=submitAnswer(old,prefix,{presentation:p.presentation,eventId:"pilot-"+i,selectedOptionId:i%2?q.options.find(o=>o.optionId!==q.correctOptionId)!.optionId:q.correctOptionId,answeredAtMs:t0,logicalStudyDay:"2026-01-03"}).event;
+      await oldStore.append({expected:await oldStore.readHead(),event:e});prefix.push(e);
+    }
+  }finally{oldStore.close();}
+  await home(page,4);
+  expect(await native.rows()).toEqual(prefix);
+  await start(page);await answer(page,true);
+  await page.getByRole("button",{name:"Avsluta passet"}).click();
+  await page.getByRole("button",{name:"Till startsidan"}).click();
+  await home(page,5);
+  const rows=await native.rows();
+  expect(rows.slice(0,4)).toEqual(prefix);
+  expect(rows[4].contentVersion).toBe("0.2.0");
 });

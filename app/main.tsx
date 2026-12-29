@@ -54,7 +54,7 @@ function App() {
         </>}
         {state.kind === "web" && <>
           <h2>Androidversionen</h2>
-          <p>Det lokala pilotpaketet är tekniskt validerat.</p>
+          <p>Det lokala kunskapspaketet är tekniskt validerat.</p>
           <dl className="study-stats"><div><dt>Koncept</dt><dd>{state.concepts}</dd></div>
             <div><dt>Frågor</dt><dd>{state.questions}</dd></div>
             <div><dt>Innehållsversion</dt><dd>{state.version}</dd></div></dl>
@@ -62,7 +62,7 @@ function App() {
         </>}
       </section>
     </>}
-    <footer>Institut de la Patate · Testversion 0.2.0-alpha.1</footer>
+    <footer>Institut de la Patate · Testversion 0.3.0-alpha.1</footer>
   </main>;
 }
 

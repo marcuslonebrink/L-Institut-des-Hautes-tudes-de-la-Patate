@@ -24,7 +24,8 @@ expected = {
     "assets/public/" + p.relative_to(DIST).as_posix(): p
     for p in DIST.rglob("*") if p.is_file()
 }
-assert len([p for p in expected if p.endswith(".png")]) >= 2, "Pilot images missing"
+assert len([p for p in expected if p.endswith(".png")]) == 2, "Original diagrams missing"
+assert len([p for p in expected if p.endswith(".webp")]) == 16, "Photographs missing"
 icons = ("patate_kiss_foreground", "patate_kiss_legacy")
 # AAPT may rename and recompress drawables in release. Resolve actual resource
 # table names, then compare decoded RGBA pixels (not compression/metadata).

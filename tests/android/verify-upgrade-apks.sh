@@ -11,12 +11,12 @@ identity() {
   "$tools/aapt" dump badging "$1" | awk '/^package:/{print; exit}'
 }
 old=$(identity "$baseline"); new=$(identity "$candidate"); rel=$(identity "$release")
-[[ "$old" == *"name='se.institutpatate.app' versionCode='6'"* ]]
-[[ "$new" == *"name='se.institutpatate.app' versionCode='7'"* ]]
-[[ "$rel" == *"name='se.institutpatate.app' versionCode='7'"* ]]
+[[ "$old" == *"name='se.institutpatate.app' versionCode='7'"* ]]
+[[ "$new" == *"name='se.institutpatate.app' versionCode='8'"* ]]
+[[ "$rel" == *"name='se.institutpatate.app' versionCode='8'"* ]]
 oldcert=$(cert "$baseline"); newcert=$(cert "$candidate"); relcert=$(cert "$release")
 [[ "$oldcert" =~ ^[0-9a-f]{64}$ && "$oldcert" == "$newcert" && "$oldcert" == "$relcert" ]]
 badging=$("$tools/aapt" dump badging "$release")
 ! grep -q '^application-debuggable' <<<"$badging"
 "$tools/zipalign" -c -P 16 4 "$release"
-echo "PASS: same package, increasing versionCode 6 -> 7, same ephemeral CI signer, release APK non-debuggable."
+echo "PASS: same package, increasing versionCode 7 -> 8, same ephemeral CI signer, release APK non-debuggable."

@@ -6,13 +6,17 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import java.io.File;
 import java.util.Objects;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
  * Append-only local store. No arbitrary SQL, caller-provided path, delete,
- * migration, import or reset bridge method. The TS reducer verifies the
+ * arbitrary migration, import or reset bridge method. The sole migration is
+ * the fixed additive gastronomy expansion, with a snapshot CAS. The TS reducer verifies the
  * complete study event before append and during replay.
  *
  * Uses ordinary SQLite tables with explicit constraints, not STRICT (older
@@ -22,6 +26,8 @@ import org.json.JSONObject;
 final class StudyDatabase implements AutoCloseable {
     private static final long MAX_SAFE_INTEGER = 9007199254740991L;
     private static final int SCHEMA_VERSION = 1;
+    private static Scope oldScope() throws StoreException { return new Scope("pack.gastronomy-core","0.1.1"); }
+    private static Scope newScope() throws StoreException { return new Scope("pack.gastronomy-core","0.2.0"); }
     private final SQLiteDatabase db;
     private final Scope scope;
 
@@ -209,45 +215,85 @@ final class StudyDatabase implements AutoCloseable {
         return result;
     }
 
-    private void checkIdentity(JSONObject event, long sequence, String eventId, String presentationId) throws StoreException {
+    private void checkIdentity(JSONObject event, long sequence, String eventId, String presentationId, boolean historical) throws StoreException {
         if (sequence < 1 || integer(event, "sequence") != sequence || !validId(eventId) ||
                 !eventId.equals(string(event, "eventId")) || presentationId == null ||
                 presentationId.length() > 128 ||
                 !presentationId.matches("p\\.[A-Za-z0-9_-]{1,80}\\.[1-9][0-9]*\\.(0|[1-9][0-9]*)") ||
                 !presentationId.equals(string(event, "presentationId")) ||
-                !scope.matches(Scope.from(event))) {
+                !(scope.matches(Scope.from(event)) || (historical && scope.matches(newScope()) && oldScope().matches(Scope.from(event))))) {
             throw new StoreException("invalid-storage", "Loggens radidentitet stämmer inte.");
         }
     }
 
-    JSONObject read() throws Exception {
-        JSONObject result;
-        // The metadata and every row are part of one consistent snapshot.
+    private JSONObject snapshotInsideTransaction() throws Exception {
+        Head head = headInsideTransaction();
+        JSONArray events = new JSONArray();
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        long count = 0;
+        try (Cursor rows = db.rawQuery("SELECT sequence,event_id,presentation_id,body FROM study_event ORDER BY sequence", null)) {
+            while (rows.moveToNext()) {
+                if (rows.getType(0) != Cursor.FIELD_TYPE_INTEGER ||
+                    rows.getType(1) != Cursor.FIELD_TYPE_STRING ||
+                    rows.getType(2) != Cursor.FIELD_TYPE_STRING ||
+                    rows.getType(3) != Cursor.FIELD_TYPE_STRING || rows.getLong(0) != ++count)
+                    throw new StoreException("invalid-storage", "Bruten eller ogiltig loggsekvens.");
+                String body = rows.getString(3);
+                JSONObject event = new JSONObject(body);
+                checkIdentity(event, count, rows.getString(1), rows.getString(2), true);
+                byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
+                digest.update(ByteBuffer.allocate(4).putInt(bytes.length).array());
+                digest.update(bytes);
+                events.put(event);
+            }
+        }
+        if (count != head.count)
+            throw new StoreException("invalid-storage", "Loggens innehåll matchar inte logghuvudet.");
+        StringBuilder fingerprint = new StringBuilder();
+        for (byte value : digest.digest()) fingerprint.append(String.format(java.util.Locale.ROOT, "%02x", value & 0xff));
+        return new JSONObject().put("head", head.json()).put("events", events).put("fingerprint",fingerprint.toString());
+    }
+
+    private JSONObject snapshot() throws Exception {
         db.beginTransactionNonExclusive();
         try {
-            Head head = headInsideTransaction();
-            JSONArray events = new JSONArray();
-            long count = 0;
-            try (Cursor rows = db.rawQuery("SELECT sequence,event_id,presentation_id,body FROM study_event ORDER BY sequence", null)) {
-                while (rows.moveToNext()) {
-                    if (rows.getType(0) != Cursor.FIELD_TYPE_INTEGER ||
-                            rows.getType(1) != Cursor.FIELD_TYPE_STRING ||
-                            rows.getType(2) != Cursor.FIELD_TYPE_STRING ||
-                            rows.getType(3) != Cursor.FIELD_TYPE_STRING || rows.getLong(0) != ++count)
-                        throw new StoreException("invalid-storage", "Bruten eller ogiltig loggsekvens.");
-                    JSONObject event = new JSONObject(rows.getString(3));
-                    checkIdentity(event, count, rows.getString(1), rows.getString(2));
-                    events.put(event);
-                }
-            }
-            if (count != head.count)
-                throw new StoreException("invalid-storage", "Loggens innehåll matchar inte logghuvudet.");
-            result = new JSONObject().put("head", head.json()).put("events", events);
+            JSONObject result = snapshotInsideTransaction();
             db.setTransactionSuccessful();
-        } finally {
-            db.endTransaction();
-        }
+            return result;
+        } finally { db.endTransaction(); }
+    }
+
+    JSONObject read() throws Exception {
+        JSONObject result = snapshot();
+        result.remove("fingerprint");
         return result;
+    }
+
+    static JSONObject inspectExpansion(File file) throws Exception {
+        try (StudyDatabase store = open(file,oldScope(),false)) { return store.snapshot(); }
+    }
+
+    static JSONObject activateExpansion(File file, JSONObject expectedJson, String fingerprint) throws Exception {
+        Head expected = Head.from(expectedJson);
+        if (!expected.scope.matches(oldScope()) || fingerprint == null || !fingerprint.matches("[a-f0-9]{64}"))
+            throw new StoreException("invalid-storage","Ogiltig uppgraderingsbegäran.");
+        try (StudyDatabase store = open(file,oldScope(),false)) {
+            store.db.beginTransaction();
+            try {
+                store.requireDurableWrite();
+                JSONObject current = store.snapshotInsideTransaction();
+                if (!expected.matches(Head.from(current.getJSONObject("head"))) || !fingerprint.equals(current.getString("fingerprint")))
+                    throw new StoreException("storage-conflict","Historiken ändrades under uppgraderingen.");
+                ContentValues values = new ContentValues();
+                values.put("content_version",newScope().contentVersion);
+                if (store.db.update("study_scope",values,"singleton=1 AND schema_version=1 AND pack_id=? AND content_version=?",
+                    new String[]{oldScope().packId,oldScope().contentVersion}) != 1)
+                    throw new StoreException("storage-conflict","Historiken ändrades under uppgraderingen.");
+                JSONObject result = new Head(newScope(),expected.count,expected.lastEventId).json();
+                store.db.setTransactionSuccessful();
+                return result;
+            } finally { store.db.endTransaction(); }
+        }
     }
 
     JSONObject append(JSONObject expectedJson, JSONObject event) throws Exception {
@@ -267,7 +313,7 @@ final class StudyDatabase implements AutoCloseable {
                 long next = current.count + 1;
                 String eventId = string(event, "eventId");
                 String presentationId = string(event, "presentationId");
-                checkIdentity(event, next, eventId, presentationId);
+                checkIdentity(event, next, eventId, presentationId, false);
                 String body = event.toString();
                 if (body.length() > 65536)
                     throw new StoreException("invalid-storage", "Logghändelsen är för stor.");

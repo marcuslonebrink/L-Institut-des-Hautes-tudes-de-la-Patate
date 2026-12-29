@@ -164,4 +164,35 @@ public class StudyDatabaseTest {
             assertThrows(Exception.class, db::read);
         }
     }
+
+    @Test public void fixedExpansionPreservesRowsAndRejectsOldAppend() throws Exception {
+        scope = new StudyDatabase.Scope("pack.gastronomy-core","0.1.1");
+        JSONObject first = firstEvent();
+        try (StudyDatabase db = StudyDatabase.open(file,scope,true)) {
+            db.append(db.readHead(),first);
+            JSONObject snapshot=StudyDatabase.inspectExpansion(file);
+            JSONObject result=StudyDatabase.activateExpansion(file,snapshot.getJSONObject("head"),snapshot.getString("fingerprint"));
+            assertEquals("0.2.0",result.getString("contentVersion"));
+            assertThrows(StudyDatabase.StoreException.class,db::readHead);
+        }
+        try (StudyDatabase db=StudyDatabase.open(file,new StudyDatabase.Scope(scope.packId,"0.2.0"),false)) {
+            assertEquals(first.toString(),db.read().getJSONArray("events").getJSONObject(0).toString());
+            assertThrows(StudyDatabase.StoreException.class,()->db.append(db.readHead(),event(2,"synthetic-2","p.synthetic.2.1")));
+            scope=new StudyDatabase.Scope(scope.packId,"0.2.0");
+            assertEquals("committed",db.append(db.readHead(),event(2,"synthetic-2","p.synthetic.2.1")).getString("kind"));
+        }
+    }
+
+    @Test public void expansionRejectsStaleSnapshotWithUnchangedHead() throws Exception {
+        scope=new StudyDatabase.Scope("pack.gastronomy-core","0.1.1");
+        try (StudyDatabase db=StudyDatabase.open(file,scope,true)) { db.append(db.readHead(),firstEvent()); }
+        JSONObject snapshot=StudyDatabase.inspectExpansion(file);
+        try (SQLiteDatabase db=SQLiteDatabase.openDatabase(file.getPath(),null,SQLiteDatabase.OPEN_READWRITE)) {
+            db.execSQL("UPDATE study_event SET body=body||' ' WHERE sequence=1");
+        }
+        StudyDatabase.StoreException error=assertThrows(StudyDatabase.StoreException.class,
+            ()->StudyDatabase.activateExpansion(file,snapshot.getJSONObject("head"),snapshot.getString("fingerprint")));
+        assertEquals("storage-conflict",error.code);
+        assertEquals("0.1.1",StudyDatabase.inspectExpansion(file).getJSONObject("head").getString("contentVersion"));
+    }
 }

@@ -34,7 +34,7 @@ def offline():
 
 assert shell("getprop", "ro.kernel.qemu") == "1"
 offline()
-assert re.search(r"versionCode=7\b", shell("dumpsys", "package", app))
+assert re.search(r"versionCode=8\b", shell("dumpsys", "package", app))
 # A production-shaped test APK must deny shell app-UID access.
 denied = adb("shell", "run-as", app, "id", check=False)
 assert denied.returncode != 0 and "not debuggable" in (denied.stderr + denied.stdout).lower()
@@ -105,7 +105,7 @@ history(73)
 # deliberate taps drive it; there is no CDP or storage access.
 click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Bibliotek" for v in labels(n)),
            "open library", "up"))
-find(lambda n: "20 begrepp" in labels(n), "offline library count")
+find(lambda n: "52 begrepp" in labels(n), "offline library count")
 shell("input", "keyevent", "4")
 exact("Fortsätt träna", enabled=True)
 history(73)
@@ -123,7 +123,7 @@ print("PASS: non-debuggable release opens offline progression via native tap wit
 # Scroll back and enter a real new question, without WebView debug support.
 click(exact("Fortsätt träna", scroll="up", enabled=True))
 pack = json.loads((Path(__file__).resolve().parents[2] /
-                   "content/packs/gastronomy-core/pack.json").read_text())
+                   "content/candidates/gastronomy-core-0.2.0/pack.json").read_text())
 options = {o["text"] for q in pack["questions"] for o in q["options"]}
 radio = find(lambda n: n.get("enabled") == "true" and
              (n.get("class") == "android.widget.RadioButton" or bool(labels(n) & options)),

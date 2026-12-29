@@ -1,4 +1,7 @@
-import pack from "../content/packs/gastronomy-core/pack.json";
+import previous from "../content/packs/gastronomy-core/pack.json";
+import pack from "../content/candidates/gastronomy-core-0.2.0/pack.json";
+import { assertAdditiveExpansion } from "../core/study/expansion.ts";
+import type { ContentPack } from "../core/content/types.ts";
 import { makeKnowledgeLibrary } from "../core/library/index.ts";
 import { makeStudyCatalog } from "../core/study/catalog.ts";
 import { openStudyRuntime } from "../core/study/runtime.ts";
@@ -6,14 +9,14 @@ import { openAndroidStudyStore } from "./android-store.ts";
 import { imageCredit, type ImageCredit } from "../core/content/image-credits.ts";
 import type { AssetReader } from "../core/content/types.ts";
 
-// Only the release pilot and its local images are bundled. Never load a pack
+// Only the release expansion and its local images are bundled. Never load a pack
 // from a URL supplied by the user or expose synthetic fixtures to the app.
-const urls = import.meta.glob<string>("../content/packs/gastronomy-core/assets/*.{png,jpg,jpeg,webp}", {
+const urls = import.meta.glob<string>("../content/candidates/gastronomy-core-0.2.0/assets/*.{png,jpg,jpeg,webp}", {
   eager: true,
   query: "?url",
   import: "default",
 });
-const prefix = "../content/packs/gastronomy-core/";
+const prefix = "../content/candidates/gastronomy-core-0.2.0/";
 export function bundledAssetUrl(path: string): string | undefined {
   return Object.hasOwn(urls, prefix + path) ? urls[prefix + path] : undefined;
 }
@@ -24,9 +27,12 @@ export const readBundledAsset: AssetReader = async (path) => {
   if (!response.ok) return null;
   return new Uint8Array(await response.arrayBuffer());
 };
-export function openBundledPilot() {
-  return makeStudyCatalog(pack, { mode: "release", readAsset: readBundledAsset });
+async function validatedCatalogs(){
+  const [old,next]=await Promise.all([previous,pack].map(p=>makeStudyCatalog(p,{mode:"release",readAsset:readBundledAsset})));
+  assertAdditiveExpansion(previous as ContentPack,pack as ContentPack);
+  return {old,next};
 }
+export async function openBundledPilot() { return (await validatedCatalogs()).next; }
 
 export function bundledImage(assetId: string): { url: string; alt: string; description: string; credit: ImageCredit } | undefined {
   const item = pack.assets.find(asset => asset.assetId === assetId);
@@ -39,8 +45,9 @@ export function bundledImage(assetId: string): { url: string; alt: string; descr
 /** Validate the actual bundled images before opening a persistent ledger.
  * Runtime validates again and privately owns the catalog. No web fallback. */
 export async function openBundledStudy() {
+  const expansion = await validatedCatalogs();
   const library = await makeKnowledgeLibrary(pack, readBundledAsset);
-  const store = await openAndroidStudyStore({ packId: library.packId, contentVersion: library.contentVersion });
+  const store = await openAndroidStudyStore({ packId: library.packId, contentVersion: library.contentVersion }, expansion);
   const runtime = await openStudyRuntime(pack, { store, readAsset: readBundledAsset });
   return { runtime, library, concepts: library.entries.length, questions: pack.questions.length, contentVersion: library.contentVersion };
 }
