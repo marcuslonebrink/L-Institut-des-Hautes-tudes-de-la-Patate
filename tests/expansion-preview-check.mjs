@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { chromium } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+const version=process.argv[3]??"0.2.0";
+const expected={"0.2.0":{added:156,newPhotos:16,images:18,questions:218,concepts:52,baking:4},"0.3.0":{added:112,newPhotos:16,images:34,questions:330,concepts:76,baking:9}}[version];
+if(!expected)throw Error("Unknown candidate version");
 const file=process.argv[2];if(!file)throw Error("Usage: node tests/expansion-preview-check.mjs path.html");
 const browser=await chromium.launch();
 const context=await browser.newContext({viewport:{width:393,height:873},locale:"sv-SE",offline:true});
@@ -14,7 +17,7 @@ try{
   await page.goto(pathToFileURL(resolve(file)).href);
   await page.locator("#question-prompt").waitFor();
   assert.ok(await page.locator("#question-prompt").innerText());
-  assert.equal(await page.locator("#available").innerText(),"156 frågor i urvalet");
+  assert.equal(await page.locator("#available").innerText(),expected.added+" frågor i urvalet");
   assert.ok(await page.locator("#question-image").isVisible());
   assert.equal(await page.locator("#caption").isVisible(),false);
   assert.equal(await page.locator("#feedback").isVisible(),false);
@@ -23,9 +26,9 @@ try{
   // Examine every new illustration via actual display, with no correct option,
   // caption or explanation rendered until confirmation.
   await page.locator("#pictures-only").check();
-  assert.equal(await page.locator("#available").innerText(),"16 frågor i urvalet");
+  assert.equal(await page.locator("#available").innerText(),expected.newPhotos+" frågor i urvalet");
   const seen=new Set();
-  for(let i=0;i<16;i++){
+  for(let i=0;i<expected.newPhotos;i++){
     const prompt=await page.locator("#question-prompt").innerText();
     seen.add(prompt);
     await page.locator("#question-img").evaluate(img=>img.decode());
@@ -47,14 +50,14 @@ try{
     assert.equal(await page.locator(".option.right").count(),1);
     await page.locator("#next").click();
   }
-  assert.equal(seen.size,16);
-  assert.match(await page.locator("#answered").innerText(),/^16 besvarade/);
+  assert.equal(seen.size,expected.newPhotos);
+  assert.match(await page.locator("#answered").innerText(),new RegExp("^"+expected.newPhotos+" besvarade"));
   await page.locator("#scope").selectOption("all");
-  assert.equal(await page.locator("#available").innerText(),"18 frågor i urvalet");
+  assert.equal(await page.locator("#available").innerText(),expected.images+" frågor i urvalet");
   await page.locator("#pictures-only").uncheck();
-  assert.equal(await page.locator("#available").innerText(),"218 frågor i urvalet");
+  assert.equal(await page.locator("#available").innerText(),expected.questions+" frågor i urvalet");
   await page.locator("#library-tab").click();
-  assert.equal(await page.locator("#library-count").innerText(),"52 begrepp");
+  assert.equal(await page.locator("#library-count").innerText(),expected.concepts+" begrepp");
   await page.locator("#query").fill("大根");
   assert.equal(await page.locator("#library-count").innerText(),"1 begrepp");
   await page.locator("#concept-list button").click();
@@ -66,9 +69,15 @@ try{
   assert.equal(await page.locator("#query").inputValue(),"大根");
   await page.locator("#query").fill("طحينة");
   assert.equal(await page.locator("#library-count").innerText(),"1 begrepp");
+  if(version==="0.3.0"){
+    for(const term of ["고추장","湯種","昆布","هريسة"]){
+      await page.locator("#query").fill(term);
+      assert.equal(await page.locator("#library-count").innerText(),"1 begrepp",term);
+    }
+  }
   await page.locator("#query").fill("");
   await page.locator("#library-topic").selectOption("topic.baking");
-  assert.equal(await page.locator("#library-count").innerText(),"4 begrepp");
+  assert.equal(await page.locator("#library-count").innerText(),expected.baking+" begrepp");
   // Responsive width and DOM font stress, not native Android.
   await page.setViewportSize({width:320,height:640});
   await page.evaluate(()=>document.documentElement.style.fontSize="150%");
@@ -77,7 +86,7 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
   assert.deepEqual(errors,[]);
   assert.deepEqual(requests,[]);
-  console.log("PASS: standalone offline preview; all 16 licensed photos decoded in context; answers/captions/credits after submit, 218 questions, 52 concepts, Swedish/Japanese/Arabic search, large text, narrow layout, no HTTP requests.");
+  console.log(`PASS: offline preview ${version}; all ${expected.newPhotos} new licensed photos decoded in context; feedback/credits after submit; ${expected.questions} questions, ${expected.concepts} concepts; original terms, large text, narrow layout, no HTTP requests.`);
   // Internal visual inspection; optional screenshot path.
   if(process.env.PATATE_PREVIEW_SCREENSHOT){
     await page.setViewportSize({width:390,height:844});

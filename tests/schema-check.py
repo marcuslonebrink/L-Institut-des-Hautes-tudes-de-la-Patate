@@ -13,6 +13,8 @@ pilot=json.loads((root/"content/packs/gastronomy-core/pack.json").read_text())
 assert v.is_valid(pilot), list(v.iter_errors(pilot))
 candidate=json.loads((root/"content/candidates/gastronomy-core-0.2.0/pack.json").read_text())
 assert v.is_valid(candidate), list(v.iter_errors(candidate))
+stage5c=json.loads((root/"content/candidates/gastronomy-core-0.3.0/pack.json").read_text())
+assert v.is_valid(stage5c), list(v.iter_errors(stage5c))
 mutations=[
  lambda p:p["questions"][0]["options"].pop(),
  lambda p:p["questions"][0].pop("rationale"),
@@ -25,4 +27,4 @@ mutations=[
 ]
 for mutate in mutations:
  p=deepcopy(fixture); mutate(p); assert not v.is_valid(p)
-print(f"PASS: Draft 2020-12 meta-schema, pilot, expansion candidate, fixture and {len(mutations)} invalid structural variants.")
+print(f"PASS: Draft 2020-12 meta-schema, pilot, both expansion candidates, fixture and {len(mutations)} invalid structural variants.")

@@ -22,7 +22,8 @@
     "android:sync": "npm run build && cap sync android",
     "android:debug": "npm run android:sync && cd android && ./gradlew --no-daemon :app:assembleDebug",
     "test:bundle": "npm run build && playwright test",
-    "validate:expansion": "node core/content/validate-cli.ts --mode release --previous content/packs/gastronomy-core/pack.json content/candidates/gastronomy-core-0.2.0/pack.json"
+    "validate:expansion": "node core/content/validate-cli.ts --mode release --previous content/packs/gastronomy-core/pack.json content/candidates/gastronomy-core-0.2.0/pack.json",
+    "validate:stage5c": "node core/content/validate-cli.ts --mode release --previous content/candidates/gastronomy-core-0.2.0/pack.json content/candidates/gastronomy-core-0.3.0/pack.json"
   },
   "packageManager": "npm@11.21.3",
   "dependencies": {

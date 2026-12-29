@@ -8,6 +8,8 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
+Etapp 5C: [andra stora kunskapsexpansionen](docs/VALIDATION-STAGE-5C.md) – separat 0.3.0-kandidat med 76 koncept, 330 frågor, 78 faktakällor och 34 bilder (32 fotografiska, två originaldiagram). 24 nya koncept, 112 nya frågor, 16 nya individuellt käll- och licenskontrollerade fotografier. Tidigare koncept, frågor, källor och bildfiler oförändrade. 158 kärntester, 24 browsertester, fristående offlineförhandsvisning och lokal schemagrind. Aktiv Androidbank är **fortsatt 0.2.0**; ny scopeövergång och APK tillhör 5D. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.3.0`.
+
 Etapp 5B: [utökad bank och historikbevarande scopeövergång](docs/VALIDATION-STAGE-5B.md) verifierad i [Android-CI](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52527067520) och privat 0.3.0-alpha.1 (versionCode 8) levererad. 52 koncept, 218 frågor och samtliga 18 bilder lokalt; gamla eventrader bevaras, endast versionsmetadata byts efter dubbel replay och atomär SHA-CAS. 150 kärn-, 24 browsertester, 13/13 native; exakt 72 tidigare events, 73 efter uppgradering, 74 efter release/omstart. Fysisk acceptans återstår.
 
 Etapp 5A.1: [fotografisk bildbank och permanent bildpolicy](docs/VALIDATION-STAGE-5A1.md) – samtliga 16 AI-bilder ersatta med licensierade fotografiska motiv. 52 koncept, 218 frågor, 49 faktakällor och 18 bilder (16 fotografiska och två oförändrade knivdiagram); komplett bildproveniens, bildkrediter och ändringsnotis. Historisk kandidatnivå inför aktiveringen i 5B.
@@ -48,6 +50,7 @@ Etapp 3D: [automatiserad uppgraderings- och releasegrind godkänd](https://githu
 - [Kunskapsbank och verifiering av etapp 5A](docs/VALIDATION-STAGE-5A.md)
 - [Fotografisk bildbank och bildpolicy 5A.1](docs/VALIDATION-STAGE-5A1.md)
 - [Innehållsaktivering och migrering 5B](docs/VALIDATION-STAGE-5B.md)
+- [Andra kunskapsexpansionen 5C](docs/VALIDATION-STAGE-5C.md)
 - [Redaktionell kvalitetsgrind 3C](docs/PILOT-EDITORIAL-AUDIT-3C.md)
 - [Enhetsacceptans](docs/ANDROID-ACCEPTANCE.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)
@@ -68,6 +71,7 @@ npm run build
 npm run validate:fixture
 npm run validate:pilot
 npm run validate:expansion
+npm run validate:stage5c
 npm run test:schema
 npm run study:demo
 npm run study:benchmark
