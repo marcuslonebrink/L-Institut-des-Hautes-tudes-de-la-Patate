@@ -112,7 +112,8 @@ exact("Fortsätt träna", enabled=True)
 history(73)
 print("PASS: non-debuggable release opens offline library via native tap and returns with unchanged answer count.")
 # Open progression from the native accessibility UI and return without writing.
-click(exact("Visa min progression", scroll="down", enabled=True))
+click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Visa min progression" for v in labels(n)),
+           "open progression", "up"))
 exact("Mina studier")
 exact("Besvarade frågor totalt", scroll="down")
 exact("73", scroll="down")

@@ -88,7 +88,10 @@ function Home({ progress, error, busy, onStart, refresh, onLibrary, restoreLibra
     <Identity />
     <h1>Välkommen till köket.</h1>
     <p className="intro">Förstå råvarorna, behärska teknikerna och fördjupa din gastronomiska bildning.</p>
-    <nav className="home-library-nav" aria-label="Kunskapsbibliotek"><button ref={libraryButton} className="open-library" onClick={onLibrary} disabled={busy}>Bibliotek <span aria-hidden="true">›</span></button></nav>
+    <nav className="home-library-nav home-study-nav" aria-label="Bibliotek och progression">
+      <button ref={libraryButton} className="open-library" onClick={onLibrary} disabled={busy}>Bibliotek <span aria-hidden="true">›</span></button>
+      <button ref={progressButton} className="open-library" onClick={onProgression} disabled={!available}>Visa min progression <span aria-hidden="true">›</span></button>
+    </nav>
     {error && <section className="panel problem" role="alert">
       <h2>Studiehistoriken kunde inte öppnas</h2>
       <p>{error}</p><button className="secondary" onClick={refresh} disabled={busy}>Försök igen</button>
@@ -119,7 +122,6 @@ function Home({ progress, error, busy, onStart, refresh, onLibrary, restoreLibra
           `${progress.delayedFirstAnswers.correct} av ${progress.delayedFirstAnswers.attempted} rätt` : "Inga ännu"}</dd></div>
       </dl>
       <p className="subtle">Bankstatus och fördröjda svar är olika mått, inte bevis på praktisk kompetens.</p>
-      <button ref={progressButton} className="secondary" onClick={onProgression} disabled={!available}>Visa min progression</button>
     </section>}
   </>;
 }

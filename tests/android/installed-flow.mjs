@@ -333,7 +333,10 @@ try {
   assert.deepEqual(await databaseSnapshot(72), after);
   console.log("PASS: real offline library search, local illustration and sources, return query preserved, ledger unchanged.");
   await launch(); await home(72);
-  await button("Visa min progression");
+  assert.equal(await cdp.evaluate(()=>{
+    const b=[...document.querySelectorAll(".home-study-nav button")].find(b=>b.textContent.includes("Visa min progression"));
+    if(!b || b.disabled)return false;b.click();return true;
+  }),true);
   await poll(()=>cdp.evaluate(()=>document.querySelectorAll(".progress-card").length),n=>n===20,"20 concept progress cards");
   const bank = projectStudy(catalog, after), studied = Object.values(bank.concepts).filter(c=>c.introduced).length;
   const overview = await cdp.evaluate(()=>Object.fromEntries([...document.querySelectorAll(".progress-overview dl > div")].map(e=>[e.querySelector("dt").textContent,e.querySelector("dd").textContent])));
