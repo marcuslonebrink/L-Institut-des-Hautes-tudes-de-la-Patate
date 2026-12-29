@@ -23,3 +23,13 @@
 ## Kända avgränsningar
 
 Fysisk Android-acceptans och TalkBack, mätning på äldre telefoner, strömavbrott under själva commit, export/återställning, oberoende fack- och rättighetsgranskning och licens för källkod återstår. Ingen offentlig APK eller studiedata i repositoryt.
+
+## Verifieringsresultat och privat leverans
+
+[CI-körning 52578262704](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52578262704) för exakt källcommit `a61b233407f4d9b94cb01e2e9e8f55be0dd28467`: båda jobben godkända. 162/162 kärn- och 25/25 webbläsartester, båda offlineförhandsvisningarna, samtliga releasevalideringar med noll fel/varningar. Footer hämtar nu appens faktiska paketversion och verifieras i produktionsbundletest.
+
+Android API 35: ren installation av 9 sparade två events och återöppnade identisk logg offline. Direkt 7 → 9 bevarade exakt de två pilotraderna, samma UID, lade till ett 0.3.0-svar och återöppnade offline. Sekventiell 7 → 8 → 9: 70 följdfrågor, exakt 72 pilotsvar efter riktig guest-reboot; 73:e svaret med 0.2.0; exakt 73 tidigare råa eventrader och tidigare projektion bevarade vid 9, samma UID. Lokal bild med kredit i biblioteket, progression, fontskala 2.0, rotation och native Back fungerade; 74:e svaret i 0.3.0. Native 15/15. Non-debug release: bibliotek och progression offline utan skrivning, 75:e svaret sparat och kvar efter force-stop och omstart. 37 byte-identiska bundelfiler samt två pixelidentiska ikonlager i båda byggtyperna. CI använde en separat temporär signerare och syntetisk historik.
+
+Privat signerad APK: `Institut-de-la-Patate-0.3.0-alpha.2.apk`, 6 636 504 bytes, SHA-256 `da4742776c114b5fc385f42a6d60a9bc77cd0aa9b32440fe678b244bb476a8a8`. Certifikatets SHA-256 identisk med föregående privata alfa: `2da8d89dceab3473e431c3aefc3bb0b0758aa2458f937d3043bfe93bd82ddfc9`. Paket-ID och versionCode 9 verifierade, non-debuggable, zipalign, v2/v3-signaturer och paketinnehåll godkända. Installeras ovanpå tidigare app; avinstallera inte. Fysisk acceptans återstår. APK och privata signeringsuppgifter lagras inte i det offentliga repositoryt.
+
+Nästa steg 5E: redaktionellt avgränsad expansion med nästa konceptpaket, samma käll-/foto-/distraktorgrindar. Fysisk användaracceptans av 5D dessförinnan.

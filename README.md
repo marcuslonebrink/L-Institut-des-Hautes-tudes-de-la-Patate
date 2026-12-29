@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 5D: [säker aktivering av kunskapsbank 0.3.0](docs/VALIDATION-STAGE-5D.md), Android 0.3.0-alpha.2 (versionCode 9). 76 koncept, 330 frågor, 34 bilder. Direkt 0.1.1 → 0.3.0 eller 0.2.0 → 0.3.0 med exakt bevarad blandhistorik, helkatalog- och prefixreplay, atomär scope-CAS och inga ändringar i frågebanken. Privat APK först efter godkända CI- och signeringsgrindar.
+Etapp 5D: [säker aktivering av kunskapsbank 0.3.0](docs/VALIDATION-STAGE-5D.md), Android 0.3.0-alpha.2 (versionCode 9). 76 koncept, 330 frågor, 34 bilder. Direkt 0.1.1 → 0.3.0 eller 0.2.0 → 0.3.0 med exakt bevarad blandhistorik, helkatalog- och prefixreplay, atomär scope-CAS och inga ändringar i frågebanken. [CI godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52578262704): 162 kärntester, 25 webbläsartester och 15/15 native; ren installation, direkt och sekventiell uppgradering, exakt 73 tidigare eventrader och 75 svar efter non-debug release och omstart offline. Privat 0.3.0-alpha.2 signerad och verifierad. Fysisk acceptans återstår.
 
 Etapp 5C: [andra stora kunskapsexpansionen](docs/VALIDATION-STAGE-5C.md) – separat 0.3.0-kandidat med 76 koncept, 330 frågor, 78 faktakällor och 34 bilder (32 fotografiska, två originaldiagram). 24 nya koncept, 112 nya frågor, 16 nya individuellt käll- och licenskontrollerade fotografier. Tidigare koncept, frågor, källor och bildfiler oförändrade. 158 kärntester, 24 browsertester, fristående offlineförhandsvisning och lokal schemagrind. Historisk kandidatnivå inför 5D; vid 5C var aktiva Androidbanken fortfarande 0.2.0. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.3.0`.
 
