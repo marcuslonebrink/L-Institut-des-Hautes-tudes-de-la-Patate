@@ -34,7 +34,7 @@ def offline():
 
 assert shell("getprop", "ro.kernel.qemu") == "1"
 offline()
-assert re.search(r"versionCode=6\b", shell("dumpsys", "package", app))
+assert re.search(r"versionCode=7\b", shell("dumpsys", "package", app))
 # A production-shaped test APK must deny shell app-UID access.
 denied = adb("shell", "run-as", app, "id", check=False)
 assert denied.returncode != 0 and "not debuggable" in (denied.stderr + denied.stdout).lower()
@@ -106,8 +106,7 @@ history(73)
 click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Bibliotek" for v in labels(n)),
            "open library", "up"))
 find(lambda n: "20 begrepp" in labels(n), "offline library count")
-click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Till startsidan" for v in labels(n)),
-           "back to home", "up"))
+shell("input", "keyevent", "4")
 exact("Fortsätt träna", enabled=True)
 history(73)
 print("PASS: non-debuggable release opens offline library via native tap and returns with unchanged answer count.")
@@ -117,8 +116,7 @@ click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Vis
 exact("Mina studier")
 exact("Besvarade frågor totalt", scroll="down")
 exact("73", scroll="down")
-click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Till startsidan" for v in labels(n)),
-           "back to home from progression", "up"))
+shell("input", "keyevent", "4")
 exact("Fortsätt träna", enabled=True)
 history(73)
 print("PASS: non-debuggable release opens offline progression via native tap with unchanged answer count.")
@@ -131,6 +129,11 @@ radio = find(lambda n: n.get("enabled") == "true" and
              (n.get("class") == "android.widget.RadioButton" or bool(labels(n) & options)),
              "answer option", "down")
 click(radio)
+# Native Back must open the confirmation rather than discard the selected
+# choice. Continue by a real native tap and submit exactly once.
+shell("input", "keyevent", "4")
+exact("Avsluta passet?")
+click(exact("Fortsätt passet", enabled=True))
 click(exact("Bekräfta svar", scroll="down", enabled=True))
 exact("Svaret är sparat.", scroll="down")
 shell("am", "force-stop", app)

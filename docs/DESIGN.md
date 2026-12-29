@@ -55,3 +55,7 @@ På användarens begäran ersätts P-monogrammet i Androids launcher och startsk
 ## Läsesalen (4A)
 
 Biblioteket är en läsvy i samma skoggröna och elfenbensfärgade designfamilj. Startknappen för träning förblir central. Sök och ämnesdropdown är semantiska formulärkontroller; visa resultatantal och ett aktivt återställningsval vid noll träffar. Begreppskort visar titel, relevant originalterm och ämne; artikel visar förklaring, lokala bilder, lärandemål, terminologi, klickbara förkunskaper och källor. Visa fullständig bildtext i biblioteket men förhandsavslöja inte facit i examination. Länkar till externa källor märks uttryckligen med internetkrav. Biblioteksbesök orsakar inga studieevents. Tillbaka bevarar filter och fokus; inga biblioteksgenvägar under pågående examination eller obekräftat svar. Fysisk telefon/TalkBack återstår.
+
+## Gränssnitt och enhetsacceptans (4C)
+
+Androids systemtillbaka följer appens navigationshierarki, även i förgrundsvyn utan webbhistorik. Pågående pass har en bekräftelsedialog med säkert fortsättval, och en pågående skrivning blockeras från avbrott. Översiktsvyer utnyttjar större skärmar med responsiva kolumner; fråga och artikel behåller begränsad radlängd. Systemets textförstoring kopplas till WebView, text får brytas och vertikal scroll får växa. Systemfälten och safe-area beaktas explicit. Meningsfullt fokus och synlig fokusindikering även efter tillbaka. Etiketter och modalbeteende har automatiska browserprov; verklig TalkBack och fysiska enheter kräver separat acceptans.

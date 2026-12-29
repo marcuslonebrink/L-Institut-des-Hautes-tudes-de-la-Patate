@@ -298,13 +298,13 @@ try {
   const uid = info => info.match(/(?:userId|appId)=(\d+)/)?.[1];
   const version = info => Number(info.match(/versionCode=(\d+)/)?.[1]);
   const beforeInfo = packageInfo();
-  assert.equal(version(beforeInfo), 5);
+  assert.equal(version(beforeInfo), 6);
   assert.match(uid(beforeInfo) ?? "", /^\d+$/);
   const candidate = process.env.PATATE_CI_DEBUG_APK;
   assert.ok(candidate?.startsWith(process.env.RUNNER_TEMP + "/"), "CI-only candidate location");
   assert.match(adb("install", "-r", candidate).toString(), /Success/);
   const updatedInfo = packageInfo();
-  assert.equal(version(updatedInfo), 6);
+  assert.equal(version(updatedInfo), 7);
   assert.equal(uid(updatedInfo), uid(beforeInfo));
   assert.deepEqual(await databaseSnapshot(72), after);
   await verifyOffline();
@@ -352,12 +352,75 @@ try {
   await poll(()=>cdp.evaluate(()=>document.querySelector(".progress-detail h1")?.textContent),x=>x===title,"actual concept progress detail");
   const attempts = await cdp.evaluate(()=>[...document.querySelectorAll(".progress-detail dl > div")].find(x=>x.querySelector("dt").textContent==="Registrerade svar totalt")?.querySelector("dd").textContent);
   assert.equal(attempts,String(expected.totalAttempts));
-  await cdp.evaluate(()=>document.querySelector("button.library-back").click());
-  await poll(()=>cdp.evaluate(()=>document.querySelectorAll(".progress-card").length),n=>n===20,"return progress list");
-  await cdp.evaluate(()=>document.querySelector("button.library-back").click());
+  // Actual Android key, not a synthetic DOM click. The reading view must
+  // preserve its filter/selection and not exit the app or change its ledger.
+  shell("input","keyevent","4");
+  await poll(()=>cdp.evaluate(()=>document.querySelectorAll(".progress-card").length),n=>n===20,"system back returns progress list");
+  await poll(()=>cdp.evaluate(()=>document.activeElement?.querySelector(".concept-name")?.textContent),x=>x===title,"system back restores progress card focus");
+  shell("input","keyevent","4");
   await home(72);await stop();
   assert.deepEqual(await databaseSnapshot(72),after);
   console.log("PASS: real offline progression reads exact concept/aggregate counts from verified ledger, without modifying 72 events.");
+  // Use real OS settings on the isolated AVD, without injecting CSS/clock.
+  // The pending choice and process must survive a font-scale and rotation
+  // change; the Back key may not create an event or skip the safe summary.
+  await launch(); await start(72);
+  const selectedQuestion = await choose(true);
+  const geometry = () => cdp.evaluate(()=>{
+    const mode = document.querySelector(".session-mode");
+    const range = document.createRange();
+    range.selectNodeContents(mode);
+    return {width:document.documentElement.clientWidth,height:innerHeight,
+      glyphHeight:range.getBoundingClientRect().height,
+      overflow:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)>document.documentElement.clientWidth+1};
+  });
+  const original = await geometry();
+  const priorScale = shell("settings","get","system","font_scale");
+  const priorAutoRotate = shell("settings","get","system","accelerometer_rotation");
+  const priorRotation = shell("settings","get","system","user_rotation");
+  try {
+    shell("wm","size","880x1800");
+    await poll(geometry,g=>g.width>=300&&g.width<=340,"real 320dp-ish phone viewport");
+    const base=await geometry();
+    shell("settings","put","system","font_scale","2.0");
+    const large=await poll(geometry,g=>g.glyphHeight>base.glyphHeight*1.35,"actual Android large system text");
+    assert.equal(large.overflow,false);
+    assert.equal((await get()).prompt,selectedQuestion.prompt);
+    assert.equal((await get()).radios.filter(r=>r.selected).length,1);
+    // Relayout in landscape without destroying the question.
+    shell("settings","put","system","accelerometer_rotation","0");
+    shell("settings","put","system","user_rotation","1");
+    const wide=await poll(geometry,g=>g.width>g.height&&g.width>base.width*1.5,"actual landscape rotation");
+    assert.equal(wide.overflow,false);
+    const rotated=await get();
+    assert.equal(rotated.prompt,selectedQuestion.prompt);
+    assert.equal(rotated.radios.filter(r=>r.selected).length,1);
+    shell("input","keyevent","4");
+    await poll(()=>cdp.evaluate(()=>!!document.querySelector("dialog[open]")),Boolean,"native Back opens exit confirmation");
+    assert.equal(await cdp.evaluate(()=>document.querySelector("dialog[open] button")===document.activeElement),true);
+    shell("input","keyevent","4");
+    await poll(()=>cdp.evaluate(()=>!document.querySelector("dialog[open]")),Boolean,"native Back cancels dialog");
+    assert.equal((await get()).radios.filter(r=>r.selected).length,1);
+  } finally {
+    const restore=(key,value)=>value==="null" ? shell("settings","delete","system",key) : shell("settings","put","system",key,value);
+    restore("font_scale",priorScale);
+    restore("user_rotation",priorRotation);
+    restore("accelerometer_rotation",priorAutoRotate);
+    shell("wm","size","1080x2340");
+  }
+  await poll(geometry,g=>Math.abs(g.width-original.width)<=2 && g.glyphHeight<original.glyphHeight*1.35 && g.width<g.height,"restored device configuration");
+  assert.equal((await get()).prompt,selectedQuestion.prompt);
+  shell("input","keyevent","4");
+  await poll(()=>cdp.evaluate(()=>!!document.querySelector("dialog[open]")),Boolean,"native Back opens confirmation again");
+  assert.equal(await cdp.evaluate(()=>{
+    const b=[...document.querySelectorAll("dialog[open] button")].find(b=>b.textContent.trim()==="Avsluta passet");
+    if(!b)return false;b.click();return true;
+  }),true);
+  await poll(()=>cdp.evaluate(()=>document.querySelector(".summary h1")?.textContent),x=>x==="Passet är avslutat.","confirmed exit summary");
+  shell("input","keyevent","4");
+  await home(72);await stop();
+  assert.deepEqual(await databaseSnapshot(72),after);
+  console.log("PASS: real Android system font scale 2.0, narrow viewport, landscape, native Back/dialog and selected choice survive; no unconfirmed event.");
   await launch(); await start(72);
   await answer(true);
   await button("Avsluta passet"); await button("Till startsidan");
@@ -366,7 +429,7 @@ try {
   const updated = await databaseSnapshot(73);
   assert.deepEqual(updated.slice(0, 72), after);
   assert.equal(updated[72].correct, true);
-  console.log("PASS: real package update 5 -> 6, same UID, exact 72-event history, new 73rd answer saved after update.");
+  console.log("PASS: real package update 6 -> 7, same UID, exact 72-event history, new 73rd answer saved after update.");
 
 } finally {
   detach();

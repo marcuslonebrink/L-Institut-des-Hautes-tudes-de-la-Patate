@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-          fetch-depth: 0 # immutable 4A upgrade baseline
+          fetch-depth: 0 # immutable 4B upgrade baseline
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24.24.0'
@@ -73,11 +73,11 @@ jobs:
           "$manager" --sdk_root="$sdk" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" "platform-tools"
           echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
-      - name: Build immutable 4A baseline (same ephemeral CI signer)
+      - name: Build immutable 4B baseline (same ephemeral CI signer)
         shell: bash
         run: |
           baseline="$RUNNER_TEMP/patate-baseline"
-          git worktree add --detach "$baseline" d455d02f804cc040144a5e8f61a8973ee87f8eec
+          git worktree add --detach "$baseline" 2ca3f8e15148d419da82e3282efac537e25b0c59
           cmp content/packs/gastronomy-core/pack.json "$baseline/content/packs/gastronomy-core/pack.json"
           cd "$baseline"
           npm ci

@@ -51,7 +51,7 @@ adb shell wm size 1080x2340
 adb shell wm density 440
 echo "Android SDK: $(adb shell getprop ro.build.version.sdk | tr -d '\r')"
 adb shell dumpsys webviewupdate | grep -m1 'Current WebView package' || true
-# Install the actual immutable 3C predecessor first, not the new build.
+# Install the actual immutable 4B predecessor first, not the new build.
 : "${PATATE_BASELINE_APK:?Missing verified baseline APK}"
 : "${PATATE_CI_RELEASE_APK:?Missing verified release APK}"
 adb install "$PATATE_BASELINE_APK"

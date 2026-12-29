@@ -162,3 +162,41 @@ button { min-width: 0; max-width: 100%; }
 .home-study-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.55rem; }
 .home-study-nav button { min-width:0; }
 .home-study-nav button > span { flex:none; }
+
+/* 4C: safe-area aware, two-column browsing on wider displays, and a
+   consistently readable single-column examination. */
+:root {
+  --space-top: max(2rem, env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --space-bottom: max(2rem, env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --space-left: max(1.15rem, env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  --space-right: max(1.15rem, env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+  --focus-dark: #f0d283;
+  --focus-paper: #704b16;
+}
+main { padding: var(--space-top) var(--space-right) var(--space-bottom) var(--space-left); }
+@media (max-width:350px) {
+  main { padding-left:max(.75rem, env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)); padding-right:max(.75rem, env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)); }
+}
+main:has(.home-study-nav), main:has(.library-controls) { width:min(100%,48rem); }
+main:has(.library-article), main:has(.progress-detail), main:has(.question-panel) { width:min(100%,36rem); }
+.home-practice-grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); margin-bottom:1rem; }
+.home-practice-grid .panel { display:flex; flex-direction:column; min-width:0; margin:0; gap:0; }
+.home-practice-grid .panel p { flex:1; }
+.concept-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+.concept-list > li { min-width:0; display:flex; }
+.concept-list .concept-card { height:100%; min-width:0; }
+.library-back { min-height:48px; }
+.library-back > span:first-child, .home-study-nav button > span:last-child { flex:none; }
+.library-back .back-label, .home-study-nav button .nav-label { color:inherit; font:inherit; flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+.panel, .summary-score, .notice, .feedback, .identity, footer { overflow-wrap:anywhere; min-width:0; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline:3px solid var(--focus-dark); outline-offset:3px;
+}
+.panel :is(button,input,select,a):focus-visible {
+  outline:3px solid var(--focus-paper); outline-offset:3px;
+}
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline:none; }
+.end-dialog { width:min(calc(100% - 2rem),31rem); max-height:calc(100dvh - 2rem); margin:auto; overflow-y:auto; color:var(--deep); }
+.end-dialog::backdrop { background:#091e18bf; }
+.end-dialog h2 { overflow-wrap:anywhere; }
+.end-dialog .primary, .end-dialog .secondary { min-height:48px; }

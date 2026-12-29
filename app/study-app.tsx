@@ -10,6 +10,7 @@ import { ProgressView } from "./progress-view.tsx";
 import type { DetailedStudyProgress } from "../core/study/detail-progress.ts";
 import type { KnowledgeLibrary } from "../core/library/index.ts";
 import { createStudyId, formatStudyTime, studyTime } from "./study-clock.ts";
+import { backgroundTask, useSystemBack, type ReadingNavigation } from "./navigation.ts";
 
 type StudyRuntime = Awaited<ReturnType<typeof openStudyRuntime>>;
 type Progress = Awaited<ReturnType<StudyRuntime["progress"]>>;
@@ -63,7 +64,7 @@ function answerIssue(error: unknown): Issue {
 export function Identity({ compact = false }: { compact?: boolean }) {
   return <header className={`identity${compact ? " compact" : ""}`}>
     <span className="seal" aria-hidden="true">P</span>
-    <span className="brand">L'Institut des Hautes Études<span>de la Patate</span></span>
+    <span className="brand" lang="fr">L'Institut des Hautes Études<span>de la Patate</span></span>
   </header>;
 }
 
@@ -82,21 +83,24 @@ function Home({ progress, error, busy, onStart, refresh, onLibrary, restoreLibra
   const available = !!progress && !error && !busy;
   const libraryButton = useRef<HTMLButtonElement>(null);
   const progressButton = useRef<HTMLButtonElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (!restoreLibraryFocus && !restoreProgressFocus) heading.current?.focus({preventScroll:true}); }, [restoreLibraryFocus,restoreProgressFocus]);
   useEffect(() => { if (restoreLibraryFocus) libraryButton.current?.focus({preventScroll:true}); },[restoreLibraryFocus]);
   useEffect(() => { if (restoreProgressFocus && progress) progressButton.current?.focus(); }, [restoreProgressFocus, !!progress]);
   return <>
     <Identity />
-    <h1>Välkommen till köket.</h1>
+    <h1 ref={heading} tabIndex={-1}>Välkommen till köket.</h1>
     <p className="intro">Förstå råvarorna, behärska teknikerna och fördjupa din gastronomiska bildning.</p>
     <nav className="home-library-nav home-study-nav" aria-label="Bibliotek och progression">
-      <button ref={libraryButton} className="open-library" onClick={onLibrary} disabled={busy}>Bibliotek <span aria-hidden="true">›</span></button>
-      <button ref={progressButton} className="open-library" onClick={onProgression} disabled={!available}>Visa min progression <span aria-hidden="true">›</span></button>
+      <button ref={libraryButton} className="open-library" onClick={onLibrary} disabled={busy}><span className="nav-label">Bibliotek</span><span aria-hidden="true">›</span></button>
+      <button ref={progressButton} className="open-library" onClick={onProgression} disabled={!available}><span className="nav-label">Visa min progression</span><span aria-hidden="true">›</span></button>
     </nav>
     {error && <section className="panel problem" role="alert">
       <h2>Studiehistoriken kunde inte öppnas</h2>
       <p>{error}</p><button className="secondary" onClick={refresh} disabled={busy}>Försök igen</button>
     </section>}
     {!progress && !error && <p role="status">Kontrollerar studiehistoriken…</p>}
+    <div className="home-practice-grid">
     <section className="panel" aria-labelledby="practice-title">
       <h2 id="practice-title">Fri träning</h2>
       {progress ? <p>{progress.dueQuestions === 0 ? "Inga förfallna frågor just nu." :
@@ -111,6 +115,7 @@ function Home({ progress, error, busy, onStart, refresh, onLibrary, restoreLibra
       {progress ? <ControlDescription progress={progress}/> : <p>Frivillig kontroll på tidigare obesvarade frågevarianter.</p>}
       <button className="secondary" onClick={() => onStart("knowledge-check")} disabled={!available}>Starta kunskapskontroll</button>
     </section>
+    </div>
     {progress && <section className="panel stats-panel" aria-labelledby="stats-title">
       <h2 id="stats-title">Mina studier</h2>
       <dl className="study-stats">
@@ -215,15 +220,54 @@ function FeedbackScreen({ plan, result, busy, onNext }: { plan: QuestionPlan; re
 
 function StopView({ plan, session, busy, retry }: { plan: StopPlan; session: Session; busy: boolean; retry: () => void }) {
   const isControl = session.mode === "knowledge-check";
+  const headingRef=useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{window.scrollTo(0,0);headingRef.current?.focus({preventScroll:true});},[]);
   const heading = isControl ? "Inga kontrollfrågor just nu" : "Tillfälligt uppehåll";
   return <section className="panel">
-    <h2>{heading}</h2>
+    <h2 ref={headingRef} tabIndex={-1}>{heading}</h2>
     <p>{isControl ? "Kontrollen behöver en tidigare obesvarad variant och minst 24 timmar sedan senaste registrerade svaret på konceptet." :
       "De tillgängliga frågorna behöver just nu lite tidsavstånd. Det finns ingen daglig kvot."}</p>
     {plan.nextCheckAtMs !== null ? <p>Nästa möjliga fråga: {formatStudyTime(plan.nextCheckAtMs)}.</p> :
       <p>{isControl ? "Om du redan har besvarat alla varianter behöver frågebanken utökas för att fler kontroller ska kunna göras. Fri träning är fortfarande öppen." : "Du kan återvända till träningen när du vill."}</p>}
     <button className="secondary" onClick={retry} disabled={busy}>Kontrollera igen</button>
   </section>;
+}
+
+function EndPassDialog({uncertain,onContinue,onEnd}: {uncertain:boolean;onContinue:()=>void;onEnd:()=>void}) {
+  const dialog=useRef<HTMLDialogElement>(null);
+  const continueButton=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{
+    const node=dialog.current;
+    if(node && !node.open) node.showModal();
+    continueButton.current?.focus();
+    return ()=>{if(node?.open)node.close();};
+  },[]);
+  return <dialog ref={dialog} className="end-dialog panel" aria-labelledby="end-dialog-title" aria-describedby="end-dialog-description"
+    onCancel={event=>{event.preventDefault();onContinue();}}>
+    <h2 id="end-dialog-title">Avsluta passet?</h2>
+    <p id="end-dialog-description">{uncertain ?
+      "Det senaste svarets sparstatus är osäker. Institutet läser om historiken när du återgår till startsidan." :
+      "Sparade svar bevaras. Ett obekräftat val sparas inte."}</p>
+    <button ref={continueButton} className="primary" onClick={onContinue}>Fortsätt passet</button>
+    <button className="secondary" onClick={onEnd}>Avsluta passet</button>
+  </dialog>;
+}
+
+function Summary({stats,uncertain,onHome}: {stats:Stats;uncertain:boolean;onHome:()=>void}) {
+  const heading=useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{window.scrollTo(0,0);heading.current?.focus({preventScroll:true});},[]);
+  return <>
+    <Identity compact />
+    <section className="panel summary">
+      <h1 ref={heading} tabIndex={-1}>Passet är avslutat.</h1>
+      {stats.answered > 0 ? <>
+        <p className="summary-score">{stats.correct}<span> / {stats.answered}</span></p>
+        <p>Korrekta av bekräftade svar i passet.</p>
+      </> : <p>Inga bekräftade svar i passet.</p>}
+      {uncertain && <p className="notice problem">Det senaste svarets sparstatus kunde inte bekräftas. Institutet läser om den lokala historiken när du återgår till startsidan.</p>}
+      <button className="primary" onClick={onHome}>Till startsidan</button>
+    </section>
+  </>;
 }
 
 export function StudyApp({ runtime, library }: { runtime: StudyRuntime; library: KnowledgeLibrary }) {
@@ -241,6 +285,8 @@ export function StudyApp({ runtime, library }: { runtime: StudyRuntime; library:
   const pendingRef = useRef<AnswerInput | null>(null);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
+  const readingNavigation=useRef<ReadingNavigation|null>(null);
+  const [exitPrompt,setExitPrompt]=useState(false);
 
   useEffect(() => {
     if (screen.kind !== "home") return;
@@ -332,10 +378,23 @@ export function StudyApp({ runtime, library }: { runtime: StudyRuntime; library:
   function endSession(session: Session, stats: Stats) {
     if (busyRef.current) return;
     const uncertain = pendingRef.current !== null;
-    clearPending(); setIssue(null); setSelected(null);
+    setExitPrompt(false); clearPending(); setIssue(null); setSelected(null);
     setScreen({ kind: "summary", session, stats, uncertain });
     window.scrollTo(0, 0);
   }
+
+  function returnHome() {
+    setProgress(null); setProgressError(null); setScreen({kind:"home"});
+  }
+  useSystemBack(()=>{
+    if (busyRef.current) return; // Do not interrupt a durable acknowledgement.
+    switch(screen.kind) {
+      case "home": backgroundTask(); return;
+      case "library": case "progression": readingNavigation.current?.back(); return;
+      case "summary": returnHome(); return;
+      default: setExitPrompt(open=>!open);
+    }
+  });
 
   if (screen.kind === "home") return <Home progress={progress} error={progressError} busy={busy}
     onStart={mode => { setRestoreLibraryFocus(false); setRestoreProgressFocus(false); void getPlan({ id: createStudyId(), mode }, emptyStats); }}
@@ -346,25 +405,14 @@ export function StudyApp({ runtime, library }: { runtime: StudyRuntime; library:
     onLibrary={() => { if (!busyRef.current && !pendingRef.current) { setRestoreLibraryFocus(false); setRestoreProgressFocus(false); setScreen({kind:"library"}); } }}/>;
   if (screen.kind === "library") return <>
     <Identity compact/>
-    <LibraryView library={library} onHome={() => { setProgress(null); setProgressError(null); setRestoreLibraryFocus(true); setScreen({kind:"home"}); }}/>
+    <LibraryView navigationRef={readingNavigation} library={library} onHome={() => { setProgress(null); setProgressError(null); setRestoreLibraryFocus(true); setScreen({kind:"home"}); }}/>
   </>;
   if (screen.kind === "progression") return <>
     <Identity compact/>
-    <ProgressView library={library} progress={detailed} error={detailError} onRetry={()=>setRefresh(n=>n+1)}
+    <ProgressView navigationRef={readingNavigation} library={library} progress={detailed} error={detailError} onRetry={()=>setRefresh(n=>n+1)}
       onHome={()=>{setProgress(null);setProgressError(null);setRestoreProgressFocus(true);setScreen({kind:"home"});}}/>
   </>;
-  if (screen.kind === "summary") return <>
-    <Identity compact />
-    <section className="panel summary">
-      <h1>Passet är avslutat.</h1>
-      {screen.stats.answered > 0 ? <>
-        <p className="summary-score">{screen.stats.correct}<span> / {screen.stats.answered}</span></p>
-        <p>Korrekta av bekräftade svar i passet.</p>
-      </> : <p>Inga bekräftade svar i passet.</p>}
-      {screen.uncertain && <p className="notice problem">Det senaste svarets sparstatus kunde inte bekräftas. Institutet läser om den lokala historiken när du återgår till startsidan.</p>}
-      <button className="primary" onClick={() => { setProgress(null); setProgressError(null); setScreen({ kind: "home" }); }}>Till startsidan</button>
-    </section>
-  </>;
+  if (screen.kind === "summary") return <Summary stats={screen.stats} uncertain={screen.uncertain} onHome={returnHome}/>;
   const stats = screen.kind === "feedback" || screen.kind === "session-error" ? screen.stats : screen.plan.stats;
   return <>
     <SessionHeader session={screen.session} stats={stats} busy={busy} onEnd={() => endSession(screen.session, stats)}/>
@@ -377,6 +425,7 @@ export function StudyApp({ runtime, library }: { runtime: StudyRuntime; library:
       onNext={() => { void getPlan(screen.session, stats); }}/>}
     {screen.kind === "stop" && <StopView plan={screen.plan} session={screen.session} busy={busy}
       retry={() => { void getPlan(screen.session, stats); }}/>}
+    {exitPrompt && <EndPassDialog uncertain={pending!==null} onContinue={()=>setExitPrompt(false)} onEnd={()=>endSession(screen.session,stats)}/>}
     {screen.kind === "session-error" && <section className="panel problem" role="alert">
       <h2>Frågan kunde inte hämtas</h2><p>{screen.message}</p>
       <button className="secondary" disabled={busy} onClick={() => { void getPlan(screen.session, stats); }}>Försök igen</button>

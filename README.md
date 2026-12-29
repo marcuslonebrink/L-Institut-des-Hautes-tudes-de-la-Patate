@@ -8,6 +8,8 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
+Etapp 4C: privat 0.2.0-alpha.1 byggd, lokal verifiering godkänd; Android CI pågår. Systemtillbaka, fokus, större skärmar, textskala och bekräftat passavslut; oförändrad pilot och studiehistorik. [4C-verifiering](docs/VALIDATION-STAGE-4C.md). Fysisk 4C- och TalkBack-acceptans kvarstår.
+
 Etapp 4B: [automatiserad verifiering godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52474892930), privat 0.2.0-dev.2 levererad; konceptprogression, dagens svar, separat förfall och faktisk fördröjd evidens i en läsvy utan ändrad studiehistorik, mot samma pilot 0.1.1. [4B-verifiering](docs/VALIDATION-STAGE-4B.md). 4A rapporterades fungera bra på fysisk telefon, även med uppfälld stor skärm.
 
 Etapp 4A: [automatiserad verifiering godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52469770740); privat test-APK 0.2.0-dev.1 levererad. Bibliotek och sökning med alla 20 begrepp, sex ämnesområden, originaltermer, lokala bilder och källor; oförändrad pilot 0.1.1. Se [4A-verifiering](docs/VALIDATION-STAGE-4A.md). Första privata alfa rapporterades fungera bra på fysisk telefon. Detaljerad fysisk acceptans kvarstår.
@@ -36,6 +38,7 @@ Etapp 3D: [automatiserad uppgraderings- och releasegrind godkänd](https://githu
 - [Verifiering av etapp 3D](docs/VALIDATION-STAGE-3D.md)
 - [Verifiering av etapp 4A](docs/VALIDATION-STAGE-4A.md)
 - [Verifiering av etapp 4B](docs/VALIDATION-STAGE-4B.md)
+- [Verifiering av etapp 4C](docs/VALIDATION-STAGE-4C.md)
 - [Redaktionell kvalitetsgrind 3C](docs/PILOT-EDITORIAL-AUDIT-3C.md)
 - [Enhetsacceptans](docs/ANDROID-ACCEPTANCE.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)

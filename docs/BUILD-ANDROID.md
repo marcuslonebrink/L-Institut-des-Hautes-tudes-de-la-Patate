@@ -79,3 +79,7 @@ Samma privata alfa-certifikat (pinnat offentligt certifikatfingeravtryck), samma
 ## 4B
 
 Samma privata alfa-certifikat och pilot, versionCode 6. [Godkänd CI 52474892930](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52474892930): oföränderlig 4A-baseline 5 → 6, samma UID, exakt 72 events före och efter båda läsvyerna offline, 73 efter nytt svar, 74 efter non-debug release och force-stop. 11/11 native instrumentering, fysisk privat uppgradering kvar. [4B-verifiering](VALIDATION-STAGE-4B.md).
+
+## 4C
+
+Samma privata certifikat, paket-ID och pilot, versionCode 7 (0.2.0-alpha.1). Oföränderlig 4B-baseline 6 → 7 i CI. Ny liten native navigationsbrygga, systemets fontScale, safe-area och enhetsprov med riktig Android systemtillbaka, stor text och rotation. Lokalt byggda debug-, non-debug release- och instrumenterings-APK med verifierat paketinnehåll; CI-resultat väntar. Se [4C-verifiering](VALIDATION-STAGE-4C.md).

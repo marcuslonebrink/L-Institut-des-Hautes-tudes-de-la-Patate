@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { KnowledgeLibrary, LibraryEntry, LibraryImage, LibraryTerm } from "../core/library/index.ts";
 import { bundledAssetUrl } from "./pilot.ts";
+import type { ReadingNavigation } from "./navigation.ts";
 
 const languageNames: Record<string,string> = {fr:"Franska",en:"Engelska",ja:"Japanska","ja-Latn":"Japanska (latinsk skrift)"};
 function Term({term}: {term:LibraryTerm}) {
@@ -33,7 +34,7 @@ function EntryCard({entry,onOpen,buttonRefs}: {
   </li>;
 }
 
-export function LibraryView({library, onHome}: {library:KnowledgeLibrary;onHome:()=>void}) {
+export function LibraryView({library, onHome, navigationRef}: {library:KnowledgeLibrary;onHome:()=>void;navigationRef:React.Ref<ReadingNavigation>}) {
   const [query,setQuery] = useState("");
   const [topic,setTopic] = useState("");
   const [entryId,setEntryId] = useState<string|null>(null);
@@ -58,14 +59,16 @@ export function LibraryView({library, onHome}: {library:KnowledgeLibrary;onHome:
     if (fromList) lastResult.current = id;
     setEntryId(id);
   }
+  function back() { if (entryId) setEntryId(null); else onHome(); }
+  useImperativeHandle(navigationRef, () => ({back}), [entryId,onHome]);
   function clearSearch() {
     setQuery(""); search.current?.focus();
   }
 
   return <>
     <nav className="library-nav" aria-label="Biblioteksnavigering">
-      <button className="library-back" onClick={entry ? () => setEntryId(null) : onHome}>
-        <span aria-hidden="true">‹</span> {entry ? "Till träfflistan" : "Till startsidan"}
+      <button className="library-back" onClick={back}>
+        <span aria-hidden="true">‹</span><span className="back-label">{entry ? "Till träfflistan" : "Till startsidan"}</span>
       </button>
     </nav>
     {entry ? <>

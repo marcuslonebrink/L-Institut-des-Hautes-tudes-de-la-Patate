@@ -21,3 +21,5 @@ Första privata alfa och uppdaterad 4A-version rapporterades fungera bra på en 
 | Ny innehållsscope | Vägras utan modifiering till dess att explicit migration godkänts | Native scopekonflikttest godkänt; migration saknas |
 
 En debug-APK är inte en release. Första testdistributionen ska använda ett medvetet valt uppdaterings-/signeringsförfarande. Ingen automatisk nollställning vid förlust eller inkompatibilitet.
+
+4C-kandidaten utökar Androidprovet med systemtillbaka från läsvyer och aktivt pass, riktig textskala 2.0, smalare visningsyta, rotation samt kontrollerad avslutsdialog och exakt bevarad ledger. Lokal bygg- och browserverifiering godkänd; Android CI samt fysisk 4C/TalkBack-acceptans återstår. Se [4C-checklista](VALIDATION-STAGE-4C.md).

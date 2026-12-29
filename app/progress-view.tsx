@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { KnowledgeLibrary, LibraryEntry } from "../core/library/index.ts";
 import type { ConceptProgress, DetailedStudyProgress } from "../core/study/detail-progress.ts";
 import type { ConceptClassification, ConceptReason } from "../core/study/types.ts";
 import { formatStudyTime } from "./study-clock.ts";
+import type { ReadingNavigation } from "./navigation.ts";
 
 const statusNames: Record<ConceptClassification,string> = {
   new:"Nytt", learning:"Under inlärning", "needs-practice":"Behöver övas", mastered:"Befäst i frågebanken",
@@ -56,12 +57,14 @@ function ConceptDetail({entry,row,heading}: {entry:LibraryEntry;row:ConceptProgr
   </article>;
 }
 
-export function ProgressView({library, progress, error, onRetry, onHome}: {
-  library:KnowledgeLibrary; progress:DetailedStudyProgress|null; error:string|null; onRetry:()=>void; onHome:()=>void;
+export function ProgressView({library, progress, error, onRetry, onHome, navigationRef}: {
+  library:KnowledgeLibrary; progress:DetailedStudyProgress|null; error:string|null; onRetry:()=>void; onHome:()=>void; navigationRef:React.Ref<ReadingNavigation>;
 }) {
   const [status,setStatus] = useState<ConceptClassification|"">("");
   const [topic,setTopic] = useState("");
   const [entryId,setEntryId] = useState<string|null>(null);
+  function back() { if (entryId) setEntryId(null); else onHome(); }
+  useImperativeHandle(navigationRef,()=>({back}),[entryId,onHome]);
   const heading = useRef<HTMLHeadingElement>(null);
   const lastResult = useRef<string|null>(null);
   const buttons = useRef(new Map<string,HTMLButtonElement>());
@@ -81,7 +84,7 @@ export function ProgressView({library, progress, error, onRetry, onHome}: {
   const summary=progress?.summary;
   return <>
     <nav className="library-nav" aria-label="Progressionsnavigering">
-      <button className="library-back progress-back" onClick={entryId ? ()=>setEntryId(null) : onHome}><span aria-hidden="true">‹</span><span className="progress-back-label">{entryId ? "Till konceptöversikten" : "Till startsidan"}</span></button>
+      <button className="library-back progress-back" onClick={back}><span aria-hidden="true">‹</span><span className="back-label">{entryId ? "Till konceptöversikten" : "Till startsidan"}</span></button>
     </nav>
     {error ? <section className="panel problem" role="alert">
       <h1 ref={heading} tabIndex={-1}>Progressionen kunde inte visas</h1><p>{error}</p>

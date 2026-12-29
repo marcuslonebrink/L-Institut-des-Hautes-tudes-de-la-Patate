@@ -79,14 +79,30 @@ const test = base.extend<{ native: Harness }>({
       const w = window as unknown as {
         androidBridge: object;
         Capacitor: object;
+        patateTestBack: () => number;
+        patateTestBackgrounds: number;
         patateTestNativeCall: (plugin: string, method: string, params: unknown) =>
           Promise<{ ok: boolean; value?: unknown; code?: string }>;
       };
       w.androidBridge = {};
+      let seq=0;
+      const listeners=new Map<string,()=>void>();
+      w.patateTestBackgrounds=0;
+      w.patateTestBack=()=>{ for(const callback of [...listeners.values()])callback();return listeners.size; };
       w.Capacitor = {
         PluginHeaders: [{ name: "PatateStudyStore",
-          methods: ["open", "readHead", "read", "append"].map(name => ({ name, rtype: "promise" })) }],
+          methods: ["open", "readHead", "read", "append"].map(name => ({ name, rtype: "promise" })) },
+          {name:"PatateNavigation",methods:[{name:"addListener",rtype:"callback"},{name:"removeListener",rtype:"promise"},{name:"background",rtype:"promise"}]}],
+        nativeCallback: (plugin:string,method:string,params:{eventName:string},callback:()=>void)=>{
+          if(plugin!=="PatateNavigation"||method!=="addListener"||params.eventName!=="backButton")throw Error("Unexpected native callback");
+          const id=String(++seq);listeners.set(id,callback);return id;
+        },
         nativePromise: async (pluginName: string, method: string, params: unknown) => {
+          if(pluginName==="PatateNavigation"){
+            if(method==="removeListener"){listeners.delete((params as {callbackId:string}).callbackId);return;}
+            if(method==="background"){w.patateTestBackgrounds++;return;}
+            throw Error("Unexpected navigation call");
+          }
           const response = await w.patateTestNativeCall(pluginName, method, params);
           if (!response.ok) throw Object.assign(new Error("Synthetic bridge failure"), { code: response.code });
           return response.value;
@@ -553,5 +569,105 @@ test("all progression cards and details fit 320px at 200% and an unfolded-size v
   }
   await page.setViewportSize({width:840,height:720});
   await noOverflow("unfolded overview");await progressCard(page,pack.concepts[0].title).click();await noOverflow("unfolded detail");
+  expect(await native.rows()).toEqual([]);
+});
+
+async function systemBack(page:Page) {
+  // Synthetic native callback, with the same production navigation listener.
+  expect(await page.evaluate(()=> (window as unknown as {patateTestBack:()=>number}).patateTestBack())).toBe(1);
+}
+
+test("system back follows reading navigation, preserves filters and restores focus; home backgrounds",async({page,native})=>{
+  await home(page,0);
+  await page.getByRole("button",{name:"Bibliotek",exact:true}).click();
+  await page.getByRole("searchbox",{name:"Sök begrepp"}).fill("julienne");
+  await page.getByRole("button",{name:/^Julienne/}).click();
+  await expect(page.getByRole("heading",{name:"Julienne",exact:true})).toBeFocused();
+  await systemBack(page);
+  await expect(page.getByRole("searchbox",{name:"Sök begrepp"})).toHaveValue("julienne");
+  await expect(page.getByRole("button",{name:/^Julienne/})).toBeFocused();
+  await systemBack(page);
+  await expect(page.getByRole("button",{name:"Bibliotek",exact:true})).toBeFocused();
+  await expect(historyCount(page)).toHaveText("0");
+  await openProgress(page);
+  await page.getByLabel("Kunskapsområde").selectOption("topic.science");
+  const card=page.locator(".progress-card").first();
+  await card.click();
+  await expect(page.locator(".progress-detail h1")).toBeFocused();
+  await systemBack(page);
+  await expect(page.getByLabel("Kunskapsområde")).toHaveValue("topic.science");
+  await expect(card).toBeFocused();
+  await systemBack(page);
+  await expect(page.getByRole("button",{name:"Visa min progression"})).toBeFocused();
+  await systemBack(page);
+  await expect.poll(()=>page.evaluate(()=>(window as unknown as {patateTestBackgrounds:number}).patateTestBackgrounds)).toBe(1);
+  expect(await native.rows()).toEqual([]);
+});
+
+test("back confirmation cancels or ends an unconfirmed question; confirmed answer and summary survive",async({page,native})=>{
+  await home(page,0);await start(page);
+  const a=await answer(page,true);await page.getByRole("button",{name:"Nästa fråga"}).click();
+  const next=await choose(page,false);
+  const before=await native.rows();
+  await systemBack(page);
+  const dialog=page.getByRole("dialog",{name:"Avsluta passet?"});
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button",{name:"Fortsätt passet"})).toBeFocused();
+  // Back while the dialog is open closes it rather than exiting the task.
+  await systemBack(page);
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole("radio",{name:next.option.text,exact:true})).toBeChecked();
+  await systemBack(page);await dialog.getByRole("button",{name:"Avsluta passet"}).click();
+  await expect(page.getByRole("heading",{name:"Passet är avslutat."})).toBeFocused();
+  await expect(page.locator(".summary-score")).toHaveText("1 / 1");
+  await systemBack(page);await expect(historyCount(page)).toHaveText("1");
+  expect(await native.rows()).toEqual(before);
+  expect(before[0].questionId).toBe(a.question.questionId);
+});
+
+test("system back cannot interrupt an in-flight save; uncertain save exit uses existing warning",async({page,native})=>{
+  await home(page,0);await start(page);await choose(page,true);
+  native.failNext="delay";
+  await page.getByRole("button",{name:"Bekräfta svar"}).click();
+  await expect(page.getByText("Sparar svaret…")).toBeVisible();
+  await systemBack(page);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByText("Svaret är sparat.")).toBeVisible();
+  await page.getByRole("button",{name:"Nästa fråga"}).click();
+  await choose(page,false);native.failNext="after";
+  await page.getByRole("button",{name:"Bekräfta svar"}).click();
+  await expect(page.getByRole("alert")).toContainText("Sparstatus är inte bekräftad");
+  await systemBack(page);
+  const dialog=page.getByRole("dialog",{name:"Avsluta passet?"});
+  await expect(dialog).toContainText("sparstatus är osäker");
+  await dialog.getByRole("button",{name:"Avsluta passet"}).click();
+  await expect(page.getByText(/Det senaste svarets sparstatus kunde inte bekräftas/)).toBeVisible();
+  await systemBack(page);await expect(historyCount(page)).toHaveText("2");
+  expect(await native.rows()).toHaveLength(2);
+  expect(native.appendInputs).toHaveLength(2);
+});
+
+test("wide layouts browse in columns; narrow landscape, large type and modal remain scrollable",async({page,native},testInfo)=>{
+  await page.setViewportSize({width:840,height:720});await home(page,0);
+  const cols=()=>page.locator(".concept-list").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  await page.getByRole("button",{name:"Bibliotek",exact:true}).click();
+  await expect.poll(cols).toBeGreaterThan(1);
+  await page.screenshot({path:testInfo.outputPath("wide-library.png")});
+  await systemBack(page);await expect(historyCount(page)).toHaveText("0");
+  await openProgress(page);await expect.poll(cols).toBeGreaterThan(1);
+  await systemBack(page);await expect(historyCount(page)).toHaveText("0");
+  await page.setViewportSize({width:320,height:480});
+  await page.evaluate(()=>document.documentElement.style.fontSize="200%");
+  await start(page);await choose(page,true);await systemBack(page);
+  const dialog=page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  const noOverflow=async()=>await expect.poll(()=>page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=document.documentElement.clientWidth+1)).toBe(true);
+  await noOverflow();
+  await page.setViewportSize({width:640,height:320});
+  await noOverflow();
+  await expect(dialog.getByRole("button",{name:"Fortsätt passet"})).toBeFocused();
+  await dialog.getByRole("button",{name:"Fortsätt passet"}).click();
+  await expect(page.locator('input:checked')).toHaveCount(1);
+  await noOverflow();
   expect(await native.rows()).toEqual([]);
 });
