@@ -11,9 +11,11 @@ Privat Androidkandidat 0.2.0-alpha.1, versionCode 7, 2026-12-29. Samma paket-ID,
 
 ## Verifiering
 
-Lokalt: 140/140 kärntester, 23/23 verkliga Chromiumtester, pilot- och fixturevalidering utan fel/varningar, schema, typkontroll och bundling. Android debug-, non-debug release- och instrumenterings-APK byggda; produktionstillgångar och ikonlager verifierade, privat APK signaturverifierad. Versionskod 7 och samma pinnade privata signerare som 4B. CI kör uppgradering från oföränderlig 4B-baseline, 72 events före/efter läsvyer och avbrutet obekräftat svar; riktig systemtillbaka, textskala 2.0, liten emulator, landskap, exakt ledger efter avbrott, 73:e svar och därefter 74:e i non-debug release. CI-resultat väntar.
+Lokalt: 140/140 kärntester, 23/23 verkliga Chromiumtester, pilot- och fixturevalidering utan fel/varningar, schema, typkontroll och bundling. Android debug-, non-debug release- och instrumenterings-APK byggda; produktionstillgångar och ikonlager verifierade, privat APK signaturverifierad. Versionskod 7 och samma pinnade privata signerare som 4B. CI kör uppgradering från oföränderlig 4B-baseline, 72 events före/efter läsvyer och avbrutet obekräftat svar; riktig systemtillbaka, textskala 2.0, liten emulator, landskap, exakt ledger efter avbrott, 73:e svar och därefter 74:e i non-debug release. [CI 52478369673](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52478369673) godkänd i båda jobben: 11/11 native instrumentering; verklig uppgradering 6 → 7 med samma UID och exakt 72 bevarade events; 200 % systemtext, liten visningsyta, rotation, verklig systemtillbaka och säker avslutsdialog godkända. 73:e event efter uppgradering, 74:e efter non-debug release och force-stop, offline.
 
 Gränssnittstest i Chromium simulerar native event; detta ersätter inte Androidtest. Fysisk telefon och TalkBack har inte verifierats för 4C. Oberoende sakgranskning och licens kvarstår.
+
+Privat APK levererad via Library: `Institut-de-la-Patate-0.2.0-alpha.1.apk`, 3 274 924 bytes, SHA-256 `e79b4e49550c97c180a69575c004ffc28225b5c2af300ceaad91986c80ea14e1`. Samma privata signeringscertifikat som 4B, SHA-256 `2da8d89dceab3473e431c3aefc3bb0b0758aa2458f937d3043bfe93bd82ddfc9`. CI använder separat temporärt certifikat. Ingen APK eller privat nyckel publicerad på GitHub.
 
 ## Kort acceptans på fysisk telefon
 

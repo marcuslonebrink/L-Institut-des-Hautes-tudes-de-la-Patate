@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 4C: privat 0.2.0-alpha.1 byggd, lokal verifiering godkänd; Android CI pågår. Systemtillbaka, fokus, större skärmar, textskala och bekräftat passavslut; oförändrad pilot och studiehistorik. [4C-verifiering](docs/VALIDATION-STAGE-4C.md). Fysisk 4C- och TalkBack-acceptans kvarstår.
+Etapp 4C: [automatiserad verifiering godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52478369673), privat 0.2.0-alpha.1 levererad. 140 kärn-, 23 browsertester, 11/11 native; samma 72 historiska events bevarade genom riktig uppgradering, 73 efter nytt svar, 74 efter non-debug release och omstart offline. Systemtillbaka, fokus, större skärmar, textskala och bekräftat passavslut; oförändrad pilot och studiehistorik. [4C-verifiering](docs/VALIDATION-STAGE-4C.md). Fysisk 4C- och TalkBack-acceptans kvarstår.
 
 Etapp 4B: [automatiserad verifiering godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52474892930), privat 0.2.0-dev.2 levererad; konceptprogression, dagens svar, separat förfall och faktisk fördröjd evidens i en läsvy utan ändrad studiehistorik, mot samma pilot 0.1.1. [4B-verifiering](docs/VALIDATION-STAGE-4B.md). 4A rapporterades fungera bra på fysisk telefon, även med uppfälld stor skärm.
 
