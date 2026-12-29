@@ -8,7 +8,7 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 5B: [utökad bank och historikbevarande scopeövergång](docs/VALIDATION-STAGE-5B.md) implementerad i 0.3.0-alpha.1 (versionCode 8). 52 koncept, 218 frågor och samtliga 18 bilder lokalt; gamla eventrader bevaras, endast versionsmetadata byts efter dubbel replay och atomär SHA-CAS. Privat leverans först efter verifierad Android-CI.
+Etapp 5B: [utökad bank och historikbevarande scopeövergång](docs/VALIDATION-STAGE-5B.md) verifierad i [Android-CI](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52527067520) och privat 0.3.0-alpha.1 (versionCode 8) levererad. 52 koncept, 218 frågor och samtliga 18 bilder lokalt; gamla eventrader bevaras, endast versionsmetadata byts efter dubbel replay och atomär SHA-CAS. 150 kärn-, 24 browsertester, 13/13 native; exakt 72 tidigare events, 73 efter uppgradering, 74 efter release/omstart. Fysisk acceptans återstår.
 
 Etapp 5A.1: [fotografisk bildbank och permanent bildpolicy](docs/VALIDATION-STAGE-5A1.md) – samtliga 16 AI-bilder ersatta med licensierade fotografiska motiv. 52 koncept, 218 frågor, 49 faktakällor och 18 bilder (16 fotografiska och två oförändrade knivdiagram); komplett bildproveniens, bildkrediter och ändringsnotis. Historisk kandidatnivå inför aktiveringen i 5B.
 
