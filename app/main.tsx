@@ -41,7 +41,7 @@ function App() {
   }, [attempt]);
 
   return <main>
-    {state.kind === "ready" ? <StudyApp runtime={state.study.runtime}/> : <>
+    {state.kind === "ready" ? <StudyApp runtime={state.study.runtime} library={state.study.library}/> : <>
       <Identity/>
       <h1>Välkommen till köket.</h1>
       <p className="intro">Förstå råvarorna, behärska teknikerna och fördjupa din gastronomiska bildning.</p>
@@ -62,7 +62,7 @@ function App() {
         </>}
       </section>
     </>}
-    <footer>Institut de la Patate · Testversion 0.1.0-alpha.1</footer>
+    <footer>Institut de la Patate · Testversion 0.2.0-dev.1</footer>
   </main>;
 }
 

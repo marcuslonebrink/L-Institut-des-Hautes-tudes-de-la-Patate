@@ -5,6 +5,8 @@ import type { openStudyRuntime } from "../core/study/runtime.ts";
 import type { AnswerInput, Presentation, SessionPlan, SessionStats } from "../core/study/types.ts";
 import { StudyError } from "../core/study/types.ts";
 import { bundledImage } from "./pilot.ts";
+import { LibraryView } from "./library-view.tsx";
+import type { KnowledgeLibrary } from "../core/library/index.ts";
 import { createStudyId, formatStudyTime, studyTime } from "./study-clock.ts";
 
 type StudyRuntime = Awaited<ReturnType<typeof openStudyRuntime>>;
@@ -18,6 +20,7 @@ type StopPlan = Extract<SessionPlan, { kind: "stop" }>;
 type Issue = { message: string; action: "retry" | "new-question" | "edit" };
 type Screen =
   | { kind: "home" }
+  | { kind: "library" }
   | { kind: "question"; session: Session; plan: QuestionPlan }
   | { kind: "feedback"; session: Session; plan: QuestionPlan; result: AnswerResult; stats: Stats }
   | { kind: "stop"; session: Session; plan: StopPlan }
@@ -69,15 +72,18 @@ function ControlDescription({ progress }: { progress: Progress }) {
   return <p>Det finns inga tidigare obesvarade kontrollvarianter kvar i den studerade frågebanken. Du kan fortsätta träna fritt.</p>;
 }
 
-function Home({ progress, error, busy, onStart, refresh }: {
+function Home({ progress, error, busy, onStart, refresh, onLibrary, restoreLibraryFocus }: {
   progress: Progress | null; error: string | null; busy: boolean;
-  onStart: (mode: Mode) => void; refresh: () => void;
+  onStart: (mode: Mode) => void; refresh: () => void; onLibrary: () => void; restoreLibraryFocus: boolean;
 }) {
   const available = !!progress && !error && !busy;
+  const libraryButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (restoreLibraryFocus) libraryButton.current?.focus({preventScroll:true}); },[restoreLibraryFocus]);
   return <>
     <Identity />
     <h1>Välkommen till köket.</h1>
     <p className="intro">Förstå råvarorna, behärska teknikerna och fördjupa din gastronomiska bildning.</p>
+    <nav className="home-library-nav" aria-label="Kunskapsbibliotek"><button ref={libraryButton} className="open-library" onClick={onLibrary} disabled={busy}>Bibliotek <span aria-hidden="true">›</span></button></nav>
     {error && <section className="panel problem" role="alert">
       <h2>Studiehistoriken kunde inte öppnas</h2>
       <p>{error}</p><button className="secondary" onClick={refresh} disabled={busy}>Försök igen</button>
@@ -212,8 +218,9 @@ function StopView({ plan, session, busy, retry }: { plan: StopPlan; session: Ses
   </section>;
 }
 
-export function StudyApp({ runtime }: { runtime: StudyRuntime }) {
+export function StudyApp({ runtime, library }: { runtime: StudyRuntime; library: KnowledgeLibrary }) {
   const [screen, setScreen] = useState<Screen>({ kind: "home" });
+  const [restoreLibraryFocus,setRestoreLibraryFocus] = useState(false);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [progressError, setProgressError] = useState<string | null>(null);
   const [refresh, setRefresh] = useState(0);
@@ -303,8 +310,14 @@ export function StudyApp({ runtime }: { runtime: StudyRuntime }) {
   }
 
   if (screen.kind === "home") return <Home progress={progress} error={progressError} busy={busy}
-    onStart={mode => { void getPlan({ id: createStudyId(), mode }, emptyStats); }}
-    refresh={() => setRefresh(n => n + 1)}/>;
+    onStart={mode => { setRestoreLibraryFocus(false); void getPlan({ id: createStudyId(), mode }, emptyStats); }}
+    refresh={() => setRefresh(n => n + 1)}
+    restoreLibraryFocus={restoreLibraryFocus}
+    onLibrary={() => { if (!busyRef.current && !pendingRef.current) { setRestoreLibraryFocus(false); setScreen({kind:"library"}); } }}/>;
+  if (screen.kind === "library") return <>
+    <Identity compact/>
+    <LibraryView library={library} onHome={() => { setProgress(null); setProgressError(null); setRestoreLibraryFocus(true); setScreen({kind:"home"}); }}/>
+  </>;
   if (screen.kind === "summary") return <>
     <Identity compact />
     <section className="panel summary">

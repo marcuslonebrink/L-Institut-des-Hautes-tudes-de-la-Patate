@@ -82,3 +82,52 @@ button { min-width: 0; max-width: 100%; }
 .session-bar { flex-wrap: wrap; }
 .study-stats > div { flex-wrap: wrap; }
 .study-stats dt, .study-stats dd { min-width: 0; max-width: 100%; }
+
+/* 4A reading room: original forest/ivory institute, plain accessible controls. */
+.home-library-nav { margin: -0.65rem 0 1.2rem; }
+.open-library, .library-back { display: flex; align-items: center; justify-content: space-between; gap: .75rem; color: var(--paper); background: transparent; border: 1px solid #9aab98; text-align: left; }
+.open-library { width: 100%; padding: .65rem .95rem; }
+.open-library span, .library-back span { color: var(--gold); font: 1.6rem/1 Georgia,serif; }
+.library-nav { margin-bottom: 1.2rem; }
+.library-back { padding: .55rem .8rem; }
+.open-library:hover, .library-back:hover { background: #244a3c; }
+.library-controls { padding: 1.1rem; }
+.library-controls label { display: block; font-size: .88rem; font-weight: 650; margin-bottom: .35rem; }
+.search-field { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; margin-bottom: 1rem; }
+.library-controls input, .library-controls select { font: inherit; background: #fff9ed; border: 1px solid #aeb8a7; color: var(--deep); border-radius: .55rem; min-height: 48px; padding: .55rem .7rem; width: 100%; min-width: 0; }
+.library-controls input { flex: 1 1 10rem; }
+.library-controls input::-webkit-search-cancel-button { display: none; }
+.library-controls select:focus-visible, .source-link:focus-visible { outline: 3px solid #9a6f2b; outline-offset: 3px; }
+.search-clear { color: var(--deep); background: transparent; border: 1px solid #aeb8a7; }
+.library-result-header { color: #e2e5d7; margin: 1.15rem 0 .65rem; font-size: .87rem; }
+.library-result-header p { margin: 0; }
+.concept-list, .prerequisite-list, .source-list { list-style: none; margin: 0; padding: 0; }
+.concept-list { display: grid; gap: .55rem; }
+.concept-card { width: 100%; background: var(--paper); color: var(--deep); border: 1px solid #c9c7b5; border-radius: .75rem; display: flex; text-align: left; align-items: center; justify-content: space-between; gap: .7rem; padding: .85rem 1rem; }
+.concept-card:hover { background: #fff9ed; }
+.concept-info { min-width: 0; }
+.concept-name { display: block; font: 1.25rem/1.2 Georgia,serif; }
+.concept-terms { display: block; color: #34584b; font-size: .8rem; font-weight: 550; margin-top: .2rem; }
+.concept-topic { display: block; font-size: .75rem; color: #52665a; font-weight: 500; margin-top: .22rem; }
+.concept-arrow { color: #52665a; font: 1.6rem/1 Georgia,serif; flex: none; }
+.library-article h1 { font-size: clamp(1.75rem,6.8vw,2.4rem); margin-top: .25rem; }
+.library-article h1:focus, #library-heading:focus { outline: none; }
+.entry-topic { color: #52665a; font-size: .83rem; font-weight: 650; margin: 0; }
+.entry-explanation { margin-top: 1rem; }
+.entry-section { border-top: 1px solid #c9c7b5; margin-top: 1.25rem; padding-top: 1.1rem; }
+.entry-section h2 { font-size: 1.35rem; }
+.library-image { border: 1px solid #c9c7b5; background: #fff9ed; border-radius: .65rem; padding: .7rem; margin: 1.1rem 0 0; }
+.library-image img { display: block; width: 100%; height: auto; max-height: 18rem; object-fit: contain; }
+.image-credit { display: block; font-size: .72rem; color: #52665a; margin-top: .35rem; }
+.term-list { margin: .5rem 0 0; }
+.term-list div { flex-wrap: wrap; gap: .3rem .85rem; }
+.term-list dt, .term-list dd { min-width: 0; max-width: 100%; }
+.prerequisite-list button { display: flex; justify-content: space-between; gap: .5rem; text-align: left; }
+.source-list li { border-bottom: 1px solid #c9c7b5; padding: .9rem 0; }
+.source-list li:last-child { padding-bottom: 0; border: 0; }
+.source-list h3 { font: 600 .95rem/1.35 system-ui,sans-serif; margin: 0; }
+.source-list p { font-size: .85rem; margin-top: .35rem; }
+.source-meta { color: #52665a; }
+.source-link { color: #215744; display: inline-flex; align-items: center; min-height: 44px; margin-top: .25rem; font-size: .85rem; text-underline-offset: .15em; }
+.library-article, .library-controls, .concept-name, .concept-terms, .concept-topic, .source-link { overflow-wrap: anywhere; }
+@media (max-width: 350px) { .library-controls { padding: .85rem; } .concept-card { padding: .75rem; } }

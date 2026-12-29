@@ -331,3 +331,94 @@ test("keyboard and narrow viewport: four semantic options, text enlarged 200%, n
   await expect(page.getByRole("heading", { name: "Passet är avslutat." })).toBeVisible();
   await noOverflow();
 });
+
+test("library searches approved terms offline, intersects categories, resets empty results", async ({page,native},testInfo) => {
+  await home(page,0);
+  const external: string[] = [];
+  await page.route("**/*",route => {
+    const u = new URL(route.request().url());
+    if (u.protocol.startsWith("http") && u.hostname !== "127.0.0.1") {
+      external.push(u.hostname); return route.abort();
+    }
+    return route.continue();
+  });
+  await page.getByRole("button",{name:"Bibliotek",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Bibliotek",exact:true})).toBeFocused();
+  await expect(page.getByRole("list",{name:"Begrepp"}).getByRole("button")).toHaveCount(20);
+  const query=page.getByRole("searchbox",{name:"Sök begrepp"});
+  const topic=page.getByLabel("Kunskapsområde");
+  await query.fill("SAUTE");
+  await expect(page.locator(".concept-name")).toHaveText("Sautering");
+  await topic.selectOption("topic.preparation");
+  await expect(page.getByRole("heading",{name:"Inga träffar"})).toBeVisible();
+  await page.getByRole("button",{name:"Visa alla begrepp"}).click();
+  await expect(query).toBeFocused();
+  await expect(page.locator(".concept-name")).toHaveCount(20);
+  await query.fill("だし");
+  await expect(page.locator(".concept-name")).toHaveText("Dashi");
+  await query.fill("förvallning");
+  await expect(page.locator(".concept-name")).toHaveText("Blanchering");
+  await page.getByRole("button",{name:"Rensa",exact:true}).click();
+  await topic.selectOption("topic.science");
+  await expect(page.locator(".concept-name")).toHaveCount(5);
+  await page.screenshot({path:testInfo.outputPath("library-filter.png")});
+  expect(external).toEqual([]);
+  expect(native.appendInputs).toHaveLength(0);
+  expect(await native.rows()).toHaveLength(0);
+});
+
+test("library concept detail, local image, references and prerequisite navigation retain search and study history", async ({page,native},testInfo)=>{
+  await home(page,0);
+  await start(page);await answer(page,true);
+  await page.getByRole("button",{name:"Avsluta passet"}).click();
+  await page.getByRole("button",{name:"Till startsidan"}).click();
+  await expect(historyCount(page)).toHaveText("1");
+  const prefix=await native.rows();
+  await page.getByRole("button",{name:"Bibliotek",exact:true}).click();
+  await page.getByRole("searchbox",{name:"Sök begrepp"}).fill("julienne");
+  await page.getByRole("button",{name:/^Julienne/}).click();
+  const entry=pack.concepts.find(c=>c.title==="Julienne")!;
+  await expect(page.getByRole("heading",{name:"Julienne",exact:true})).toBeFocused();
+  await expect(page.locator(".entry-explanation")).toHaveText(entry.explanation);
+  await expect(page.locator(".library-image img")).toBeVisible();
+  await expect.poll(()=>page.locator(".library-image img").evaluate((img:HTMLImageElement)=>img.complete && img.naturalWidth>0)).toBe(true);
+  await expect(page.locator(".source-list li")).toHaveCount(entry.sourceIds.length);
+  const link=page.getByRole("link",{name:"Öppna källa (internet krävs)"}).first();
+  await expect(link).toHaveAttribute("href",/^https:\/\//);
+  await page.screenshot({path:testInfo.outputPath("library-detail.png"),fullPage:true});
+  await page.getByRole("button",{name:/^Mise en place/}).click();
+  await expect(page.getByRole("heading",{name:"Mise en place",exact:true})).toBeFocused();
+  await page.getByRole("button",{name:"Till träfflistan"}).click();
+  await expect(page.getByRole("searchbox",{name:"Sök begrepp"})).toHaveValue("julienne");
+  await expect(page.getByRole("button",{name:/^Julienne/})).toBeFocused();
+  await page.getByRole("button",{name:"Till startsidan"}).click();
+  await expect(historyCount(page)).toHaveText("1");
+  await expect(page.getByRole("button",{name:"Bibliotek",exact:true})).toBeFocused();
+  expect(await native.rows()).toEqual(prefix);
+  await start(page);
+  await expect(page.getByRole("button",{name:"Bibliotek",exact:true})).toHaveCount(0);
+  await choose(page,false);
+  await expect(page.getByRole("button",{name:"Bibliotek",exact:true})).toHaveCount(0);
+  expect(await native.rows()).toEqual(prefix);
+});
+
+test("library works by keyboard at 320px and 200% text with no horizontal overflow", async ({page,native})=>{
+  await page.setViewportSize({width:320,height:640});
+  await home(page,0);
+  await page.evaluate(()=>{document.documentElement.style.fontSize="200%";});
+  const noOverflow=async()=>await expect.poll(()=>page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=document.documentElement.clientWidth+1)).toBe(true);
+  await page.getByRole("button",{name:"Bibliotek",exact:true}).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading",{name:"Bibliotek",exact:true})).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("searchbox",{name:"Sök begrepp"})).toBeFocused();
+  await page.keyboard.type("julienne");
+  await noOverflow();
+  await page.getByRole("button",{name:/^Julienne/}).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading",{name:"Julienne",exact:true})).toBeFocused();
+  await noOverflow();
+  await page.getByRole("button",{name:"Till träfflistan"}).click();
+  await noOverflow();
+  expect(await native.rows()).toHaveLength(0);
+});

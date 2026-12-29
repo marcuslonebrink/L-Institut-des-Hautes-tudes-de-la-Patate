@@ -298,16 +298,40 @@ try {
   const uid = info => info.match(/(?:userId|appId)=(\d+)/)?.[1];
   const version = info => Number(info.match(/versionCode=(\d+)/)?.[1]);
   const beforeInfo = packageInfo();
-  assert.equal(version(beforeInfo), 3);
+  assert.equal(version(beforeInfo), 4);
   assert.match(uid(beforeInfo) ?? "", /^\d+$/);
   const candidate = process.env.PATATE_CI_DEBUG_APK;
   assert.ok(candidate?.startsWith(process.env.RUNNER_TEMP + "/"), "CI-only candidate location");
   assert.match(adb("install", "-r", candidate).toString(), /Success/);
   const updatedInfo = packageInfo();
-  assert.equal(version(updatedInfo), 4);
+  assert.equal(version(updatedInfo), 5);
   assert.equal(uid(updatedInfo), uid(beforeInfo));
   assert.deepEqual(await databaseSnapshot(72), after);
   await verifyOffline();
+  await launch(); await home(72);
+  // Real installed WebView, validated bank, no injected bridge or network.
+  // Read a concept and its illustration, return to the same query, and
+  // prove that simply visiting the library did not append an event.
+  assert.equal(await cdp.evaluate(() => {
+    const b = document.querySelector("button.open-library"); if (!b || b.disabled) return false;
+    b.click(); return true;
+  }), true);
+  await poll(() => cdp.evaluate(() => document.querySelectorAll(".concept-card").length), x=>x===20, "20 library concepts");
+  await cdp.evaluate(() => document.querySelector("#library-search").focus());
+  await cdp.send("Input.insertText",{text:"julienne"});
+  await poll(() => cdp.evaluate(() => Array.from(document.querySelectorAll(".concept-name"),e=>e.textContent)), x=>x.length===1 && x[0]==="Julienne", "library search result");
+  await cdp.evaluate(() => document.querySelector(".concept-card").click());
+  await poll(() => cdp.evaluate(() => ({
+    title:document.querySelector("#entry-heading")?.textContent,
+    image:document.querySelector(".library-image img")?.naturalWidth,
+    sources:document.querySelectorAll(".source-list li").length,
+  })), x=>x.title==="Julienne" && x.image>0 && x.sources>0, "library detail with local illustration and sources");
+  await cdp.evaluate(() => document.querySelector("button.library-back").click());
+  await poll(() => cdp.evaluate(() => document.querySelector("#library-search")?.value), x=>x==="julienne", "preserved library query");
+  await cdp.evaluate(() => document.querySelector("button.library-back").click());
+  await home(72); await stop();
+  assert.deepEqual(await databaseSnapshot(72), after);
+  console.log("PASS: real offline library search, local illustration and sources, return query preserved, ledger unchanged.");
   await launch(); await start(72);
   await answer(true);
   await button("Avsluta passet"); await button("Till startsidan");
@@ -316,7 +340,7 @@ try {
   const updated = await databaseSnapshot(73);
   assert.deepEqual(updated.slice(0, 72), after);
   assert.equal(updated[72].correct, true);
-  console.log("PASS: real package update 3 -> 4, same UID, exact 72-event history, new 73rd answer saved after update.");
+  console.log("PASS: real package update 4 -> 5, same UID, exact 72-event history, new 73rd answer saved after update.");
 
 } finally {
   detach();

@@ -1,6 +1,6 @@
 # Projektfärdplan
 
-L'Institut des Hautes Études de la Patate · revision 0.9 · 2026-12-29
+L'Institut des Hautes Études de la Patate · revision 1.0 · 2026-12-29
 
 Målet är en seriös utbildning i praktisk gastronomi och matkultur, med en återhållsamt humoristisk akademiidentitet. Android först, webb på sikt. Appen och innehållet är på svenska med gastronomiska originaltermer.
 
@@ -33,4 +33,12 @@ Arbetet utförs i mindre verifierbara moment. Vid varje övergång ska resultat,
 - **3C – Enhet och innehåll (automatiserad grind godkänd):** verklig API 35-emulator, [11/11 native testfall och installerat offline-/omstartstest godkända](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52384016670). 70 följdfrågor offline, 72 events bevarade efter force-stop och verklig Android-omstart. Redaktionell omgranskning av alla 62 frågor, pilot 0.1.1; [3C-verifiering](VALIDATION-STAGE-3C.md), [innehållsrevision](PILOT-EDITORIAL-AUDIT-3C.md) och [enhetsacceptans](ANDROID-ACCEPTANCE.md). Fysisk Android/TalkBack, oberoende sakgranskning och licens kvarstår.
 - **3D – Verifierad första test-APK (automatiserad grind godkänd):** version 0.1.0-alpha.1, privat icke-debuggbart bygge levererat, oförändrad pilot 0.1.1, [riktig 3C → 3D-uppdatering och non-debug releaseprov godkända](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52465965298). 72 tidigare events identiska, slutligen 74 svar efter båda uppdateringsstegen. [3D-verifiering](VALIDATION-STAGE-3D.md). Fysisk acceptans krävs; migration vid nytt innehåll kräver separat verifiering.
 
-Nästa konkreta moment: genomför fysisk användaracceptans av den privata 3D-test-APK:n; därefter etapp 4 (bibliotek, sökning, progression och polering). Licens, signerbackup och framtida migrations-/exportprov krävs innan allmän distribution. Ingen publicerad användarrelease.
+Testaren har rapporterat att den privata 3D-test-APK:n fungerar bra på fysisk telefon (ingen detaljerad enhets-/TalkBack-rapport). Vi går vidare med etapp 4.
+
+## Etapp 4: Alfa 0.2
+
+- **4A – Bibliotek och sökning (pågår):** releasevaliderad, oföränderlig läsmodell, sökning på titel/originalterm/synonym, ämnesfilter, begreppsartiklar med bilder, källor och förkunskaper. Ingen ändring av studiehistorik eller innehållsscope. [Verifiering](VALIDATION-STAGE-4A.md).
+- **4B – Progression:** en egen, transparent översikt över konceptstatus, förfall och faktisk fördröjd evidens. Inga påhittade kompetensprocent.
+- **4C – Gränssnitt och enhetsacceptans:** sammanhållen navigation, fysisk Android- och TalkBack-kontroll, förstoring, små skärmar och uppdateringsprov. Avgränsad privat 0.2-testversion.
+
+Licens, signerbackup och framtida migrations-/exportprov krävs innan allmän distribution. Ingen publicerad användarrelease.

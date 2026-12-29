@@ -1,4 +1,4 @@
-# Bygggrund för Android (3A–3D)
+# Bygggrund för Android (3A–4A)
 
 ## Fastlagd första byggkombination
 
@@ -13,7 +13,7 @@
 | Android Gradle Plugin / Gradle | 8.13.0 / 8.14.3 |
 | Android SDK | min 24, compile/target 36; Build-Tools 35.0.0 (AGP:s val) och 36.0.0 (verifieringsverktyg) |
 | Paket-ID | `se.institutpatate.app`, lokalt utvecklingsval |
-| Appversion | `0.1.0-alpha.1`, versionCode 4 (privat testversion, pilot 0.1.1) |
+| Appversion | `0.2.0-dev.1`, versionCode 5 (4A kandidat, pilot 0.1.1) |
 | SQLite | Androids inbyggda SQLite via egen liten Capacitor-Java-brygga; inget extra SQLite-plugin |
 
 Npm-beroenden har exakta direkta versioner och innehållsintegritet/transitiva versioner i `package-lock.json`. Gradle-wrappern anger distributionens SHA-256; wrapper-JAR kontrollerades mot den officiella checksumman. Versionsriktningen 8.x och API 36 följer [Capacitor 8:s Android-dokumentation](https://capacitorjs.com/docs/v8/android/setting-target-sdk). Använd [SDK Manager](https://developer.android.com/tools/sdkmanager) för Android SDK; installera **JDK**, inte endast JRE. Appen bygger mot minSdk 24, men kräver dessutom modern, uppdaterad system-WebView (Vite-target Chrome 111; faktisk äldsta stödda WebView ska enhetstestas). Det är inte ett löfte om fungerande app på alla Android 7-enheter.
@@ -71,3 +71,7 @@ Det versionshanterade arbetsflödet installerar också officiell API 35 Google A
 ## Privat testbygge (3D)
 
 Bygg `./gradlew --no-daemon :app:assembleRelease` efter ny `npm run android:sync`. Det unsigned releasebygget har appfelsökning avstängd. `scripts/sign-private-test-apk.sh` signerar med en redan etablerad privat testnyckel och verifierar innehåll, version, zipalign och signatur. Ingen nyckel eller APK publiceras i repositoryt. CI använder en separat temporär testsignerare. [Godkänd CI 52465965298](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52465965298): verklig 3C-baseline → 3D med exakt 72 bevarade syntetiska events, 73 efter nytt svar och 74 efter icke-debuggbart releaseprov; 11/11 native testfall. Se [3D-verifiering](VALIDATION-STAGE-3D.md).
+
+## 4A
+
+Samma privata alfa-certifikat (pinnat offentligt certifikatfingeravtryck), samma innehållsscope, versionCode 5. CI bygger den oföränderliga 3D-baselinen, verifierar uppdateringen 4 → 5 med tidigare lagrad historik och testar biblioteket offline. Se [4A-verifiering](VALIDATION-STAGE-4A.md).

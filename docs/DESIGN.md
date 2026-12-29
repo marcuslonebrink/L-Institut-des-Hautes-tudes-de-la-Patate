@@ -50,3 +50,8 @@ Den verkliga Androidvyn använder samma färg- och typografifamilj: studiesida, 
 ## Launcherikon – Patate qui fait un bisou
 
 På användarens begäran ersätts P-monogrammet i Androids launcher och startskärm av ett originalgenererat potatisporträtt: glansiga, vattniga ögon och pussmun. Porträttet är avsiktligt humoristiskt, medan studiegränssnittet behåller den akademiska identiteten. Skogsgrönt (#173B32) är ikonens bakgrund. Porträttet ligger inom mittområdet i en 108 dp adaptiv ikon (432 px källa för xxxhdpi); separat 48 dp/192 px transparenslager används för äldre Androids fyrkantiga och runda launchers. Ingen tredjepartsbild, inget textinnehåll i ikonen. Visuell förhandskontroll vid 48 px och rund form; faktiskt launcherutseende på fysisk telefon återstår.
+
+
+## Läsesalen (4A)
+
+Biblioteket är en läsvy i samma skoggröna och elfenbensfärgade designfamilj. Startknappen för träning förblir central. Sök och ämnesdropdown är semantiska formulärkontroller; visa resultatantal och ett aktivt återställningsval vid noll träffar. Begreppskort visar titel, relevant originalterm och ämne; artikel visar förklaring, lokala bilder, lärandemål, terminologi, klickbara förkunskaper och källor. Visa fullständig bildtext i biblioteket men förhandsavslöja inte facit i examination. Länkar till externa källor märks uttryckligen med internetkrav. Biblioteksbesök orsakar inga studieevents. Tillbaka bevarar filter och fokus; inga biblioteksgenvägar under pågående examination eller obekräftat svar. Fysisk telefon/TalkBack återstår.

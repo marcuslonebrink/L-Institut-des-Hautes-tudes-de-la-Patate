@@ -1,4 +1,5 @@
 import pack from "../content/packs/gastronomy-core/pack.json";
+import { makeKnowledgeLibrary } from "../core/library/index.ts";
 import { makeStudyCatalog } from "../core/study/catalog.ts";
 import { openStudyRuntime } from "../core/study/runtime.ts";
 import { openAndroidStudyStore } from "./android-store.ts";
@@ -37,8 +38,8 @@ export function bundledImage(assetId: string): { url: string; alt: string; descr
 /** Validate the actual bundled images before opening a persistent ledger.
  * Runtime validates again and privately owns the catalog. No web fallback. */
 export async function openBundledStudy() {
-  const catalog = await openBundledPilot();
-  const store = await openAndroidStudyStore({ packId: catalog.packId, contentVersion: catalog.contentVersion });
+  const library = await makeKnowledgeLibrary(pack, readBundledAsset);
+  const store = await openAndroidStudyStore({ packId: library.packId, contentVersion: library.contentVersion });
   const runtime = await openStudyRuntime(pack, { store, readAsset: readBundledAsset });
-  return { runtime, concepts: catalog.concepts.size, questions: catalog.questions.size, contentVersion: catalog.contentVersion };
+  return { runtime, library, concepts: library.entries.length, questions: pack.questions.length, contentVersion: library.contentVersion };
 }
