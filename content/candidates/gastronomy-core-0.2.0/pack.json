@@ -664,7 +664,7 @@
     },
     {
       "conceptId": "concept.chiffonade",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.preparation"
       ],
@@ -688,7 +688,7 @@
         "source.knife"
       ],
       "assetIds": [
-        "asset.chiffonade"
+        "asset.chiffonade-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -696,7 +696,7 @@
     },
     {
       "conceptId": "concept.paysanne",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.preparation"
       ],
@@ -721,7 +721,7 @@
         "source.knife"
       ],
       "assetIds": [
-        "asset.paysanne"
+        "asset.paysanne-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -729,7 +729,7 @@
     },
     {
       "conceptId": "concept.deglasering",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.heat"
       ],
@@ -759,7 +759,7 @@
         "source.cooking-principles"
       ],
       "assetIds": [
-        "asset.deglazing"
+        "asset.deglazing-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -990,7 +990,7 @@
     },
     {
       "conceptId": "concept.vinaigrette",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.sauces"
       ],
@@ -1014,7 +1014,7 @@
         "source.cooking-principles"
       ],
       "assetIds": [
-        "asset.vinaigrette"
+        "asset.vinaigrette-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1022,7 +1022,7 @@
     },
     {
       "conceptId": "concept.beurre-noisette",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.sauces"
       ],
@@ -1051,7 +1051,7 @@
         "source.maillard"
       ],
       "assetIds": [
-        "asset.brown-butter"
+        "asset.brown-butter-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1090,7 +1090,7 @@
     },
     {
       "conceptId": "concept.enzymatisk-bruning",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.science"
       ],
@@ -1115,7 +1115,7 @@
         "source.enzymatic-browning"
       ],
       "assetIds": [
-        "asset.enzymatic"
+        "asset.enzymatic-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1253,7 +1253,7 @@
     },
     {
       "conceptId": "concept.fonstertest",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.baking"
       ],
@@ -1278,7 +1278,7 @@
         "source.flour"
       ],
       "assetIds": [
-        "asset.windowpane"
+        "asset.windowpane-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1286,7 +1286,7 @@
     },
     {
       "conceptId": "concept.laminering",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.baking"
       ],
@@ -1316,7 +1316,7 @@
         "source.laminated-challah"
       ],
       "assetIds": [
-        "asset.lamination"
+        "asset.lamination-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1324,7 +1324,7 @@
     },
     {
       "conceptId": "concept.fankal",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.ingredients"
       ],
@@ -1350,7 +1350,7 @@
         "source.fennel"
       ],
       "assetIds": [
-        "asset.fennel"
+        "asset.fennel-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1358,7 +1358,7 @@
     },
     {
       "conceptId": "concept.kronartskocka",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.ingredients"
       ],
@@ -1384,7 +1384,7 @@
         "source.artichoke"
       ],
       "assetIds": [
-        "asset.artichoke"
+        "asset.artichoke-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1392,7 +1392,7 @@
     },
     {
       "conceptId": "concept.daikon",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.ingredients"
       ],
@@ -1419,7 +1419,7 @@
         "source.daikon"
       ],
       "assetIds": [
-        "asset.daikon"
+        "asset.daikon-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1427,7 +1427,7 @@
     },
     {
       "conceptId": "concept.orecchiette",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.culture"
       ],
@@ -1450,7 +1450,7 @@
         "source.puglia-roots"
       ],
       "assetIds": [
-        "asset.orecchiette"
+        "asset.orecchiette-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1458,7 +1458,7 @@
     },
     {
       "conceptId": "concept.risotto",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.culture"
       ],
@@ -1490,7 +1490,7 @@
         "source.risotto-cia"
       ],
       "assetIds": [
-        "asset.risotto"
+        "asset.risotto-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1540,7 +1540,7 @@
     },
     {
       "conceptId": "concept.tofu",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.ingredients"
       ],
@@ -1572,7 +1572,7 @@
         "source.tofu"
       ],
       "assetIds": [
-        "asset.tofu"
+        "asset.tofu-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1580,7 +1580,7 @@
     },
     {
       "conceptId": "concept.tempeh",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.ingredients"
       ],
@@ -1608,7 +1608,7 @@
         "source.tempeh"
       ],
       "assetIds": [
-        "asset.tempeh"
+        "asset.tempeh-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -1684,7 +1684,7 @@
     },
     {
       "conceptId": "concept.polenta",
-      "revision": 1,
+      "revision": 2,
       "topicIds": [
         "topic.culture"
       ],
@@ -1711,7 +1711,7 @@
         "source.retrogradation"
       ],
       "assetIds": [
-        "asset.polenta"
+        "asset.polenta-photo"
       ],
       "safetyCritical": false,
       "reviewStatus": "approved",
@@ -3924,7 +3924,7 @@
     },
     {
       "questionId": "question.chiffonade-01",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.chiffonade",
       "variantKind": "visual-identification",
       "prompt": "Vilken fransk skärteknik illustreras?",
@@ -3955,7 +3955,7 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.chiffonade"
+      "assetId": "asset.chiffonade-photo"
     },
     {
       "questionId": "question.chiffonade-02",
@@ -6401,7 +6401,7 @@
     },
     {
       "questionId": "question.fonstertest-01",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.fonstertest",
       "variantKind": "visual-identification",
       "prompt": "Vilken egenskap prövar bagaren på bilden?",
@@ -6433,7 +6433,7 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.windowpane"
+      "assetId": "asset.windowpane-photo"
     },
     {
       "questionId": "question.fonstertest-02",
@@ -6542,7 +6542,7 @@
     },
     {
       "questionId": "question.laminering-01",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.laminering",
       "variantKind": "visual-identification",
       "prompt": "Vilken teknik förklarar framför allt de tydliga tunna skikten i snittytan?",
@@ -6565,7 +6565,7 @@
         }
       ],
       "correctOptionId": "option.d",
-      "rationale": "De separata, böjda skikten är typiska för kavlade och vikta deg- och fettlager. Detta illustreras av ett croissantliknande bakverk.",
+      "rationale": "De separata, böjda skikten i croissanten är typiska för kavlade och vikta deg- och fettlager.",
       "sourceIds": [
         "source.lamination",
         "source.laminated-challah"
@@ -6574,7 +6574,7 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.lamination"
+      "assetId": "asset.lamination-photo"
     },
     {
       "questionId": "question.laminering-02",
@@ -6683,7 +6683,7 @@
     },
     {
       "questionId": "question.fankal-01",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.fankal",
       "variantKind": "visual-identification",
       "prompt": "Vilken grönsak visas?",
@@ -6714,7 +6714,7 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.fennel"
+      "assetId": "asset.fennel-photo"
     },
     {
       "questionId": "question.fankal-02",
@@ -6820,7 +6820,7 @@
     },
     {
       "questionId": "question.kronartskocka-01",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.kronartskocka",
       "variantKind": "visual-identification",
       "prompt": "Vilken råvara visar den här genomskärningen?",
@@ -6851,7 +6851,7 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.artichoke"
+      "assetId": "asset.artichoke-photo"
     },
     {
       "questionId": "question.kronartskocka-02",
@@ -6957,7 +6957,7 @@
     },
     {
       "questionId": "question.daikon-01",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.daikon",
       "variantKind": "visual-identification",
       "prompt": "Vilken råvara visas på bilden?",
@@ -6980,7 +6980,7 @@
         }
       ],
       "correctOptionId": "option.c",
-      "rationale": "Motivet föreställer en lång, slät vit rättikerot med bladfäste och ljusa runda tvärsnitt. Sådan daikon är vanlig, men sorter varierar.",
+      "rationale": "De långa, släta vita rötterna med grönt bladfäste är typiska för vanlig vit daikon, men även andra former och färger förekommer.",
       "sourceIds": [
         "source.daikon"
       ],
@@ -6988,7 +6988,7 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.daikon"
+      "assetId": "asset.daikon-photo"
     },
     {
       "questionId": "question.daikon-02",
@@ -7094,7 +7094,7 @@
     },
     {
       "questionId": "question.orecchiette-01",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.orecchiette",
       "variantKind": "visual-identification",
       "prompt": "Vilket pastanamn passar formen på bilden?",
@@ -7117,7 +7117,7 @@
         }
       ],
       "correctOptionId": "option.d",
-      "rationale": "De små, skålade formerna liknar öron och illustrerar orecchiette. Bilden visar formen, inte en specifik tillverkningsmetod.",
+      "rationale": "De små, skålade formerna liknar öron och är typiska för orecchiette. Formen är det som efterfrågas, inte exakt tillverkningsmetod.",
       "sourceIds": [
         "source.orecchiette",
         "source.puglia-roots"
@@ -7126,7 +7126,7 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.orecchiette"
+      "assetId": "asset.orecchiette-photo"
     },
     {
       "questionId": "question.orecchiette-02",
@@ -7235,7 +7235,7 @@
     },
     {
       "questionId": "question.risotto-01",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.risotto",
       "variantKind": "visual-identification",
       "prompt": "Vilken konsistensprincip illustrerar riset på bilden bäst?",
@@ -7268,7 +7268,7 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.risotto"
+      "assetId": "asset.risotto-photo"
     },
     {
       "questionId": "question.risotto-02",
@@ -9044,10 +9044,10 @@
     },
     {
       "questionId": "question.paysanne-05",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.paysanne",
       "variantKind": "visual-identification",
-      "prompt": "Vilken av följande skärtekniker passar den tunna, flata formen på morotsbitarna bäst?",
+      "prompt": "Vilken av följande skärtekniker ligger närmast de tunna, flata morotsskivorna i skålen?",
       "options": [
         {
           "optionId": "option.a",
@@ -9067,7 +9067,7 @@
         }
       ],
       "correctOptionId": "option.a",
-      "rationale": "Paysanne kan följa grönsakens naturliga kontur, till exempel som morotsrundlar. Formen skiljer sig från stavar, kuber och bladband.",
+      "rationale": "Paysanne är tunna flata bitar och kan följa grönsakens kontur. Runda skivor kallas även rondelles; bilden visar ett exempel på formen, inte exakta mått.",
       "sourceIds": [
         "source.knife"
       ],
@@ -9075,14 +9075,14 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.paysanne"
+      "assetId": "asset.paysanne-photo"
     },
     {
       "questionId": "question.deglasering-05",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.deglasering",
       "variantKind": "application",
-      "prompt": "Efter att de sauterade grönsakerna tagits ur pannan ser den ut så här. Resterna är brynta, inte brända. Vilken teknik utnyttjar dem till en sås?",
+      "prompt": "Vätska hälls här i en panna med brynta, inte brända, tillagningsrester. Vilken teknik används för att få loss smakämnena till en sås?",
       "options": [
         {
           "optionId": "option.a",
@@ -9102,7 +9102,7 @@
         }
       ],
       "correctOptionId": "option.b",
-      "rationale": "Avlagringarna kan lösas upp i vätska, som fångar den brynta smaken. Det är deglasering; en senare reduktion är ett separat moment.",
+      "rationale": "Avlagringarna löses loss med vätska och bidrar med brynt smak. Det är deglasering; en senare reduktion är ett separat moment.",
       "sourceIds": [
         "source.cooking-principles"
       ],
@@ -9110,34 +9110,34 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.deglazing"
+      "assetId": "asset.deglazing-photo"
     },
     {
       "questionId": "question.vinaigrette-05",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.vinaigrette",
       "variantKind": "visual-identification",
-      "prompt": "Den här burken innehåller en vinaigrette av olja och vinäger. Vilken förändring i konsistensen framgår av bilden?",
+      "prompt": "Olja tillsätts till vinäger och senap i skålen. Vad behöver ske vid vispningen för att blandningen ska bli en emulsion?",
       "options": [
         {
           "optionId": "option.a",
-          "text": "Vätskefasen har bildat en fast gel."
+          "text": "Vätskefasen måste bilda en fast gel."
         },
         {
           "optionId": "option.b",
-          "text": "Ingredienserna har bildat ett stabilt skum."
+          "text": "Ingredienserna måste bilda ett stabilt skum."
         },
         {
           "optionId": "option.c",
-          "text": "Emulsionen har separerat i två faser."
+          "text": "Oljan behöver finfördelas i små droppar i vattenfasen."
         },
         {
           "optionId": "option.d",
-          "text": "En homogen emulsion har bildats."
+          "text": "Vattenfasen måste helt förångas."
         }
       ],
       "correctOptionId": "option.c",
-      "rationale": "Den tydliga gränsen mellan de två vätskeskikten visar att den finfördelade emulsionen inte längre håller ihop.",
+      "rationale": "Vispning delar oljan i små droppar som fördelas i vattenfasen. Senap kan hjälpa blandningen att hålla ihop, även om en enkel vinaigrette kan separera igen.",
       "sourceIds": [
         "source.cooking-principles"
       ],
@@ -9145,14 +9145,14 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.vinaigrette"
+      "assetId": "asset.vinaigrette-photo"
     },
     {
       "questionId": "question.beurre-noisette-05",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.beurre-noisette",
       "variantKind": "visual-identification",
-      "prompt": "Bilden visar smör som har upphettats. Vilken fransk smörberedning stämmer bäst med färg och partiklar?",
+      "prompt": "Fotot visar smörfett och mjölkpartiklar som separerats efter upphettning. Vilken fransk smörberedning förklarar bäst partiklarnas brynta färg?",
       "options": [
         {
           "optionId": "option.a",
@@ -9172,7 +9172,7 @@
         }
       ],
       "correctOptionId": "option.d",
-      "rationale": "Brynt smör innehåller de synliga brynta mjölkpartiklarna. Klarat smör har fått större delen av dem avskilda.",
+      "rationale": "När mjölkpartiklarna i smör bryns utvecklas den nötiga aromen i beurre noisette. Fotografen har här separerat de brynta partiklarna från smörfettet.",
       "sourceIds": [
         "source.brown-butter",
         "source.maillard"
@@ -9181,14 +9181,14 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.brown-butter"
+      "assetId": "asset.brown-butter-photo"
     },
     {
       "questionId": "question.enzymatisk-bruning-05",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.enzymatisk-bruning",
       "variantKind": "visual-identification",
-      "prompt": "Båda halvorna kommer från ett rått äpple, och ingen har värmts. Den högra snittytan har legat längre i rumsluft. Vilken process ligger närmast till hands?",
+      "prompt": "Fotografierna visar samma råa äpple vid två olika tidpunkter. Till höger har snittytan exponerats längre för luft utan att värmas. Vilken process ligger närmast till hands?",
       "options": [
         {
           "optionId": "option.a",
@@ -9208,7 +9208,7 @@
         }
       ],
       "correctOptionId": "option.a",
-      "rationale": "När celler skadas möts enzym, fenoliska ämnen och syre. Det kan förklara färgskillnaden utan uppvärmning.",
+      "rationale": "När äpplets celler skadas möts enzym, fenoliska ämnen och syre. Det kan förklara färgförändringen utan uppvärmning.",
       "sourceIds": [
         "source.enzymatic-browning"
       ],
@@ -9216,11 +9216,11 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.enzymatic"
+      "assetId": "asset.enzymatic-photo"
     },
     {
       "questionId": "question.tofu-05",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.tofu",
       "variantKind": "visual-identification",
       "prompt": "Bilden visar en sojabaserad råvara med jämnt snitt och utan synliga hela bönor. Vilken produkt stämmer bäst?",
@@ -9251,11 +9251,11 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.tofu"
+      "assetId": "asset.tofu-photo"
     },
     {
       "questionId": "question.tempeh-05",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.tempeh",
       "variantKind": "visual-identification",
       "prompt": "Den här råvaran är en sojabaserad kaka. Vilken produkt förklarar bäst de synliga bönorna som binds samman av en ljus väv?",
@@ -9286,14 +9286,14 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.tempeh"
+      "assetId": "asset.tempeh-photo"
     },
     {
       "questionId": "question.polenta-05",
-      "revision": 1,
+      "revision": 2,
       "conceptId": "concept.polenta",
       "variantKind": "visual-identification",
-      "prompt": "De här bitarna har gjorts av kokta majsgryn. Vilken beredning illustreras bäst?",
+      "prompt": "Den här formen har gjorts av kokta majsgryn. Vilken beredning illustreras bäst av att den kan skäras i tjocka skivor?",
       "options": [
         {
           "optionId": "option.a",
@@ -9324,7 +9324,7 @@
       "safetyCritical": false,
       "reviewStatus": "approved",
       "reviewedOn": "2026-12-29",
-      "assetId": "asset.polenta"
+      "assetId": "asset.polenta-photo"
     }
   ],
   "sources": [
@@ -9955,292 +9955,308 @@
       "verifiedOn": "2026-12-28"
     },
     {
-      "assetId": "asset.chiffonade",
+      "assetId": "asset.chiffonade-photo",
       "revision": 1,
       "path": "assets/chiffonade.webp",
-      "sha256": "015bc0ede73f7a5da84b6a1d59d22da3fa15d947fb66a62cb0467fac69eea911",
+      "sha256": "69b9b009cddb3fdb6990d33b095b26961a43056e298df3e427e39e0f747e09c3",
       "mediaType": "image/webp",
-      "neutralAltText": "En hög gröna blad skurna i smala, böjda band.",
-      "postAnswerDescription": "Chiffonade: blad skurna till tunna band. Illustrationen föreställer basilika.",
-      "origin": "generated",
+      "neutralAltText": "Smala, böjda gröna bladband på en skärbräda av trä.",
+      "postAnswerDescription": "Chiffonade av basilika: bladet har skurits till smala band. Fotografiet visar formen, inte ett fast mått.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "attribution": "Foto: Cesdeva · BasilChiffonade.jpg · CC BY-SA 4.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BasilChiffonade.jpg"
     },
     {
-      "assetId": "asset.fennel",
+      "assetId": "asset.fennel-photo",
       "revision": 1,
       "path": "assets/fennel.webp",
-      "sha256": "851041d98375a1211b176ff59892d7a50ff5f8a2af44c6b57eadbeae9481382d",
+      "sha256": "22fec4cfb8fd18b17eb07ac54454f92d620c9d9bc1e7efb24c507b762dc76e9f",
       "mediaType": "image/webp",
-      "neutralAltText": "En ljus, rundad grönsak med överlappande skikt, gröna stjälkar och finflikiga blad.",
+      "neutralAltText": "Flera ljusa, rundade grönsaker med överlappande skikt, gröna stjälkar och finflikiga blad.",
       "postAnswerDescription": "Knölfänkål: de ljusa, svällda bladbaserna och de dillika bladen är tydliga kännetecken.",
-      "origin": "generated",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "public-domain",
+        "licenseOrPermission": "CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)",
+        "attribution": "Foto: Jeffery Martin · Stack of fennel.jpg · CC0 1.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stack_of_fennel.jpg"
     },
     {
-      "assetId": "asset.artichoke",
+      "assetId": "asset.artichoke-photo",
       "revision": 1,
       "path": "assets/artichoke.webp",
-      "sha256": "6ca88ee6ea7ca271f156f9f8993f3b3c4c20374b8f496420d2bb1d2df75e0ac2",
+      "sha256": "ecd9fd1f18d22761a74e658504fe3f324f83fb27441fc991cf66f63b6d6b3ef8",
       "mediaType": "image/webp",
-      "neutralAltText": "En halverad grönlila grönsak med överlappande skikt och en tjock ljus botten under ett borstliknande parti.",
+      "neutralAltText": "Längdsnitt av en grönlila grönsak med överlappande bladlika skikt, en tjock ljus botten och en borstliknande mitt.",
       "postAnswerDescription": "Kronärtskocka i längdsnitt: överlappande holkfjäll, en borstliknande central del och den köttiga blomkorgsbottnen.",
-      "origin": "generated",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "attribution": "Foto: Trizek · Artichaut en coupe.jpg · CC BY-SA 4.0 · Ändringar: Skalad till 4:3 med neutral marginal för att inte kapa motivet; WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artichaut_en_coupe.jpg"
     },
     {
-      "assetId": "asset.orecchiette",
+      "assetId": "asset.orecchiette-photo",
       "revision": 1,
       "path": "assets/orecchiette.webp",
-      "sha256": "4b6fd5ac1cd24420a1b5be9de49115949e43532f5628dc26caf2152d75a675f5",
+      "sha256": "57103fd6e80485733023b3fe2267f8d771ab6b32696a5914abf5ceb982af1f2f",
       "mediaType": "image/webp",
-      "neutralAltText": "Flera små ljusgula pastabitar som bildar grunda skålar med upphöjda kanter.",
-      "postAnswerDescription": "Orecchiette: de små skålade formerna påminner om öron. Illustrationen visar formen, inte specifik tillverkningsmetod eller exakt ytstruktur.",
-      "origin": "generated",
+      "neutralAltText": "Många ljusbeige, små, skålformade pastabitar ligger på en träbräda.",
+      "postAnswerDescription": "Orecchiette från Puglia: små skålformade pastabitar som påminner om öron. Fotografiet är taget vid den hantverksmässiga framställningen.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "attribution": "Foto: Giuseppe Nigro · Orecchiette su tavoliere in legno.jpg · CC BY-SA 4.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orecchiette_su_tavoliere_in_legno.jpg"
     },
     {
-      "assetId": "asset.lamination",
+      "assetId": "asset.lamination-photo",
       "revision": 1,
       "path": "assets/lamination.webp",
-      "sha256": "cafcc66f9a8785f3a2efcded161cf71a6c2ad45f6a9fe573754d7dce58ecf07f",
+      "sha256": "f0cb704a4bf5b51c49ba4526c0eaebfb556270ad1b12f4e8f1d613f455f4b8d7",
       "mediaType": "image/webp",
-      "neutralAltText": "Snittyta av ett gyllenbrunt bakverk; tunna böjda skikt och stora luftfickor är synliga.",
-      "postAnswerDescription": "Laminerad deg i ett croissantliknande bakverk: kavlade fett- och deglager bidrar till den flakiga strukturen.",
-      "origin": "generated",
+      "neutralAltText": "Ett gyllenbrunt bakverk delat på mitten; snittytan har många tunna, böjda skikt och luftfickor.",
+      "postAnswerDescription": "Croissant i genomskärning: de böjda skikten är typiska för jäst laminerad deg.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+        "attribution": "Foto: SKopp · Croissant, cross section.jpg · CC BY-SA 3.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Croissant,_cross_section.jpg"
     },
     {
-      "assetId": "asset.windowpane",
+      "assetId": "asset.windowpane-photo",
       "revision": 1,
       "path": "assets/windowpane.webp",
-      "sha256": "4a704f9cdc0baf48269edd53e5e5e1860e59f7525a1187706b4ab6d06569bf02",
+      "sha256": "76e3ace6886a32b3d8c72cddc3b90b50a0e2740862a0d3382fa560a60cde535b",
       "mediaType": "image/webp",
       "neutralAltText": "Två händer drar isär en bit töjbar deg till en tunn, delvis genomskinlig hinna.",
-      "postAnswerDescription": "Fönstertest: en tunn hinna utan brott visar ofta ett väl utvecklat, töjbart glutennätverk i vetedeg.",
-      "origin": "generated",
+      "postAnswerDescription": "Fönstertest: en tunn hinna utan brott används för att bedöma glutennätverkets töjbarhet i vetedeg.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "attribution": "Foto: Klaklaklak · Windowpane test of bread dough.tiff · CC BY-SA 4.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windowpane_test_of_bread_dough.tiff"
     },
     {
-      "assetId": "asset.daikon",
+      "assetId": "asset.daikon-photo",
       "revision": 1,
       "path": "assets/daikon.webp",
-      "sha256": "3c25a4d90be3960947d207e121ca6379561c4a58affe5eb1426160c708af5929",
+      "sha256": "18c6295dadaba339d72000ecbdfccbfdf6b0799a5eef035876869d1962edaab9",
       "mediaType": "image/webp",
-      "neutralAltText": "En lång slät vit rot med grönt bladfäste och två ljusa runda tvärsnitt.",
-      "postAnswerDescription": "Daikon: en vanlig lång vit typ av rättika, med fast ljus rot. Andra sorter kan ha andra former och färger.",
-      "origin": "generated",
+      "neutralAltText": "Flera långa, släta vita rötter med avskurna gröna bladstjälkar.",
+      "postAnswerDescription": "Daikon: en vanlig lång vit typ av rättika. Rättikasorter kan ha andra former och färger.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "attribution": "Foto: Susan Slater · 7 - IMG 20171106 163552.jpg · CC BY-SA 4.0 · Ändringar: Skalad till 4:3 med neutral marginal för att inte kapa motivet; WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:7_-_IMG_20171106_163552.jpg"
     },
     {
-      "assetId": "asset.risotto",
+      "assetId": "asset.risotto-photo",
       "revision": 1,
       "path": "assets/risotto.webp",
-      "sha256": "f163ecd4254deb96bfb024de0e7d328bca96506c5f5d5e3bc49372b36890d095",
+      "sha256": "c2aa465946322a6316e2ecfb744bb7206254ccdf4cba4d20aa02f6a6bb7a030d",
       "mediaType": "image/webp",
-      "neutralAltText": "Ett ljusgult ris på en vit tallrik; kornen syns i en mjuk, blank sammanhängande massa.",
-      "postAnswerDescription": "Exempel på en krämig risottotextur med urskiljbara riskorn. Kornens faktiska tuggmotstånd kan inte bedömas från bilden.",
-      "origin": "generated",
+      "neutralAltText": "Gyllengult ris på en vit tallrik; urskiljbara riskorn i en blank, mjuk sammanhängande massa.",
+      "postAnswerDescription": "Risotto alla milanese: ett exempel på krämig risottotextur. Kornens faktiska tuggmotstånd kan inte bedömas från bilden.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+        "attribution": "Foto: grobery from Milano, Italy · Sun-rice (11027684905).jpg · CC BY 2.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun-rice_(11027684905).jpg"
     },
     {
-      "assetId": "asset.paysanne",
+      "assetId": "asset.paysanne-photo",
       "revision": 1,
       "path": "assets/paysanne.webp",
-      "sha256": "3bc8025c9bd6bd4f270b276ae0d53329e1840c6cd5d99d6f7846afa1b2e25eaa",
+      "sha256": "d4443d767859449bd77398dcc897a75fd7942a53bd2ac7f11e528dc3956dea1a",
       "mediaType": "image/webp",
-      "neutralAltText": "Tunna runda orange morotsskivor av varierande diameter.",
-      "postAnswerDescription": "Tunna flata rundlar är ett exempel på lantlig paysanne-skärning efter morotens naturliga kontur. Rundlar kallas även rondelles i fransk knivterminologi.",
-      "origin": "generated",
+      "neutralAltText": "En skål med tunna, flata orange morotsskivor med varierande konturer.",
+      "postAnswerDescription": "Tunna flata skivor kan ingå i paysanne-skärning efter grönsakens naturliga kontur. De runda skivorna kallas även rondelles; fotografiet visar inte något exakt standardmått.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "public-domain",
+        "licenseOrPermission": "CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)",
+        "attribution": "Foto: W.carter · Preparing and slicing carrots.jpg · CC0 1.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preparing_and_slicing_carrots.jpg"
     },
     {
-      "assetId": "asset.deglazing",
+      "assetId": "asset.deglazing-photo",
       "revision": 1,
       "path": "assets/deglazing.webp",
-      "sha256": "306644fca76796e8f7f9e9da0b9b2ccb4fde3b8adf43372a21db82462da5ae79",
+      "sha256": "1094815d8272c5cc22e72a54462a25b87c9b0a6b8b257ea6d8afe09a8e8cd2a8",
       "mediaType": "image/webp",
-      "neutralAltText": "En stålpannas botten har små ljus- och mörkbruna tillagade avlagringar.",
-      "postAnswerDescription": "Brynta, fastsittande rester efter exempelvis sautering kan lösas loss med vätska vid deglasering. Bilden visar pannan före vätsketillsats.",
-      "origin": "generated",
+      "neutralAltText": "Vätska hälls från ett mått i en stekpanna med brunaktiga tillagningsrester.",
+      "postAnswerDescription": "Deglasering: vätska tillsätts för att lösa loss brynta pannrester. Fotografiet visar det pågående momentet.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/)",
+        "attribution": "Foto: techfun · Deglaze-01.jpg · CC BY-SA 2.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deglaze-01.jpg"
     },
     {
-      "assetId": "asset.vinaigrette",
+      "assetId": "asset.vinaigrette-photo",
       "revision": 1,
       "path": "assets/vinaigrette.webp",
-      "sha256": "8f8e90d8f94bf1c94f168f89e7f6edc62273b90b70a47066a7b98a08e78b2f62",
+      "sha256": "468032937e016864c5e8e2c0208044d6f486e42bbaea2188fb5d7d109af76d04",
       "mediaType": "image/webp",
-      "neutralAltText": "En glasburk med ett gyllengult övre skikt och ett ljusbrunt undre skikt, åtskilda av en tydlig gräns.",
-      "postAnswerDescription": "En enkel olje- och vinägerdressing har separerat i två faser. Omblandning kan återställa en temporär emulsion.",
-      "origin": "generated",
+      "neutralAltText": "Gyllene vätska hälls från en flaska i en metallskål med visp och andra ingredienser.",
+      "postAnswerDescription": "Vinaigrette under tillredning: olja tillsätts till vinäger och senap före fullständig sammanblandning.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+        "attribution": "Foto: jeffreyw · Making vinaigrette.jpg · CC BY 2.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Making_vinaigrette.jpg"
     },
     {
-      "assetId": "asset.brown-butter",
+      "assetId": "asset.brown-butter-photo",
       "revision": 1,
       "path": "assets/brown-butter.webp",
-      "sha256": "9f8552576a9634e5019368fd19b02a7d40a42348e62842c79d18a7dfe9b6ba8e",
+      "sha256": "b614352441b0655ac358926a8914245787c9ba7777c275b168f42f0558742bbb",
       "mediaType": "image/webp",
-      "neutralAltText": "En skål med gyllene vätska och många små mörkbruna partiklar.",
-      "postAnswerDescription": "Beurre noisette: uppvärmt smör med gyllene fett och brynta mjölkbeståndsdelar. Färg på en bild är endast illustrativ.",
-      "origin": "generated",
+      "neutralAltText": "En liten behållare med gyllene vätska omgiven av mörkbruna smuliga partiklar på en tallrik.",
+      "postAnswerDescription": "Beurre noisette: fotografen har separerat brynta mjölkpartiklar från smörfettet så att båda komponenterna kan urskiljas.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+        "attribution": "Foto: H. Alexander Talbot (Ideas in Food) · BrownButter (8302508170).jpg · CC BY 2.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BrownButter_(8302508170).jpg"
     },
     {
-      "assetId": "asset.enzymatic",
+      "assetId": "asset.enzymatic-photo",
       "revision": 1,
       "path": "assets/enzymatic.webp",
-      "sha256": "a46e17977c4c71acd031a278a95677556b5232ef0e9ac9d2555932c1be84dcb1",
+      "sha256": "04e338d04ebb3db2e0faa1fe2ac19c05fefcbdb80b37780f268cf8ef6312537a",
       "mediaType": "image/webp",
-      "neutralAltText": "Två halverade råa röda äpplen; ett har ljust fruktkött, ett jämnt brunaktigt fruktkött på snittytan.",
-      "postAnswerDescription": "Illustration av brunfärgning på en exponerad snittyta. I rått äpple kan syre och polyfenoloxidas bidra till reaktionen.",
-      "origin": "generated",
+      "neutralAltText": "Två fotografiska bilder sida vid sida av samma skurna äpple; snittytan är mörkare och mer gulbrun i den högra bilden.",
+      "postAnswerDescription": "Fotografisk tidsserie av ett Fujiäpple i rumsluft: två bildrutor, i början och nära slutet av serien. Enzymatisk brunfärgning kan förklara färgförändringen.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "attribution": "Foto: Vassia Atanassova - Spiritia · Browning Fuji apple - 32 minutes in 16 seconds.webm · CC BY-SA 4.0 · Ändringar: Två bildrutor (0 respektive 15 s i den 16 s långa fotografiska tidsserien), beskurna och monterade sida vid sida med neutral marginal; WebP. Färgerna har inte ändrats."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Browning_Fuji_apple_-_32_minutes_in_16_seconds.webm"
     },
     {
-      "assetId": "asset.tofu",
+      "assetId": "asset.tofu-photo",
       "revision": 1,
       "path": "assets/tofu.webp",
-      "sha256": "1039d5cccf2828bb605801d4e17360dc1d03ecac639c2bc4789be782d010d09f",
+      "sha256": "982e05421a8d083af9f2eb7a3cca467c0a848313023f842e5f15a88891b59c24",
       "mediaType": "image/webp",
-      "neutralAltText": "Ett benvitt block och en skiva med jämn, finporig struktur utan tydliga hela bönor.",
-      "postAnswerDescription": "Fast tofu: koagulerad sojamjölksmassa med relativt homogen struktur. Fotolik illustration; inte en metod att identifiera allergener.",
-      "origin": "generated",
+      "neutralAltText": "Ett ljust rektangulärt block med jämn, finporig struktur på en tallrik.",
+      "postAnswerDescription": "Fast tofu: koagulerad sojamjölksmassa med relativt homogen struktur. Fotografiet visar blancherad tofu, inte ett allergenprov.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "attribution": "Foto: 진성다이어리 · Blanched tofu.jpg · CC BY 4.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blanched_tofu.jpg"
     },
     {
-      "assetId": "asset.tempeh",
+      "assetId": "asset.tempeh-photo",
       "revision": 1,
       "path": "assets/tempeh.webp",
-      "sha256": "647431581fe87b202e9ecba862484bdb4fe06143568538d5938c47a1e3caa47b",
+      "sha256": "4a2ca439b8bcdc6d7b45c2465e8d692444691b9c71d4aed2f81ca8797a9697c1",
       "mediaType": "image/webp",
-      "neutralAltText": "En ljus sammanhållen kaka med många synliga beige bönbitar i en vit väv, samt två skivor.",
-      "postAnswerDescription": "Traditionell sojatempeh: synliga bönor sammanbundna av svampmycel. Detta är inte ett säkerhets- eller färskhetsprov.",
-      "origin": "generated",
+      "neutralAltText": "En ljus sammanhållen kaka med många synliga beige bönbitar i en vit väv.",
+      "postAnswerDescription": "Sojatempeh: synliga bönor sammanbundna av svampmycel. Fotografiet är inte ett livsmedelssäkerhets- eller färskhetsprov.",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+        "attribution": "Foto: Christian Franke · Tempeh raw.jpg · CC BY-SA 3.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tempeh_raw.jpg"
     },
     {
-      "assetId": "asset.polenta",
+      "assetId": "asset.polenta-photo",
       "revision": 1,
       "path": "assets/polenta.webp",
-      "sha256": "23839fc03461ffbdc91a49306ab2071b49dc0c66f225ebd041fb010b9afa2a71",
+      "sha256": "b4dde3408a37e3e5f623fcd4e54c53e2076c29d04f410e8c3a05d7e0311d14e0",
       "mediaType": "image/webp",
-      "neutralAltText": "Tre gula rektangulära bitar med slät, sammanhållen finkornig snittyta på en tallrik.",
+      "neutralAltText": "En fast gul form på en skärbräda, delad så att en tjock skiva och den sammanhållna snittytan syns.",
       "postAnswerDescription": "Fast polenta: ett exempel på hur kokta majsgryn kan stelna och skäras till bitar efter avsvalning.",
-      "origin": "generated",
+      "origin": "third-party",
       "rights": {
         "status": "cleared",
-        "basis": "owned",
-        "licenseOrPermission": "AI-genererad originalbild beställd för projektet; inga externa bildreferenser eller källbilder. Ingen generell återanvändningslicens beslutad.",
-        "attribution": "L'Institut des Hautes Études de la Patate (AI-genererad undervisningsillustration)"
+        "basis": "licensed",
+        "licenseOrPermission": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+        "attribution": "Foto: Dorothy61n1 · Polenta.jpg · CC BY-SA 3.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
       },
       "verificationStatus": "approved",
-      "verifiedOn": "2026-12-29"
+      "verifiedOn": "2026-12-29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polenta.jpg"
     }
   ],
   "retiredIds": {

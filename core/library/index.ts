@@ -1,5 +1,6 @@
 import { validateContentPack } from "../content/validator.ts";
 import type { AssetReader, ContentPack } from "../content/types.ts";
+import { imageCredit, type ImageCredit } from "../content/image-credits.ts";
 import { StudyError } from "../study/types.ts";
 
 export type LibraryTopic = Readonly<{ id: string; title: string; count: number }>;
@@ -7,7 +8,7 @@ export type LibraryTerm = Readonly<{ text: string; language: string }>;
 export type LibrarySource = Readonly<{
   id: string; title: string; publisher: string; editionOrDate: string; section: string; url?: string;
 }>;
-export type LibraryImage = Readonly<{ id: string; path: string; alt: string; caption: string; attribution: string }>;
+export type LibraryImage = Readonly<{ id: string; path: string; alt: string; caption: string; attribution: string; credit: ImageCredit }>;
 export type LibraryLink = Readonly<{ id: string; title: string }>;
 export type LibraryEntry = Readonly<{
   id: string; title: string; aliases: readonly string[]; terms: readonly LibraryTerm[];
@@ -63,7 +64,7 @@ function buildLibrary(pack: ContentPack) {
       })),
       images: frozen(concept.assetIds.map(id => {
         const a = assets.get(id)!;
-        return Object.freeze({id, path:a.path, alt:a.neutralAltText, caption:a.postAnswerDescription, attribution:a.rights.attribution});
+        return Object.freeze({id, path:a.path, alt:a.neutralAltText, caption:a.postAnswerDescription, attribution:a.rights.attribution,credit:imageCredit(a)});
       })),
     });
   }).sort(compareEntries));

@@ -1,3 +1,4 @@
+import { PictureCredit } from "./image-credit.tsx";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { KNOWLEDGE_CHECK_SETTINGS } from "../core/study/session.ts";
@@ -204,7 +205,7 @@ function FeedbackScreen({ plan, result, busy, onNext }: { plan: QuestionPlan; re
   useEffect(() => { heading.current?.focus(); }, []);
   return <section className="panel question-panel">
     <h2 className="question-title">{p.prompt}</h2>
-    {image && <figure className="question-image"><img src={image.url} alt={image.alt}/>{image.description && <figcaption>{image.description}</figcaption>}</figure>}
+    {image && <figure className="question-image"><img src={image.url} alt={image.alt}/><figcaption><span>{image.description}</span><PictureCredit credit={image.credit}/></figcaption></figure>}
     <QuestionOptions presentation={p} selected={result.event.selectedOptionId} disabled onSelect={() => {}} feedback={result}/>
     <div className={`feedback ${result.event.correct ? "correct" : "incorrect"}`} role="status">
       <h3 ref={heading} tabIndex={-1}>{result.event.correct ? "Rätt svar." : "Inte riktigt."}</h3>

@@ -8,7 +8,9 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
-Etapp 5A: [första större innehållsexpansionen](docs/VALIDATION-STAGE-5A.md) färdig på redaktionell pilotnivå och tekniskt validerad som separat 0.2.0-kandidat: 52 koncept, 218 frågor, 49 källor och 18 illustrationer. 156 nya frågor, 32 nya koncept, 16 nya AI-genererade undervisningsillustrationer. Samtliga pilotposter oförändrade; aktiva Androidbanken är fortsatt 0.1.1. Ingen ny APK innan en uttrycklig 0.1.1 → 0.2.0 scopeövergång har genomgått enhetsprov. En fristående offlineförhandsvisning kan byggas med `node scripts/build-bank-preview.mjs output.html`.
+Etapp 5A.1: [fotografisk bildbank och permanent bildpolicy](docs/VALIDATION-STAGE-5A1.md) – samtliga 16 AI-bilder ersatta med licensierade fotografiska motiv. 52 koncept, 218 frågor, 49 faktakällor och 18 bilder (16 fotografiska och två oförändrade knivdiagram); komplett bildproveniens, bildkrediter och ändringsnotis. Aktiv Androidbank 0.1.1 oförändrad; 5B krävs före nytt innehållsscope eller APK.
+
+Etapp 5A (historisk första kandidat): [första större innehållsexpansionen](docs/VALIDATION-STAGE-5A.md) färdig på redaktionell pilotnivå och tekniskt validerad som separat 0.2.0-kandidat: 52 koncept, 218 frågor, 49 källor och 18 illustrationer. 156 nya frågor, 32 nya koncept, 16 nya AI-genererade undervisningsillustrationer. Samtliga pilotposter oförändrade; aktiva Androidbanken är fortsatt 0.1.1. Ingen ny APK innan en uttrycklig 0.1.1 → 0.2.0 scopeövergång har genomgått enhetsprov. En fristående offlineförhandsvisning kan byggas med `node scripts/build-bank-preview.mjs output.html`.
 
 Etapp 4C: [automatiserad verifiering godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52478369673), privat 0.2.0-alpha.1 levererad. 140 kärn-, 23 browsertester, 11/11 native; samma 72 historiska events bevarade genom riktig uppgradering, 73 efter nytt svar, 74 efter non-debug release och omstart offline. Systemtillbaka, fokus, större skärmar, textskala och bekräftat passavslut; oförändrad pilot och studiehistorik. [4C-verifiering](docs/VALIDATION-STAGE-4C.md). Fysisk 4C- och TalkBack-acceptans kvarstår.
 
@@ -42,6 +44,7 @@ Etapp 3D: [automatiserad uppgraderings- och releasegrind godkänd](https://githu
 - [Verifiering av etapp 4B](docs/VALIDATION-STAGE-4B.md)
 - [Verifiering av etapp 4C](docs/VALIDATION-STAGE-4C.md)
 - [Kunskapsbank och verifiering av etapp 5A](docs/VALIDATION-STAGE-5A.md)
+- [Fotografisk bildbank och bildpolicy 5A.1](docs/VALIDATION-STAGE-5A1.md)
 - [Redaktionell kvalitetsgrind 3C](docs/PILOT-EDITORIAL-AUDIT-3C.md)
 - [Enhetsacceptans](docs/ANDROID-ACCEPTANCE.md)
 - [Reproducerbara syntetiska simuleringsresultat](docs/simulation/README.md)

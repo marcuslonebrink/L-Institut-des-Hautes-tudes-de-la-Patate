@@ -1,6 +1,6 @@
 # Projektfärdplan
 
-L'Institut des Hautes Études de la Patate · revision 1.0 · 2026-12-29
+L'Institut des Hautes Études de la Patate · revision 1.1 · 2026-12-29
 
 Målet är en seriös utbildning i praktisk gastronomi och matkultur, med en återhållsamt humoristisk akademiidentitet. Android först, webb på sikt. Appen och innehållet är på svenska med gastronomiska originaltermer.
 
@@ -44,6 +44,7 @@ Testaren har rapporterat att den privata 3D-test-APK:n fungerar bra på fysisk t
 ## Etapp 5: Kunskapsbanken
 
 - **5A – Första större innehållsexpansionen (redaktionell pilot- och lokal verifieringsnivå):** additiv 0.2.0-kandidat med 52 koncept, 218 frågor, 49 källor, 18 illustrationer. 32 nya koncept, över 150 nya frågor, 16 nya originalgenererade fotolika undervisningsbilder och ny Bageri/konditori-kategori; varje gammalt koncept får ny frågevariant. Samtliga pilotposter exakt oförändrade. [Verifiering](VALIDATION-STAGE-5A.md). Fristående offlineförhandsvisning; ingen ny APK eller aktivering av nytt scope.
+- **5A.1 – Fotografisk bildbank och permanent bildpolicy (genomfört på kandidatnivå):** 16 AI-bilder ersatta med 15 CC-fotografier och en CC-fotografisk tvåbildsjämförelse. Frångår AI-bilder för sakillustrationer. Alla licenser individuellt dokumenterade, bildkrediter efter svar och i bibliotek, 218 frågor kvar och oförändrad pilot. [Verifiering](VALIDATION-STAGE-5A1.md).
 - **5B – Bevarad historik och innehållsaktivering (nästa):** atomär, explicit scopeövergång från 0.1.1 till 0.2.0; oförändrade historiska events, försvarbar återspelning, rollback och verklig Androiduppdatering. Först efter automatiserad grind tillåts privat APK med den större banken.
 - **5C och senare – Innehållspaket:** fortsätt med råvaror, matens kemi, ägg, spannmål, baljväxter, fler såser/bakprinciper, regional matkultur och visuell problemlösning. Säkerhetskritiska ämnen får separat officiell källgranskning och säkerhetsmetadata. Varje snapshot genomgår samma oförändrade-ID-/bild-/editorsgrind.
 

@@ -118,7 +118,8 @@ button { min-width: 0; max-width: 100%; }
 .entry-section h2 { font-size: 1.35rem; }
 .library-image { border: 1px solid #c9c7b5; background: #fff9ed; border-radius: .65rem; padding: .7rem; margin: 1.1rem 0 0; }
 .library-image img { display: block; width: 100%; height: auto; max-height: 18rem; object-fit: contain; }
-.image-credit { display: block; font-size: .72rem; color: #52665a; margin-top: .35rem; }
+.image-credit { display: block; font-size: .72rem; color: #52665a; margin-top: .35rem; overflow-wrap: anywhere; }
+.image-credit a { color: #235842; text-decoration: underline; }
 .term-list { margin: .5rem 0 0; }
 .term-list div { flex-wrap: wrap; gap: .3rem .85rem; }
 .term-list dt, .term-list dd { min-width: 0; max-width: 100%; }

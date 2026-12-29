@@ -1,5 +1,7 @@
 # Etapp 5A – första större kunskapsbanken
 
+> Historisk rapport från det första interna kandidatutkastet. Bilderna ersattes före aktivering i [5A.1](VALIDATION-STAGE-5A1.md); rapportens AI-bilder och bildtexter beskriver det äldre Git-snapshotet, inte dagens kandidat.
+
 2026-12-29 · Content snapshot 0.2.0 (inte appversion). Det här är den första avgränsade innehållsexpansionen. Det befintliga Androidpaketet använder fortfarande pilotbanken 0.1.1. Kandidaten ligger i [content/candidates/gastronomy-core-0.2.0](../content/candidates/gastronomy-core-0.2.0/pack.json). Ingen privat historik eller nyckel ingår. Ingen offentlig eller privat uppgraderings-APK med den nya banken i 5A.
 
 ## Kvantitativt resultat

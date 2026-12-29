@@ -1,3 +1,4 @@
+import { imageCredit } from "../core/content/image-credits.ts";
 /** Build a self-contained, read-only demonstration of the expansion candidate.
  * This is NOT a study runtime, migration, or a release APK. It neither reads
  * nor writes Android history. No network resources are required. */
@@ -13,7 +14,7 @@ if(!checked.ok || checked.diagnostics.length)throw Error("Invalid expansion cand
 const output=process.argv[2];if(!output)throw Error("Usage: node scripts/build-bank-preview.mjs output.html");
 const originalIds=old.questions.map(q=>q.questionId);
 const pictureData=Object.fromEntries(await Promise.all(pack.assets.map(async a=>[a.assetId,`data:${a.mediaType};base64,${(await readAsset(a.path)).toString("base64")}`])));
-const data=JSON.stringify({pack,originalIds,pictureData}).replaceAll("<","\\u003c").replaceAll("\u2028","\\u2028").replaceAll("\u2029","\\u2029");
+const data=JSON.stringify({pack,originalIds,pictureData,pictureCredits:Object.fromEntries(pack.assets.map(a=>[a.assetId,imageCredit(a)]))}).replaceAll("<","\\u003c").replaceAll("\u2028","\\u2028").replaceAll("\u2029","\\u2029");
 const css=await readFile(new URL("../app/style.css",import.meta.url),"utf8");
 const html=`<!DOCTYPE html>
 <html lang="sv"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,7 +44,7 @@ main{width:min(100%,48rem);padding-top:1.75rem}
 </style></head>
 <body><main>
 <header class="identity"><span class="seal" aria-hidden="true">P</span><span class="brand" lang="fr">L'Institut des Hautes Études<span>de la Patate</span></span></header>
-<section class="preview-head"><div class="eyebrow">UTÖKAD KUNSKAPSBANK · 0.2.0</div><h1>Välkommen till läsesalen.</h1><p class="intro">52 begrepp · 218 frågor · 18 illustrationer</p><p class="intro">Prova materialet. Den här fristående förhandsvisningen sparar inte dina svar och påverkar inte Androidappen.</p></section>
+<section class="preview-head"><div class="eyebrow">FOTOGRAFISK KUNSKAPSBANK · 0.2.0</div><h1>Välkommen till läsesalen.</h1><p class="intro">52 begrepp · 218 frågor · 16 fotografiska bilder och 2 diagram</p><p class="intro">Prova materialet. Den här fristående förhandsvisningen sparar inte dina svar och påverkar inte Androidappen.</p></section>
 <nav class="tabs" aria-label="Välj vy"><button id="quiz-tab" aria-pressed="true">Examination</button><button id="library-tab" aria-pressed="false">Bibliotek</button></nav>
 <section id="quiz-view">
 <div class="panel controls">
@@ -68,13 +69,14 @@ main{width:min(100%,48rem);padding-top:1.75rem}
 </main><script id="bank-data" type="application/json">${data}</script>
 <script>
 "use strict";
-const {pack,originalIds,pictureData}=JSON.parse(document.getElementById("bank-data").textContent), originals=new Set(originalIds);
+const {pack,originalIds,pictureData,pictureCredits}=JSON.parse(document.getElementById("bank-data").textContent), originals=new Set(originalIds);
 const el=id=>document.getElementById(id);
 const concepts=new Map(pack.concepts.map(c=>[c.conceptId,c]));
 const topics=new Map(pack.topics.map(t=>[t.topicId,t]));
 const assets=new Map(pack.assets.map(a=>[a.assetId,a]));
 const sources=new Map(pack.sources.map(s=>[s.sourceId,s]));
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function credit(id){const c=pictureCredits[id],s=node("span",c.attribution,"image-credit");for(const [url,label] of [[c.sourceUrl,"Originalbild"],[c.licenseUrl,c.licenseLabel]]){if(!url)continue;const a=node("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";s.append(document.createTextNode(" · "),a)}return s}
 function shuffle(arr){const list=arr.slice();for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list}
 function sourceList(target,ids){target.replaceChildren();for(const id of ids){const s=sources.get(id),item=node("li"),link=node("a",s.title);link.href=s.url;link.target="_blank";link.rel="noopener noreferrer";item.append(link,node("small",s.publisher+" · "+s.section));target.append(item)}}
 function tab(view){const active=view==="quiz";el("quiz-tab").setAttribute("aria-pressed",String(active));el("library-tab").setAttribute("aria-pressed",String(!active));el("quiz-view").hidden=!active;el("library-view").hidden=active}
@@ -87,13 +89,13 @@ function showNext(focus=true){scoreboard();el("question-card").hidden=!pool.leng
 const list=el("option-list");list.replaceChildren();for(const o of shuffle(current.options)){const lab=node("label",undefined,"option"),input=node("input"),txt=node("span",o.text,"option-text");input.type="radio";input.name="answer";input.value=o.optionId;input.addEventListener("change",()=>{for(const l of list.children)l.classList.toggle("selected",l.querySelector("input").checked);el("submit").disabled=false});lab.append(input,txt);list.append(lab)}if(focus)el("question-prompt").focus({preventScroll:false})}
 for(const id of ["scope","topic","pictures-only"])el(id).addEventListener("change",()=>resetPool());
 el("answer-form").onsubmit=e=>{e.preventDefault();if(!current||submitted)return;const chosen=el("option-list").querySelector("input:checked");if(!chosen)return;submitted=true;answered++;const good=chosen.value===current.correctOptionId;if(good)correct++;scoreboard();el("options").disabled=true;for(const label of el("option-list").children){const input=label.querySelector("input");if(input.value===current.correctOptionId){label.classList.add("right");label.querySelector(".option-text").append(node("span","Rätt svar","option-state"))}else if(input.checked){label.classList.add("wrong");label.querySelector(".option-text").append(node("span","Ditt svar","option-state"))}}
-el("submit").hidden=true;el("skip").hidden=true;el("feedback-heading").textContent=good?"Rätt svar.":"Inte riktigt.";el("feedback").classList.toggle("incorrect",!good);el("rationale").textContent=current.rationale;el("concept-explanation").textContent=concepts.get(current.conceptId).title+" · "+concepts.get(current.conceptId).explanation;sourceList(el("question-sources"),current.sourceIds);if(current.assetId){el("caption").textContent=assets.get(current.assetId).postAnswerDescription;el("caption").hidden=false}el("feedback").hidden=false;el("feedback-heading").focus()};
+el("submit").hidden=true;el("skip").hidden=true;el("feedback-heading").textContent=good?"Rätt svar.":"Inte riktigt.";el("feedback").classList.toggle("incorrect",!good);el("rationale").textContent=current.rationale;el("concept-explanation").textContent=concepts.get(current.conceptId).title+" · "+concepts.get(current.conceptId).explanation;sourceList(el("question-sources"),current.sourceIds);if(current.assetId){el("caption").textContent=assets.get(current.assetId).postAnswerDescription;el("caption").append(credit(current.assetId));el("caption").hidden=false}el("feedback").hidden=false;el("feedback-heading").focus()};
 el("next").onclick=()=>showNext();el("skip").onclick=()=>showNext();
 const norm=s=>s.normalize("NFD").replace(/\\p{M}/gu,"").toLocaleLowerCase("sv-SE").replace(/[^\\p{L}\\p{N}]+/gu," ").trim();
 const sort=new Intl.Collator("sv-SE",{sensitivity:"base"});let lastFocus=null;
 function browse(){const filter=el("library-topic").value,terms=norm(el("query").value).split(" ").filter(Boolean);
 const results=pack.concepts.filter(c=>(!filter||c.topicIds.includes(filter))&&terms.every(t=>norm([c.title,...c.aliases,...c.originalTerms.map(o=>o.text),...c.topicIds.map(id=>topics.get(id).title)].join(" ")).includes(t))).sort((a,b)=>sort.compare(a.title,b.title));el("library-count").textContent=results.length+" begrepp";const ul=el("concept-list");ul.replaceChildren();for(const c of results){const li=node("li"),b=node("button",undefined,"concept-card"),info=node("span",undefined,"concept-info");info.append(node("span",c.title,"concept-name"));if(c.originalTerms.length)info.append(node("span",c.originalTerms.map(t=>t.text).join(" · "),"concept-terms"));info.append(node("span",c.topicIds.map(id=>topics.get(id).title).join(", "),"concept-topic"));b.append(info,node("span","›","concept-arrow"));b.addEventListener("click",()=>{lastFocus=b;detail(c.conceptId)});li.append(b);ul.append(li)}if(!results.length)ul.append(node("li","Inga begrepp med dessa filter. Ändra sökningen.","empty"))}
-function detail(id){const c=concepts.get(id);if(!c)return;el("library-browse").hidden=true;el("library-detail").hidden=false;el("concept-topic").textContent=c.topicIds.map(x=>topics.get(x).title).join(", ");el("concept-heading").textContent=c.title;el("concept-terms").textContent=c.originalTerms.map(t=>t.text).join(" · ");el("concept-text").textContent=c.explanation;el("concept-objective").textContent=c.learningObjective;const figs=el("library-pictures");figs.replaceChildren();for(const id of c.assetIds){const a=assets.get(id),f=node("figure",undefined,"library-image"),img=node("img");img.src=pictureData[id];img.alt=a.neutralAltText;f.append(img,node("figcaption",a.postAnswerDescription));figs.append(f)}const req=el("requires");req.replaceChildren();for(const id of c.prerequisiteIds){const li=node("li"),b=node("button",concepts.get(id).title,"secondary");b.onclick=()=>detail(id);li.append(b);req.append(li)}el("prerequisites").hidden=!c.prerequisiteIds.length;sourceList(el("concept-sources"),c.sourceIds);el("concept-heading").focus()}
+function detail(id){const c=concepts.get(id);if(!c)return;el("library-browse").hidden=true;el("library-detail").hidden=false;el("concept-topic").textContent=c.topicIds.map(x=>topics.get(x).title).join(", ");el("concept-heading").textContent=c.title;el("concept-terms").textContent=c.originalTerms.map(t=>t.text).join(" · ");el("concept-text").textContent=c.explanation;el("concept-objective").textContent=c.learningObjective;const figs=el("library-pictures");figs.replaceChildren();for(const id of c.assetIds){const a=assets.get(id),f=node("figure",undefined,"library-image"),img=node("img");img.src=pictureData[id];img.alt=a.neutralAltText;const caption=node("figcaption",a.postAnswerDescription);caption.append(credit(id));f.append(img,caption);figs.append(f)}const req=el("requires");req.replaceChildren();for(const id of c.prerequisiteIds){const li=node("li"),b=node("button",concepts.get(id).title,"secondary");b.onclick=()=>detail(id);li.append(b);req.append(li)}el("prerequisites").hidden=!c.prerequisiteIds.length;sourceList(el("concept-sources"),c.sourceIds);el("concept-heading").focus()}
 el("library-back").onclick=()=>{el("library-detail").hidden=true;el("library-browse").hidden=false;lastFocus?.focus()};
 el("query").addEventListener("input",browse);el("library-topic").addEventListener("change",browse);
 browse();resetPool(true);

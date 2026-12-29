@@ -1,0 +1,554 @@
+{
+  "notice": "Licenserna gäller enskilda bildfiler och deras bearbetningar; ingen generell licens för källkod eller övrig kunskapsbank beslutad. Inga användardata.",
+  "images": [
+    {
+      "assetId": "asset.chiffonade-photo",
+      "path": "assets/chiffonade.webp",
+      "sha256": "69b9b009cddb3fdb6990d33b095b26961a43056e298df3e427e39e0f747e09c3",
+      "sourceTitle": "BasilChiffonade.jpg",
+      "creator": "Cesdeva",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:BasilChiffonade.jpg",
+      "sourcePageId": 75875413,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/BasilChiffonade.jpg",
+      "originalFileSha1": "63b01bc3797654fb9c7e71d4e8097b146be2c2b3",
+      "originalMediaTimestamp": "2019-01-15T20:16:28Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/BasilChiffonade.jpg/1280px-BasilChiffonade.jpg",
+      "downloadedSha256": "97da2c34c4877917d01b75db9ade2fd78bfd1ff542601590b485189a2e17b0d7",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptedImageLicense": "CC BY-SA 4.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          77,
+          77,
+          1165,
+          893
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: Cesdeva · BasilChiffonade.jpg · CC BY-SA 4.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.fennel-photo",
+      "path": "assets/fennel.webp",
+      "sha256": "22fec4cfb8fd18b17eb07ac54454f92d620c9d9bc1e7efb24c507b762dc76e9f",
+      "sourceTitle": "Stack of fennel.jpg",
+      "creator": "Jeffery Martin",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Stack_of_fennel.jpg",
+      "sourcePageId": 61811826,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Stack_of_fennel.jpg",
+      "originalFileSha1": "52a5d44710fc190223d3a792c1743ba8d4823b67",
+      "originalMediaTimestamp": "2017-08-20T14:29:42Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Stack_of_fennel.jpg/1280px-Stack_of_fennel.jpg",
+      "downloadedSha256": "494e8743d8dae49ed987699393d6cf6f39c5e8c1ecbfb51bb88ec1676bbeda1c",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "adaptedImageLicense": "CC0 1.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          0,
+          0,
+          1280,
+          960
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: Jeffery Martin · Stack of fennel.jpg · CC0 1.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.artichoke-photo",
+      "path": "assets/artichoke.webp",
+      "sha256": "ecd9fd1f18d22761a74e658504fe3f324f83fb27441fc991cf66f63b6d6b3ef8",
+      "sourceTitle": "Artichaut en coupe.jpg",
+      "creator": "Trizek",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Artichaut_en_coupe.jpg",
+      "sourcePageId": 71147519,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Artichaut_en_coupe.jpg",
+      "originalFileSha1": "1cceaa237dfdbc2e8107dd5aa15e1e2d5f89e2dd",
+      "originalMediaTimestamp": "2018-07-27T18:41:57Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Artichaut_en_coupe.jpg/1280px-Artichaut_en_coupe.jpg",
+      "downloadedSha256": "d3b0284d78b48a976e72955f59c73f9441519eaad9f5a4397a3e46caa28b81e1",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptedImageLicense": "CC BY-SA 4.0",
+      "changes": "Skalad till 4:3 med neutral marginal för att inte kapa motivet; WebP.",
+      "transform": {
+        "kind": "contain",
+        "cropPixels": [
+          0,
+          0,
+          1280,
+          1280
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: Trizek · Artichaut en coupe.jpg · CC BY-SA 4.0 · Ändringar: Skalad till 4:3 med neutral marginal för att inte kapa motivet; WebP."
+    },
+    {
+      "assetId": "asset.orecchiette-photo",
+      "path": "assets/orecchiette.webp",
+      "sha256": "57103fd6e80485733023b3fe2267f8d771ab6b32696a5914abf5ceb982af1f2f",
+      "sourceTitle": "Orecchiette su tavoliere in legno.jpg",
+      "creator": "Giuseppe Nigro",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Orecchiette_su_tavoliere_in_legno.jpg",
+      "sourcePageId": 145851457,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Orecchiette_su_tavoliere_in_legno.jpg",
+      "originalFileSha1": "ac5728fd29a52bbb25ca17e569bbed7b57fa0d25",
+      "originalMediaTimestamp": "2024-02-26T15:35:45Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Orecchiette_su_tavoliere_in_legno.jpg/1280px-Orecchiette_su_tavoliere_in_legno.jpg",
+      "downloadedSha256": "0436a58fa4066c94154d7b36616148c60ad4cbf2561d56509abcaaf4716abb80",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptedImageLicense": "CC BY-SA 4.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          294,
+          376,
+          998,
+          998
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: Giuseppe Nigro · Orecchiette su tavoliere in legno.jpg · CC BY-SA 4.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.lamination-photo",
+      "path": "assets/lamination.webp",
+      "sha256": "f0cb704a4bf5b51c49ba4526c0eaebfb556270ad1b12f4e8f1d613f455f4b8d7",
+      "sourceTitle": "Croissant, cross section.jpg",
+      "creator": "SKopp",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Croissant,_cross_section.jpg",
+      "sourcePageId": 33252089,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Croissant%2C_cross_section.jpg",
+      "originalFileSha1": "85ab59c68850bcbd746d13bd75691202f2bc288c",
+      "originalMediaTimestamp": "2014-06-07T19:37:59Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Croissant%2C_cross_section.jpg/1280px-Croissant%2C_cross_section.jpg",
+      "downloadedSha256": "762fcedea2c2986f8a8a064cba2247e38547661be46c56477e44a7b6e597f5b7",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "adaptedImageLicense": "CC BY-SA 3.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          0,
+          0,
+          1280,
+          960
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: SKopp · Croissant, cross section.jpg · CC BY-SA 3.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.windowpane-photo",
+      "path": "assets/windowpane.webp",
+      "sha256": "76e3ace6886a32b3d8c72cddc3b90b50a0e2740862a0d3382fa560a60cde535b",
+      "sourceTitle": "Windowpane test of bread dough.tiff",
+      "creator": "Klaklaklak",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Windowpane_test_of_bread_dough.tiff",
+      "sourcePageId": 88658783,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Windowpane_test_of_bread_dough.tiff",
+      "originalFileSha1": "2fe2f803162ac532e1d3c201ba9615b7ba5fd3b8",
+      "originalMediaTimestamp": "2020-03-27T10:08:52Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Windowpane_test_of_bread_dough.tiff/lossless-page1-960px-Windowpane_test_of_bread_dough.tiff.png",
+      "downloadedSha256": "14a6fca98473fefa3ace7740207e2b6f84851240460a58556392e38beaeafcab",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptedImageLicense": "CC BY-SA 4.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          115,
+          0,
+          874,
+          640
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: Klaklaklak · Windowpane test of bread dough.tiff · CC BY-SA 4.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.daikon-photo",
+      "path": "assets/daikon.webp",
+      "sha256": "18c6295dadaba339d72000ecbdfccbfdf6b0799a5eef035876869d1962edaab9",
+      "sourceTitle": "7 - IMG 20171106 163552.jpg",
+      "creator": "Susan Slater",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:7_-_IMG_20171106_163552.jpg",
+      "sourcePageId": 63894709,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/7_-_IMG_20171106_163552.jpg",
+      "originalFileSha1": "db95a49ba6d0b0218eb47e551781de5813662e62",
+      "originalMediaTimestamp": "2017-11-06T08:24:47Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/7_-_IMG_20171106_163552.jpg/1280px-7_-_IMG_20171106_163552.jpg",
+      "downloadedSha256": "c60d681080aea0368b74ab6197caaf8938d98e53f6b4661cbb443bffb0db7a22",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptedImageLicense": "CC BY-SA 4.0",
+      "changes": "Skalad till 4:3 med neutral marginal för att inte kapa motivet; WebP.",
+      "transform": {
+        "kind": "contain",
+        "cropPixels": [
+          0,
+          0,
+          1280,
+          1248
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: Susan Slater · 7 - IMG 20171106 163552.jpg · CC BY-SA 4.0 · Ändringar: Skalad till 4:3 med neutral marginal för att inte kapa motivet; WebP."
+    },
+    {
+      "assetId": "asset.risotto-photo",
+      "path": "assets/risotto.webp",
+      "sha256": "c2aa465946322a6316e2ecfb744bb7206254ccdf4cba4d20aa02f6a6bb7a030d",
+      "sourceTitle": "Sun-rice (11027684905).jpg",
+      "creator": "grobery from Milano, Italy",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sun-rice_(11027684905).jpg",
+      "sourcePageId": 55048593,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Sun-rice_%2811027684905%29.jpg",
+      "originalFileSha1": "5362b9e1965c2b0980d6975a9a73008bddcb9304",
+      "originalMediaTimestamp": "2017-01-15T21:13:05Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Sun-rice_%2811027684905%29.jpg/1280px-Sun-rice_%2811027684905%29.jpg",
+      "downloadedSha256": "9edc9a1277e2f9643beea8a2a957f1b8213ae65bfae96f25547f11eaf7935afa",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "adaptedImageLicense": "CC BY 2.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          0,
+          154,
+          1280,
+          1126
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: grobery from Milano, Italy · Sun-rice (11027684905).jpg · CC BY 2.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.paysanne-photo",
+      "path": "assets/paysanne.webp",
+      "sha256": "d4443d767859449bd77398dcc897a75fd7942a53bd2ac7f11e528dc3956dea1a",
+      "sourceTitle": "Preparing and slicing carrots.jpg",
+      "creator": "W.carter",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Preparing_and_slicing_carrots.jpg",
+      "sourcePageId": 88426243,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Preparing_and_slicing_carrots.jpg",
+      "originalFileSha1": "ba4002ecd555a0b89dbd25fdfc567a352afc3b05",
+      "originalMediaTimestamp": "2020-03-21T19:38:24Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Preparing_and_slicing_carrots.jpg/1280px-Preparing_and_slicing_carrots.jpg",
+      "downloadedSha256": "a65367a761651ab3fcf4889b99106c0eaf274e1adfd45411edcac44756aac87d",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "adaptedImageLicense": "CC0 1.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          179,
+          33,
+          672,
+          402
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: W.carter · Preparing and slicing carrots.jpg · CC0 1.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.deglazing-photo",
+      "path": "assets/deglazing.webp",
+      "sha256": "1094815d8272c5cc22e72a54462a25b87c9b0a6b8b257ea6d8afe09a8e8cd2a8",
+      "sourceTitle": "Deglaze-01.jpg",
+      "creator": "techfun",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Deglaze-01.jpg",
+      "sourcePageId": 18612311,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Deglaze-01.jpg",
+      "originalFileSha1": "769982ea05a26821471a3fcdfa1e394ef6808ea7",
+      "originalMediaTimestamp": "2012-03-07T03:01:09Z",
+      "downloadedVariant": "original",
+      "downloadedUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Deglaze-01.jpg",
+      "downloadedSha256": "f841ab04495d034c14a88b1e1a7a5acfb4c31b55e5bf78902cd7d9abc96b9e5c",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "adaptedImageLicense": "CC BY-SA 2.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          0,
+          0,
+          1024,
+          768
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: techfun · Deglaze-01.jpg · CC BY-SA 2.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.vinaigrette-photo",
+      "path": "assets/vinaigrette.webp",
+      "sha256": "468032937e016864c5e8e2c0208044d6f486e42bbaea2188fb5d7d109af76d04",
+      "sourceTitle": "Making vinaigrette.jpg",
+      "creator": "jeffreyw",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Making_vinaigrette.jpg",
+      "sourcePageId": 19118123,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Making_vinaigrette.jpg",
+      "originalFileSha1": "39d7b5dae0942aa5e2033ea72d5e44ca14a4ac18",
+      "originalMediaTimestamp": "2012-04-17T01:14:02Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Making_vinaigrette.jpg/1280px-Making_vinaigrette.jpg",
+      "downloadedSha256": "fae8a825d8224f4edbbc257fc6861998e5b4afdb61d0822fc9736921b5f61489",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "adaptedImageLicense": "CC BY 2.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          77,
+          17,
+          1203,
+          833
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: jeffreyw · Making vinaigrette.jpg · CC BY 2.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.brown-butter-photo",
+      "path": "assets/brown-butter.webp",
+      "sha256": "b614352441b0655ac358926a8914245787c9ba7777c275b168f42f0558742bbb",
+      "sourceTitle": "BrownButter (8302508170).jpg",
+      "creator": "H. Alexander Talbot (Ideas in Food)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:BrownButter_(8302508170).jpg",
+      "sourcePageId": 35595939,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/BrownButter_%288302508170%29.jpg",
+      "originalFileSha1": "32cd3e817b0bf6c62bbd6726404b1a102197df46",
+      "originalMediaTimestamp": "2014-09-23T20:50:52Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/BrownButter_%288302508170%29.jpg/1280px-BrownButter_%288302508170%29.jpg",
+      "downloadedSha256": "e16338163794d6f5cc15972b24dd75e0ea35540ce22eedbe7bfe9ca08103dbeb",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "adaptedImageLicense": "CC BY 2.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          77,
+          0,
+          1203,
+          853
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: H. Alexander Talbot (Ideas in Food) · BrownButter (8302508170).jpg · CC BY 2.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.enzymatic-photo",
+      "path": "assets/enzymatic.webp",
+      "sha256": "04e338d04ebb3db2e0faa1fe2ac19c05fefcbdb80b37780f268cf8ef6312537a",
+      "sourceTitle": "Browning Fuji apple - 32 minutes in 16 seconds.webm",
+      "creator": "Vassia Atanassova - Spiritia",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Browning_Fuji_apple_-_32_minutes_in_16_seconds.webm",
+      "sourcePageId": 56208488,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Browning_Fuji_apple_-_32_minutes_in_16_seconds.webm",
+      "originalFileSha1": "a1c26ff97f57dcd7c32064eb5dc7058a9fd5ec6e",
+      "originalMediaTimestamp": "2017-02-12T14:19:09Z",
+      "downloadedVariant": "original",
+      "downloadedUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Browning_Fuji_apple_-_32_minutes_in_16_seconds.webm",
+      "downloadedSha256": "2c5b736d26c749261df0bffd02c8db56a2fe0b5827506bda57cc0fc4752c216b",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptedImageLicense": "CC BY-SA 4.0",
+      "changes": "Två bildrutor (0 respektive 15 s i den 16 s långa fotografiska tidsserien), beskurna och monterade sida vid sida med neutral marginal; WebP. Färgerna har inte ändrats.",
+      "transform": {
+        "kind": "time-lapse-comparison",
+        "framesSeconds": [
+          0,
+          15
+        ],
+        "cropPixels": [
+          45,
+          45,
+          555,
+          555
+        ],
+        "layout": "left-early-right-late; neutral padding",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: Vassia Atanassova - Spiritia · Browning Fuji apple - 32 minutes in 16 seconds.webm · CC BY-SA 4.0 · Ändringar: Två bildrutor (0 respektive 15 s i den 16 s långa fotografiska tidsserien), beskurna och monterade sida vid sida med neutral marginal; WebP. Färgerna har inte ändrats."
+    },
+    {
+      "assetId": "asset.tofu-photo",
+      "path": "assets/tofu.webp",
+      "sha256": "982e05421a8d083af9f2eb7a3cca467c0a848313023f842e5f15a88891b59c24",
+      "sourceTitle": "Blanched tofu.jpg",
+      "creator": "진성다이어리",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Blanched_tofu.jpg",
+      "sourcePageId": 69458502,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Blanched_tofu.jpg",
+      "originalFileSha1": "d7ab065b0d4f5d024ba578623ddf66de72948a67",
+      "originalMediaTimestamp": "2018-05-26T08:49:33Z",
+      "downloadedVariant": "original",
+      "downloadedUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Blanched_tofu.jpg",
+      "downloadedSha256": "f3636466838f8dfa805bdf9f2be614ad5c3a08ec002b000b6be2f9513bc6331f",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "adaptedImageLicense": "CC BY 4.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          36,
+          24,
+          864,
+          576
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: 진성다이어리 · Blanched tofu.jpg · CC BY 4.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.tempeh-photo",
+      "path": "assets/tempeh.webp",
+      "sha256": "4a2ca439b8bcdc6d7b45c2465e8d692444691b9c71d4aed2f81ca8797a9697c1",
+      "sourceTitle": "Tempeh raw.jpg",
+      "creator": "Christian Franke",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tempeh_raw.jpg",
+      "sourcePageId": 30176708,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Tempeh_raw.jpg",
+      "originalFileSha1": "bf0ec077ed824e97e252649e2d28a675b9738125",
+      "originalMediaTimestamp": "2013-12-15T22:29:23Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Tempeh_raw.jpg/1280px-Tempeh_raw.jpg",
+      "downloadedSha256": "62ea67d6e513035cd25f59bd387dd3367abfddf6891eab7bbd3dbcab63156ab7",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "adaptedImageLicense": "CC BY-SA 3.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          26,
+          0,
+          1254,
+          819
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: Christian Franke · Tempeh raw.jpg · CC BY-SA 3.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    },
+    {
+      "assetId": "asset.polenta-photo",
+      "path": "assets/polenta.webp",
+      "sha256": "b4dde3408a37e3e5f623fcd4e54c53e2076c29d04f410e8c3a05d7e0311d14e0",
+      "sourceTitle": "Polenta.jpg",
+      "creator": "Dorothy61n1",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Polenta.jpg",
+      "sourcePageId": 30359953,
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Polenta.jpg",
+      "originalFileSha1": "137b4078321dffbaece156af42d9881315222020",
+      "originalMediaTimestamp": "2013-12-27T20:08:48Z",
+      "downloadedVariant": "wikimedia-thumbnail",
+      "downloadedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Polenta.jpg/1280px-Polenta.jpg",
+      "downloadedSha256": "bc461ed513b7bdadc9d3fdb6731740d32d724d720a2919eae1fe307916f71e23",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "adaptedImageLicense": "CC BY-SA 3.0",
+      "changes": "Beskuren och skalad till 4:3, WebP.",
+      "transform": {
+        "kind": "fit",
+        "cropPixels": [
+          51,
+          0,
+          1229,
+          781
+        ],
+        "size": [
+          1024,
+          768
+        ]
+      },
+      "checkedOn": "2026-12-29",
+      "credit": "Foto: Dorothy61n1 · Polenta.jpg · CC BY-SA 3.0 · Ändringar: Beskuren och skalad till 4:3, WebP."
+    }
+  ]
+}

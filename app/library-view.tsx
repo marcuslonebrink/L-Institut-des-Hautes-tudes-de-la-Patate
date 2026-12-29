@@ -1,6 +1,7 @@
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { KnowledgeLibrary, LibraryEntry, LibraryImage, LibraryTerm } from "../core/library/index.ts";
 import { bundledAssetUrl } from "./pilot.ts";
+import { PictureCredit } from "./image-credit.tsx";
 import type { ReadingNavigation } from "./navigation.ts";
 
 const languageNames: Record<string,string> = {fr:"Franska",en:"Engelska",ja:"Japanska","ja-Latn":"Japanska (latinsk skrift)"};
@@ -13,7 +14,7 @@ function BookImage({image}: {image:LibraryImage}) {
   return <figure className="library-image">
     {!url || failed ? <p className="notice problem">Illustrationen kunde inte visas.</p> :
       <img src={url} alt={image.alt} onError={() => setFailed(true)} />}
-    <figcaption>{image.caption}<span className="image-credit">{image.attribution}</span></figcaption>
+    <figcaption>{image.caption}<PictureCredit credit={image.credit}/></figcaption>
   </figure>;
 }
 function EntryCard({entry,onOpen,buttonRefs}: {

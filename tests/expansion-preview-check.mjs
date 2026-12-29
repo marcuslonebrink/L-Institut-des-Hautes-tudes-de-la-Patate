@@ -32,12 +32,17 @@ try{
     assert.ok(await page.locator("#question-img").evaluate(img=>img.complete&&img.naturalWidth===1024));
     assert.ok(await page.locator("#question-img").getAttribute("alt"));
     assert.equal(await page.locator("#caption").isVisible(),false);
+    assert.equal(await page.locator("#caption .image-credit").count(),0);
     assert.equal(await page.locator("#feedback").isVisible(),false);
     assert.equal(await page.getByRole("radio").count(),4);
     await page.getByRole("radio").first().check();
     await page.locator("#submit").click();
     assert.equal(await page.locator("#feedback").isVisible(),true);
     assert.equal(await page.locator("#caption").isVisible(),true);
+    assert.match(await page.locator("#caption .image-credit").innerText(),/Foto:.*CC/);
+    assert.equal(await page.locator("#caption .image-credit a").count(),2);
+    assert.match(await page.locator("#caption .image-credit a").first().getAttribute("href"),/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(await page.locator("#caption .image-credit a").last().getAttribute("href"),/^https:\/\/creativecommons\.org\//);
     assert.ok(await page.locator("#rationale").innerText());
     assert.equal(await page.locator(".option.right").count(),1);
     await page.locator("#next").click();
@@ -56,6 +61,7 @@ try{
   assert.equal(await page.locator("#concept-heading").innerText(),"Daikon");
   await page.locator("#library-pictures img").evaluate(img=>img.decode());
   assert.ok(await page.locator("#concept-sources a").count());
+  assert.equal(await page.locator("#library-pictures .image-credit a").count(),2);
   await page.locator("#library-back").click();
   assert.equal(await page.locator("#query").inputValue(),"大根");
   await page.locator("#query").fill("طحينة");
@@ -71,7 +77,7 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
   assert.deepEqual(errors,[]);
   assert.deepEqual(requests,[]);
-  console.log("PASS: standalone offline preview; all 16 new pictures decoded in context; answers/captions after submit, 218 questions, 52 concepts, Swedish/Japanese/Arabic search, large text, narrow layout, no HTTP requests.");
+  console.log("PASS: standalone offline preview; all 16 licensed photos decoded in context; answers/captions/credits after submit, 218 questions, 52 concepts, Swedish/Japanese/Arabic search, large text, narrow layout, no HTTP requests.");
   // Internal visual inspection; optional screenshot path.
   if(process.env.PATATE_PREVIEW_SCREENSHOT){
     await page.setViewportSize({width:390,height:844});

@@ -3,6 +3,7 @@ import { makeKnowledgeLibrary } from "../core/library/index.ts";
 import { makeStudyCatalog } from "../core/study/catalog.ts";
 import { openStudyRuntime } from "../core/study/runtime.ts";
 import { openAndroidStudyStore } from "./android-store.ts";
+import { imageCredit, type ImageCredit } from "../core/content/image-credits.ts";
 import type { AssetReader } from "../core/content/types.ts";
 
 // Only the release pilot and its local images are bundled. Never load a pack
@@ -27,11 +28,11 @@ export function openBundledPilot() {
   return makeStudyCatalog(pack, { mode: "release", readAsset: readBundledAsset });
 }
 
-export function bundledImage(assetId: string): { url: string; alt: string; description: string } | undefined {
+export function bundledImage(assetId: string): { url: string; alt: string; description: string; credit: ImageCredit } | undefined {
   const item = pack.assets.find(asset => asset.assetId === assetId);
   if (!item) return undefined;
   const url = bundledAssetUrl(item.path);
-  return url ? { url, alt: item.neutralAltText, description: item.postAnswerDescription } : undefined;
+  return url ? { url, alt: item.neutralAltText, description: item.postAnswerDescription, credit: imageCredit(item) } : undefined;
 }
 
 

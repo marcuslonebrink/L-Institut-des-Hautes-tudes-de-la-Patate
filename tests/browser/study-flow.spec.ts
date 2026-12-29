@@ -291,11 +291,13 @@ test("unlimited 70-answer pass includes the two image questions with neutral alt
       const asset = pack.assets.find(a => a.assetId === question.assetId)!;
       await expect(page.getByRole("img", { name: asset.neutralAltText, exact: true })).toBeVisible();
       await expect(page.getByText(asset.postAnswerDescription, { exact: true })).toHaveCount(0);
+      await expect(page.locator(".question-image .image-credit")).toHaveCount(0);
       await expect.poll(() => page.locator(".question-image img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
       if (!seenImages.has(asset.assetId)) await page.screenshot({path: testInfo.outputPath(`image-${seenImages.size}.png`), fullPage: true});
       seenImages.add(asset.assetId);
       await answer(page);
       await expect(page.getByText(asset.postAnswerDescription, { exact: true })).toBeVisible();
+      await expect(page.locator(".question-image .image-credit")).toHaveText(asset.rights.attribution);
     } else await answer(page);
     if (i !== 69) await page.getByRole("button", { name: "Nästa fråga" }).click();
   }

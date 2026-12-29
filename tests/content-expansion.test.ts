@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { openNodeSqliteStore } from "../core/storage/node-sqlite.ts";
 import type { ContentPack } from "../core/content/types.ts";
+import { imageCredit } from "../core/content/image-credits.ts";
+import { createHash } from "node:crypto";
 import { validateContentPack } from "../core/content/validator.ts";
 import { validatePackTransition } from "../core/content/transition.ts";
 import { makeStudyCatalog } from "../core/study/catalog.ts";
@@ -156,4 +158,42 @@ test("5A study engine can visit all 218 questions and keep studying without a qu
   const result=projectStudy(catalog,history);
   assert.equal(result.eventCount,260);
   assert.ok(Object.values(result.concepts).every(c=>c.classification==="learning"&&c.evidence.length===1));
+});
+
+test("5A.1 photographic candidate contains only two immutable diagrams and 16 licensed photos with matching provenance",async()=>{
+  const manifest=JSON.parse(await readFile(new URL("photo-credits.json",dir),"utf8"));
+  assert.equal(manifest.images.length,16);
+  assert.equal(pack.assets.filter(a=>a.origin==="generated").length,0);
+  assert.equal(pack.assets.filter(a=>a.origin==="original").length,2);
+  assert.equal(pack.assets.filter(a=>a.origin==="third-party").length,16);
+  const known=new Set<string>();
+  for(const entry of manifest.images){
+    const asset=pack.assets.find(a=>a.assetId===entry.assetId)!;
+    assert.ok(asset);
+    assert.ok(!known.has(entry.assetId));known.add(entry.assetId);
+    assert.ok(asset.assetId.endsWith("-photo")&&asset.origin==="third-party");
+    assert.equal(entry.path,asset.path);
+    assert.equal(entry.sha256,asset.sha256);
+    assert.equal(createHash("sha256").update(await readAsset(asset.path)).digest("hex"),entry.sha256);
+    assert.ok(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(entry.sourcePage));
+    assert.equal(asset.sourceUrl,entry.sourcePage);
+    assert.match(entry.originalFileSha1,/^[a-f0-9]{40}$/);
+    assert.match(entry.downloadedSha256,/^[a-f0-9]{64}$/);
+    assert.ok(["original","wikimedia-thumbnail"].includes(entry.downloadedVariant));
+    assert.ok(/^CC(?:0 1\.0| BY(?:-SA)? [234]\.[05])$/.test(entry.license));
+    assert.equal(entry.adaptedImageLicense,entry.license);
+    assert.ok(entry.creator&&entry.sourceTitle&&entry.changes);
+    assert.equal(entry.credit,asset.rights.attribution);
+    assert.equal(asset.rights.licenseOrPermission,`${entry.license} (${entry.licenseUrl})`);
+    assert.equal(asset.rights.status,"cleared");
+    const credit=imageCredit(asset);
+    assert.equal(credit.licenseLabel,entry.license);
+    assert.equal(credit.licenseUrl,entry.licenseUrl);
+    assert.equal(credit.sourceUrl,new URL(entry.sourcePage).href);
+    const question=pack.questions.find(q=>q.assetId===asset.assetId)!;
+    assert.ok(question.revision>=2);
+    const entryInLibrary=lib.get(question.conceptId)!;
+    assert.deepEqual(entryInLibrary.images.find(i=>i.id===asset.assetId)!.credit,credit);
+  }
+  assert.equal(known.size,16);
 });
