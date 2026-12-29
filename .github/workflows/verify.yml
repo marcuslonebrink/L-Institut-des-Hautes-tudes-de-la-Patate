@@ -97,16 +97,29 @@ jobs:
           python3 tests/verify-android-apk.py "$unsigned"
           tools="$ANDROID_HOME/build-tools/36.0.0"
           "$tools/zipalign" -f -P 16 4 "$unsigned" "$RUNNER_TEMP/patate-release-aligned.apk"
-          # The debug certificate is generated on THIS disposable runner only.
-          # The privately delivered alpha APK is signed separately; no CI key is distributed.
-          "$tools/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-key-alias androiddebugkey \
-            --ks-pass pass:android --key-pass pass:android --out "$RUNNER_TEMP/patate-release-ci.apk" "$RUNNER_TEMP/patate-release-aligned.apk"
+          # Generate an explicit CI-ONLY key; the build agent's implicit debug
+          # keystore location is not portable. Re-sign both debug builds and
+          # the instrumentation APK with this same ephemeral cert.
+          key="$RUNNER_TEMP/patate-ci-only.p12"
+          keytool -genkeypair -storetype PKCS12 -keystore "$key" -storepass android \
+            -keypass android -alias ci-only -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Disposable Patate CI"
+          sign_ci() {
+            "$tools/apksigner" sign --ks "$key" --ks-key-alias ci-only \
+              --ks-pass pass:android --out "$2" "$1"
+          }
+          sign_ci "$RUNNER_TEMP/patate-baseline.apk" "$RUNNER_TEMP/patate-baseline-ci.apk"
+          sign_ci android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/patate-debug-ci.apk"
+          sign_ci android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk "$RUNNER_TEMP/patate-instrument-ci.apk"
+          sign_ci "$RUNNER_TEMP/patate-release-aligned.apk" "$RUNNER_TEMP/patate-release-ci.apk"
+          python3 tests/verify-android-apk.py "$RUNNER_TEMP/patate-debug-ci.apk"
           python3 tests/verify-android-apk.py "$RUNNER_TEMP/patate-release-ci.apk"
-          bash tests/android/verify-upgrade-apks.sh "$RUNNER_TEMP/patate-baseline.apk" \
-            android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/patate-release-ci.apk"
+          bash tests/android/verify-upgrade-apks.sh "$RUNNER_TEMP/patate-baseline-ci.apk" \
+            "$RUNNER_TEMP/patate-debug-ci.apk" "$RUNNER_TEMP/patate-release-ci.apk"
       - name: Fresh install, offline study, reboot, same-signer upgrade and release smoke
         timeout-minutes: 25
         env:
-          PATATE_BASELINE_APK: ${{ runner.temp }}/patate-baseline.apk
+          PATATE_BASELINE_APK: ${{ runner.temp }}/patate-baseline-ci.apk
+          PATATE_CI_DEBUG_APK: ${{ runner.temp }}/patate-debug-ci.apk
+          PATATE_CI_INSTRUMENT_APK: ${{ runner.temp }}/patate-instrument-ci.apk
           PATATE_CI_RELEASE_APK: ${{ runner.temp }}/patate-release-ci.apk
         run: bash tests/android/emulator-ci.sh

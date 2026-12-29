@@ -55,7 +55,9 @@ adb shell dumpsys webviewupdate | grep -m1 'Current WebView package' || true
 : "${PATATE_BASELINE_APK:?Missing verified baseline APK}"
 : "${PATATE_CI_RELEASE_APK:?Missing verified release APK}"
 adb install "$PATATE_BASELINE_APK"
-adb install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+: "${PATATE_CI_DEBUG_APK:?Missing verified candidate debug APK}"
+: "${PATATE_CI_INSTRUMENT_APK:?Missing signed instrumentation APK}"
+adb install "$PATATE_CI_INSTRUMENT_APK"
 # Use the actual installed production bundle, not an injected test bridge.
 # The unique AVD is offline before the app initially loads.
 adb shell cmd connectivity airplane-mode enable

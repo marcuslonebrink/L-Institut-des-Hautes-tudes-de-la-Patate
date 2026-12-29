@@ -300,7 +300,8 @@ try {
   const beforeInfo = packageInfo();
   assert.equal(version(beforeInfo), 3);
   assert.match(uid(beforeInfo) ?? "", /^\d+$/);
-  const candidate = "android/app/build/outputs/apk/debug/app-debug.apk";
+  const candidate = process.env.PATATE_CI_DEBUG_APK;
+  assert.ok(candidate?.startsWith(process.env.RUNNER_TEMP + "/"), "CI-only candidate location");
   assert.match(adb("install", "-r", candidate).toString(), /Success/);
   const updatedInfo = packageInfo();
   assert.equal(version(updatedInfo), 4);
