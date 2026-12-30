@@ -1,0 +1,1710 @@
+{
+  "stage": "5K.6",
+  "baseVersion": "0.9.5",
+  "candidateVersion": "0.9.6",
+  "date": "2026-12-30",
+  "reviewScope": [
+    "topic.culture"
+  ],
+  "reviewConceptIds": [
+    "concept.umami",
+    "concept.dashi",
+    "concept.orecchiette",
+    "concept.risotto",
+    "concept.miso",
+    "concept.tahini",
+    "concept.sumak",
+    "concept.polenta",
+    "concept.kombu",
+    "concept.nori",
+    "concept.gochujang",
+    "concept.harissa",
+    "concept.couscous",
+    "concept.kimchi",
+    "concept.falafel",
+    "concept.gnocchi",
+    "concept.tortilla-espanola",
+    "concept.socca",
+    "concept.ratatouille",
+    "concept.shakshuka",
+    "concept.gazpacho",
+    "concept.tabbouleh",
+    "concept.bibimbap",
+    "concept.onigiri",
+    "concept.idli",
+    "concept.dosa",
+    "concept.caponata"
+  ],
+  "questionCount": 121,
+  "revised": 63,
+  "retained": 58,
+  "questions": [
+    {
+      "questionId": "question.umami-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Kort och begriplig definition med svensk betydelse, behåll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.umami-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Tydlig ämnesfråga med förklaring av samverkan.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.umami-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Undviker nästan exakt upprepning av 01; prövar verklig smakbalans.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.dashi-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Tydlig japansk term med direkt svensk förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.dashi-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Undviker att ge facit genom att nämna båda ingredienserna i frågan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.dashi-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig vegetarisk tillämpning; förklarar också fiskalternativen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.orecchiette-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Foto visar formen tydligt; förklaringen ger namnets svenska betydelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.orecchiette-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Frågar efter hela betydelsen så att diminutiven blir begriplig; vardagligare svar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.orecchiette-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tydlig regional koppling; förklarar cime di rapa när termen förekommer.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.orecchiette-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra fråga utan visuell ledtråd som prövar om formen är känd.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.risotto-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Byter tekniskt språk i facit mot vad som faktiskt syns på fotot.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.risotto-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Rak metodfråga; förklarar stärkelsens roll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.risotto-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Förklarar lämpligheten i stället för att bara upprepa vilka sorter som används.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.risotto-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Frågan leder till omedelbar köksåtgärd i stället för abstrakt diagnos.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.miso-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Kort definition; koji förklaras utan ogrundad ordagrann översättning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.miso-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tar bort antagandet om elevens tidigare erfarenhet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.miso-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör praktisk fråga mindre självsvarande och mer nyttig.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.miso-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Bra konkret jämförelse, knyter till tidigare sojakunskap.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tahini-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Kort naturlig fråga; återkopplingen skiljer tahini från hummus.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tahini-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Praktisk igenkänning som inte bara testar samma definition; naturligt formulerad.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tahini-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåller relevant jämförelse med miso; gör felalternativen jämförbara.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tahini-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Plausibla såskombinationer och tydlig regional kontext; vattnet får en praktisk funktion. Både citron, vitlök och den färdiga sesamsåsen finns i samma dokumenterade motiv.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sumak-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra smakfråga där citronkontrasten hjälper.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sumak-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Korrekt avgränsning till kommersiell matkrydda; inga insamlingsråd.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sumak-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Konkret användning och rimliga smakförväxlingar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sumak-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Kulturfråga som redan anger variation; foto av ingredienser kan förtydliga. Dokumenterad ingrediensuppställning visar tre vanliga beståndsdelar före blandning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.polenta-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra modern definition som inte generaliserar historiskt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.polenta-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tidigare namngav en rätt med nästan samma definition som 01; gör praktisk fråga. Befintligt foto visar det fasta, skärbara resultatet, inte själva stekningen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.polenta-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätter abstrakt vattenbindningsfras med lättförståelig mekanism.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.polenta-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Konkreta ingredienser i dokumenterad regional variant; behåll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.umami-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter abstrakt korrekt alternativ mot konkreta råvaror; förklarar varför de fungerar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.dashi-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tidigare frågade samma sak som 03; gör användningsfråga om misosoppa och skiljer bas från kryddning. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.polenta-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Bild visar form och snittyta tydligt; bra återkoppling.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.kombu-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra kort förklaring av japansk term.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.kombu-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig ämnesfråga med användbar koppling till buljong.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.kombu-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Felalternativen ska faktiskt vara alger; gör ett användningsval.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.kombu-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter absurda jämförelser mot parallella alternativ; frågar om handelsform.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.nori-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Kort och naturlig termfråga; onigirifrågorna ger annan kontext.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.nori-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Minskar överlapp med onigiri-03; prövar hur nori används som garnering i stället.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.nori-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör alla svar till tydliga jämförbara handelsformer. Visar tunna ark; jämförelsen med kombu ges i svaret, inte låtsas visa båda.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.nori-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förklarar även futomaki direkt efter svar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gochujang-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör ingrediensbeskrivningen tydligare och återkopplingen mer användbar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gochujang-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Mer lärorik ordfråga än att fråga efter landet när det redan anges; översättning med belagd term. Varianttyp ändrad till terminology; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gochujang-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Naturlig tillämpning; förklarar varför chilipastan passar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gochujang-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Bättre alternativ: jämför andra faktiska pastor i stället för smöremulsion.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.harissa-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Klar basingrediens med nyanserad regional förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.harissa-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter datumtrivia mot kulinarisk geografisk anknytning, behåller kulturarv som intressant återkoppling.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.harissa-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Praktisk igenkänning med rätt regional avgränsning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.harissa-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Jämförelsefoto visar två verkliga varianter; frågan motverkar att färgen används som bevis för hettan. Två dokumenterade varianter illustrerar att färg och struktur inte räcker för att avgöra hettan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.couscous-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förklarar semolina med begripligt svenskt ord.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.couscous-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Fyra namngivna länder är kontrollerad UNESCO-nominering; förklarar att traditionen är bredare.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.couscous-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Naturligare fackförklaring och trovärdiga förväxlingar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.couscous-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig klassisk måltidskontext, inte absolut ursprungspåstående.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.kombu-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Foto och fråga stämmer väl överens; behåll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.nori-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter daikon mot annan alg; behåller den tydliga visuella frågan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.couscous-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Semolinagryn ger i princip facit; formulera vad som syns neutralt.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.kimchi-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Bra direkt termförklaring, konkretiseras med dokumenterat gemensamt arbete. Visar gemensamt arbete med flera deltagare; inte en bild som påstår att ett visst recept är enda formen av kimchi.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.kimchi-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förenklar mekanismen och gör korrekt alternativ mer specifikt för frågan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.kimchi-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Relevant praktisk fråga, tydlig säkerhet kring ingredienslista och vegetarisk rätt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.kimchi-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Bra nyansering; felalternativen får rimligare missuppfattningar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.falafel-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör distraktorer till plausibla matråvaror, inte potatisskal eller smördeg.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.falafel-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ger eleven konkret regional variant och dess namn i stället för ospecificerade ”traditioner”.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.falafel-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tydlig fråga om upplevd konsistens snarare än att försöka mäta den ur foto. Öppnad boll visar skillnaden mellan ytans och innanmätets struktur, även om konsistensen måste upplevas när man äter.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.falafel-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Rak jämförelse mellan två beredningar; översätter hummus bi tahina.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gnocchi-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig översättning av di patate; skiljer potatisgnocchi från andra gnocchi.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gnocchi-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tidigare facit var ofullständigt: upprepade resultatet, besvarade inte varför. Nu uttalad orsak och jämförbara hypoteser. Foto från dokumenterad tillverkning visar mjöltillsatsen. Fotot påstås inte visa en ovanligt vattnig massa.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gnocchi-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Praktisk metodfråga som tydligt anger momenten; tar bort onödig lokal etikett. Dokumenterat foto av det formade resultatet, inte själva blandningsmomentet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gnocchi-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Specifik och dokumenterad kulturfråga; bra variation.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tortilla-espanola-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig översättning och råvarugrund.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tortilla-espanola-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förklarar koaguleringen i vardagliga ord; tydlig mekanism. Snittet gör det konkret hur potatis och äggmassa ligger tillsammans.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tortilla-espanola-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förklarar hela uttrycket och själva ordet pincho; undviker ihopblandning med mexikansk tortilla.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tortilla-espanola-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra nyansering av den verkliga lökdebatten; behåll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.socca-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra grundfråga om mjöltyp.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.socca-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Kort och naturlig, ger översättning av niçoise.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.socca-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Visuell igenkänning med dokumenterat foto direkt ur ugnen; jämför med andra bakade och stekta regionala rätter. Varianttyp ändrad till visual-identification; tidigare svar är inte likvärdig evidens. Hela plåten och den brynta ytan syns, bildens original har verifierad lokal kontext.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.socca-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Undviker upprepat namn-och-stadstest; konkret servering efter gräddning. Visar serverade bitar, inte hur länge eller varmt de har gräddats.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ratatouille-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra regional anknytning och översättning av niçoise.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ratatouille-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig kökssituation och praktiskt skäl att bryna separat.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ratatouille-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Enkel ämnesrelevant ingrediensfråga, naturlig.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ratatouille-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Bra korrigering av vanlig föreställning; enklare alternativ. Varianttyp ändrad till identification; tidigare svar är inte likvärdig evidens. Visar blandade bitar i stället för prydligt mönster.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.shakshuka-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tydligt avgränsad tomatbaserad variant snarare än ett universalrecept. Visar äggens form i den färdiga såsen; fotot visar inte hur konsistensen såg ut före tillagning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.shakshuka-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Felsökning av för tunn sås gör frågan köksnära och alternativen grammatiskt parallella.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.shakshuka-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra koppling till annan äggtillagning; förklarar vad denaturering innebär.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.shakshuka-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Alla alternativ ska besvara varför; ger konkret serveringsidé.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gazpacho-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig geografisk fråga med andaluz översatt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gazpacho-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Distraktorer blir serveringstemperaturer och trovärdiga sopptyper.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gazpacho-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydligt praktiskt val som förklarar att soppan inte behöver kokas.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gazpacho-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Fokuserar på konkret avsmakning och gör felalternativen till tänkbara bedömningsmetoder.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tabbouleh-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra regional begränsning med förklaring av proportioner.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tabbouleh-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig regional kulturfråga, inga anspråk på ensamrätt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tabbouleh-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Utmärkt praktisk fråga om balans; konkret återkoppling.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tabbouleh-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Undviker abstrakt ”granulerad semolina”; behåller trovärdiga alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bibimbap-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Klar definition och översättning av originalterm.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bibimbap-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Benämner en verklig uppläggning, inte ett krav; tydligt bildstöd möjligt. Visar separata fält av tillbehör före blandning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bibimbap-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förklarar även vad chilipastans namn betyder; rimliga pastor som alternativ. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bibimbap-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Bra uttrycklig översättning av båda ordleden. Varianttyp ändrad till terminology; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.onigiri-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förklarar namnet och knyter till det faktiska handgreppet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.onigiri-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Praktisk fråga med konkret köksförklaring och rimliga andra rissorter.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.onigiri-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Kort namnfråga, tydliga alternativ; bibehåll översättningen till algark. Foto visar algarket runt riset; facit avslöjas inte i alttexten.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.onigiri-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Kortare, ger användbar skillnad mellan sushi och onigiri. Varianttyp ändrad till identification; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.idli-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig råvarufråga och översättning av black gram till uradböna.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.idli-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Rak metodfråga som förklarar ångans och stekytans olika resultat.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.idli-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Enklare svenska; förklarar de två originaltermerna.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.idli-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tidigare nästan identisk med 02; prövar fermenteringens roll snarare än samma metodjämförelse. Varianttyp ändrad till mechanism; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.dosa-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra terminologisk förklaring av masala; behåll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.dosa-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Konkret metodfråga med bra kontrast till idli. Färdig tunn dosa visar spröd form; fotot dokumenterar inte den heta stekytan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.dosa-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra råvaru- och metodkoppling; kompletterar nya idlifrågan.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.dosa-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Svag kulturklassning och trivial jämförelse ersätts med praktisk relevans och term. Varianttyp ändrad till terminology; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ratatouille-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Fotot visar blandade grönsaksbitar men kan inte ensamt identifiera rätt; regional ledtråd räcker.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.shakshuka-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydligt foto och korrekt förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gazpacho-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tydligt foto och lokal kontext; lägger till förklaring av garneringstermen från bildtext.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tabbouleh-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Fotot visar proportioner men salladen kan inte identifieras enbart från färg; ingrediensledtrådar behålls.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bibimbap-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Foto tydligt och återkoppling direkt; behåll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.onigiri-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Fotot motiverar frågan och förklarar nori som grepp, inte ett krav.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.idli-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Fotot visar de ljusa kakorna och tillbehören; tydlig kontext i frågan.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.dosa-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra foto och återkoppling om variation.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.caponata-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra fråga, konkreta typiska ingredienser och nyansering.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.caponata-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Utmärkt översättning av agrodolce med källa till smaken.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.caponata-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Naturlig kökssituation och avsmakning, behåll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.caponata-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Förenklar jämförelsen; mer trovärdiga skillnader, betonar att smak inte kan bevisas av foto.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.caponata-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Fotot visar blandad auberginerätt men smak/ursprung anges som kontext; bra fråga.",
+      "migration": "unchanged"
+    }
+  ],
+  "entityChanges": [
+    {
+      "id": "concept.dashi",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.orecchiette",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.risotto",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.miso",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.tahini",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.sumak",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.nori",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.gochujang",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.harissa",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.kimchi",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.falafel",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.gnocchi",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.tortilla-espanola",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.socca",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.gazpacho",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.bibimbap",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.onigiri",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.idli",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.dosa",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    }
+  ],
+  "newAssets": [
+    "asset.sumak-zaatar",
+    "asset.kimchi-kimjang",
+    "asset.gnocchi-dough",
+    "asset.gnocchi-photo",
+    "asset.tortilla-espanola-section",
+    "asset.socca-photo",
+    "asset.socca-serving",
+    "asset.tahini-sauce",
+    "asset.falafel-section",
+    "asset.harissa-comparison"
+  ],
+  "newSources": [
+    "source.awase-dashi-japan-house",
+    "source.dashi-miso-maff",
+    "source.cime-di-rapa-italy-magazine",
+    "source.tarator-project-bread",
+    "source.kizami-nori",
+    "source.futomaki-language",
+    "source.gochujang-language-atk",
+    "source.gochujang-folk-culture",
+    "source.pincho-dictionary",
+    "source.onigiri-language-tjf",
+    "source.idli-fermentation-microbiota",
+    "source.dosa-plain-masala",
+    "source.masala-dosa-india-dfe",
+    "source.tropezon-dictionary",
+    "source.hummus-bi-tahina-language",
+    "source.sushi-rice-maff",
+    "source.harissa-heat-variation"
+  ],
+  "limitations": "Redaktionell modellgranskning. Individuell granskning av 121 frågor i detta pass; 788/1 022 är nu individuellt slutgranskade i 5K. Övriga 234 frågor återstår. Revisionsbeslut är inte tillstånd för semantisk ekvivalens eller migration i 5L."
+}

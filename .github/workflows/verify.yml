@@ -43,6 +43,7 @@ jobs:
       - run: npm run validate:stage5k3
       - run: npm run validate:stage5k4
       - run: npm run validate:stage5k5
+      - run: npm run validate:stage5k6
       - run: npm run validate:fixture
       - run: node design/prototype-smoke.cjs
       - run: npx --no-install playwright install --with-deps chromium --only-shell
@@ -110,6 +111,15 @@ jobs:
         run: |
           node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-stage5k5.html" 0.9.5
           node tests/editorial-5k5-preview-check.mjs "$RUNNER_TEMP/patate-stage5k5.html"
+
+  android-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: 5K.6 editorial offline preview
+        run: |
+          node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-stage5k6.html" 0.9.6
+          node tests/editorial-5k6-preview-check.mjs "$RUNNER_TEMP/patate-stage5k6.html"
 
   android-build:
     runs-on: ubuntu-24.04

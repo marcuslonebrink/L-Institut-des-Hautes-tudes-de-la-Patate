@@ -11,7 +11,8 @@ Utgångspunkt: 0.9.0, 1 022 frågor, 220 kunskapskoncept. Målet är en stringen
 | 5K.3 | Matens kemi | 103 | Lokalt verifierad kandidat 0.9.3 |
 | 5K.4 | Råvarukunskap del 1 (t.o.m. concept.paneer) | 155 | Lokalt verifierad kandidat 0.9.4 |
 | 5K.5 | Råvarukunskap del 2 (fr.o.m. concept.ricotta) | 154 | Lokalt verifierad kandidat 0.9.5 |
-| 5K.6–7 | Smak och matkultur (två pass vid konceptgränser) | 245 | 5K.6 nästa, 5K.7 återstår |
+| 5K.6 | Smak och matkultur del 1 (t.o.m. concept.caponata) | 121 | Lokalt verifierad kandidat 0.9.6 |
+| 5K.7 | Smak och matkultur del 2 (fr.o.m. concept.panzanella) | 124 | Nästa |
 | 5K.8 | Bageri och konditori | 110 | Återstår |
 | 5K.9 | Tvärgående slutkontroll, överlapp, käll- och bildgrind, revisionssammanställning inför 5L | Alla 1 022 | Återstår |
 
@@ -26,6 +27,8 @@ Efter 5K.3: 358 unika individuellt granskade frågor (201 reviderade, 157 bevara
 Efter 5K.4: 513 unika individuellt granskade frågor (267 reviderade, 246 bevarade); 509 återstår. Tofu-facitet förtydligat, elva varianttyper ändrade, sju nya CC-foton och sex återanvända foton i nya frågekopplingar. Se [5K.4:s verifiering](VALIDATION-STAGE-5K4.md).
 
 Efter 5K.5: 667 unika individuellt granskade frågor (334 reviderade, 333 bevarade); 355 återstår. Hela råvaruområdet (309 frågor) granskat. Rättat den inkonsekventa frågan om torkade svarta bönor och färdigkokta svarsalternativ; tretton varianttyper ändrade, nio nya CC-foton. Se [5K.5:s verifiering](VALIDATION-STAGE-5K5.md).
+
+Efter 5K.6: 788 unika individuellt granskade frågor (397 reviderade, 391 bevarade); 234 återstår. Första 121 frågorna i smak och matkultur granskade, med korrigerat ofullständigt gnocchifacit, nio varianttypsändringar och tio nya CC-foton. Se [5K.6:s verifiering](VALIDATION-STAGE-5K6.md).
 
 ## Bildinventering
 
