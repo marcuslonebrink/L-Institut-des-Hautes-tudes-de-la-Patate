@@ -8,6 +8,8 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
+Etapp 5H: [sjätte kunskapsexpansionen](docs/VALIDATION-STAGE-5H.md) – ny 0.7.0-kandidat: 172 koncept, 788 frågor, 260 faktakällor och 108 unika bilder (106 CC-fotografier + 2 originaldiagram). 117 nya frågor, 24 koncept, 21 fotografier och 28 nya bildstödda frågor. Totalt 120 bildstödda frågor. Exakt additivt från 0.6.0; 198 lokala kärntester och offlineförhandsvisning godkända. Ingen aktivering eller ny APK. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.7.0`.
+
 Etapp 5G: [femte kunskapsexpansionen](docs/VALIDATION-STAGE-5G.md) – ny 0.6.0-kandidat: 148 koncept, 671 frågor, 206 faktakällor och 87 unika bilder (85 CC-fotografier + 2 originaldiagram). 117 nya frågor, 24 koncept, 21 fotografier och 25 nya bildstödda frågor. 92 bildstödda frågor totalt. Exakt additivt från 0.5.2; ambition om ändamålsenligt bildstöd till varje fråga dokumenterad. Ingen aktivering eller ny APK. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.6.0`.
 
 Etapp 5F.2: [konkret frågereferens och pedagogiskt bildstöd](docs/VALIDATION-STAGE-5F2.md) – ny 0.5.2-kandidat: en förtydligad kålrabbifråga med befintligt CC-foto, 554 frågor och 66 unika bilder (67 bildstödda frågor). Utökad [redaktionell standard](docs/EDITORIAL-STANDARD.md) gäller inför 5G. Ingen aktivering eller ny APK. Förhandsvisning (startar med den reviderade frågan): `node scripts/build-bank-preview.mjs output.html 0.5.2`.
