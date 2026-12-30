@@ -22,6 +22,7 @@ Införd 2026-12-30 efter fysisk användning av Androidappen; förtydligad samma 
 
 - Bilden får ge samma naturliga ledtrådar som en verklig råvara, men inga etiketter, filnamn, figurbeskrivningar eller alttexter får explicit avslöja facit före svar. Alttexten ska beskriva det som syns neutralt, även för en elev som inte kan se bilden. Bildkrediter och facitanknuten bildbeskrivning visas efter svar.
 - Använd verkliga fotografier med verifierad rättighet och korrekt attribution enligt bildpolicyn i 5A.1. Beskärningen måste bevara de relevanta delarna. Om ingen lämplig bild finns: gör frågan begriplig på egna ben, eller skjut upp frågan hellre än att använda en missvisande bild.
+- Om frågan jämför råvaror i olika beredningsstadier, visa rätt stadium eller ange tydligt att fotografiet visar råvaran före tillagning. Använd inte ett foto av en torkad råvara som illustration av en fråga som enbart gäller färdigkokt handelsvara. Skilj på det som faktiskt finns på fotografiet och alternativ som bara anges i texten.
 - Att visa en bild innebär inte automatiskt att en ny eller självständig kunskapsvariant har skapats. Bevara andra frågor utan bild så att kunskapen kan prövas även utan visuella ledtrådar.
 
 ## Fyra svar som känns som verkliga alternativ

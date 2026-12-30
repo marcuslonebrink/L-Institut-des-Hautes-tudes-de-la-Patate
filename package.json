@@ -35,7 +35,8 @@
     "validate:stage5k1": "node core/content/validate-cli.ts --mode release --previous content/candidates/gastronomy-core-0.9.0/pack.json content/candidates/gastronomy-core-0.9.1/pack.json",
     "validate:stage5k2": "node core/content/validate-cli.ts --mode release --previous content/candidates/gastronomy-core-0.9.1/pack.json content/candidates/gastronomy-core-0.9.2/pack.json",
     "validate:stage5k3": "node core/content/validate-cli.ts --mode release --previous content/candidates/gastronomy-core-0.9.2/pack.json content/candidates/gastronomy-core-0.9.3/pack.json",
-    "validate:stage5k4": "node core/content/validate-cli.ts --mode release --previous content/candidates/gastronomy-core-0.9.3/pack.json content/candidates/gastronomy-core-0.9.4/pack.json"
+    "validate:stage5k4": "node core/content/validate-cli.ts --mode release --previous content/candidates/gastronomy-core-0.9.3/pack.json content/candidates/gastronomy-core-0.9.4/pack.json",
+    "validate:stage5k5": "node core/content/validate-cli.ts --mode release --previous content/candidates/gastronomy-core-0.9.4/pack.json content/candidates/gastronomy-core-0.9.5/pack.json"
   },
   "packageManager": "npm@11.21.3",
   "dependencies": {

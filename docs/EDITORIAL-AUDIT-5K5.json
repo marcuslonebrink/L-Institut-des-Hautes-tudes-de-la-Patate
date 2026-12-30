@@ -1,0 +1,2066 @@
+{
+  "stage": "5K.5",
+  "baseVersion": "0.9.4",
+  "candidateVersion": "0.9.5",
+  "date": "2026-12-30",
+  "reviewScope": [
+    "topic.ingredients"
+  ],
+  "reviewConceptIds": [
+    "concept.ricotta",
+    "concept.eggplant",
+    "concept.tomatillo",
+    "concept.pak-choi",
+    "concept.endive",
+    "concept.romanesco",
+    "concept.edamame",
+    "concept.fava-bean",
+    "concept.chestnut",
+    "concept.sunchoke",
+    "concept.sweet-potato",
+    "concept.zucchini",
+    "concept.butternut",
+    "concept.asparagus",
+    "concept.leek",
+    "concept.mung",
+    "concept.beetroot",
+    "concept.savoy-cabbage",
+    "concept.black-salsify",
+    "concept.green-lentils",
+    "concept.portobello",
+    "concept.turnip",
+    "concept.root-parsley",
+    "concept.pumpkin-seeds",
+    "concept.pimenton",
+    "concept.black-cardamom",
+    "concept.rutabaga",
+    "concept.kale",
+    "concept.shallot",
+    "concept.black-beans",
+    "concept.risotto-rice"
+  ],
+  "questionCount": 154,
+  "revised": 67,
+  "retained": 87,
+  "questions": [
+    {
+      "questionId": "question.ricotta-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tydlig och direkt om vassle; namnet översätts i återkopplingen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ricotta-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Använd begriplig beskrivning av koagulering i stället för aggregerar, med parallella alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ricotta-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: konkret tillämpning, relevant kontrast mot fastare ostar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ricotta-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byt ja/nej-formen mot verklig kontroll vid inköp. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ricotta-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: korrekt identifiering via process och dokumenterat foto; ej påstående om exakt sammansättning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.eggplant-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig engelsk term med brittisk motsvarighet.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.eggplant-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll matlagningsuppgiften men gör alternativen till rimliga handgrepp. Återanvänder foto av rostad aubergine och tahini före sammanblandning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.eggplant-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: skiljer botanisk identitet från handelsform.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.eggplant-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll mekanismen men skilj bättre från föregående beredningsfråga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tomatillo-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll faktakärnan; lägg till foto så att det papperslika höljet syns. Återanvänder hel frukt med hölje, samt delade frukter.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tomatillo-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör alla distraktorer till frukter som faktiskt kan tänkas användas i grön sås.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tomatillo-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätt upprepad ja/nej-identifikation med konkret förberedelse. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tomatillo-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: en rimlig substitution som förklarar varför färgen inte är tillräcklig.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pak-choi-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Visa de två växtdelarna på bilden och behåll tydligt botaniskt mål. Både blad och breda bladstjälkar syns i helbild.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pak-choi-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: konkret ordning vid wokning och förklarar varför.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pak-choi-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll termfrågan men använd etablerade svenska grönsaksnamn.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pak-choi-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör förklaringen mindre mekanisk och alternativen till rimliga orsakspåståenden.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.endive-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förtydliga att mörkret hämmar klorofyllutvecklingen, inte nödvändigtvis skapar formen på egen hand.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.endive-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: huvudets anatomi förklaras med kontrast till roten. Fotot visar det kompakta bladhuvud som frågan avser, inte själva roten.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.endive-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör alternativen till hela blad och använd naturlig formulering.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.endive-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tydlig översättning av fransk och nederländsk benämning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.romanesco-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: karakteristiska spiralgrupper förklaras utan påstående om exakta proportioner. Helbild visar typisk form; närbild i 02 visar mindre koner.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.romanesco-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förtydliga ordet självliknande genom närbild och vardagligare svar. Närbild visar självlikheten utan att kapa en relevant detalj.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.romanesco-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: praktisk jämnstorlek vid rostning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.romanesco-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ge en tydligare fråga om råvarugrupp och naturliga alternativ. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.edamame-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll korrekt skördestadium, kortare alternativ med parallell grammatik.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.edamame-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förtydliga att bönorna ska vara tillagade och att baljan inte hör hemma i salladen. Både balja och skalade bönor är synliga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.edamame-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: japansk term bryts ned i översatta delar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.edamame-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Det gamla svaret närmast släkt är oprecist; fråga efter samma art.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fava-bean-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: de båda engelska namnen översätts.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.fava-bean-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Precisera egyptisk tradition, undvik absurda distraktorer.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fava-bean-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: brett typiskt drag med uttrycklig sortreservation. Fröet syns i den öppnade baljan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fava-bean-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: relevant skillnad i vattenhalt och beredningsbehov utan riskfyllda kokråd.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.chestnut-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Facit måste svara på varför, inte bara ange ett ämne.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chestnut-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: jämförande praktisk konsistensfråga med andra nötter.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.chestnut-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: riktig sammansättningskontrast.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.chestnut-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Kortare, vardaglig termfråga; behåll säker avgränsning till köksråvara.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.eggplant-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll bildfrågan: dokumenterad variant, korrekt reservation om sortvariation.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tomatillo-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: foto och kulinarisk ledtråd; ingen bestämning av okänd växt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pak-choi-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: dokumenterad hel råvara och relevant jämförelse med salladskål och mangold.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.endive-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: dokumenterat huvud och relevanta cikoriaalternativ.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.romanesco-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: dokumenterat helhuvud, visuell igenkänning utan enbart termkunskap.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.edamame-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: foto visar uttryckligen balja och bönor, förklarar vad som äts.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.fava-bean-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: dokumenterad öppnad balja och rimliga alternativ.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.chestnut-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Undvik ännu en fråga om stärkelse; visa rostade matkastanjer och fråga efter handgrepp inför puré. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sunchoke-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Förtydliga vad som verkligen menas med knöl: fråga om stamknöl och jämför med rot.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sunchoke-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: testar familjetillhörighet, inte samma botaniska kunskapsbit som 01.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sunchoke-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör alternativen till rimligare tillagningsmetoder.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sunchoke-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: konkret koppling till enzymatisk brunfärgning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sweet-potato-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: klar skillnad mellan lagringsrot och stamknöl.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sweet-potato-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: korrekt sortvariation; lägg till relevant källkoppling vid behov.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sweet-potato-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: jämför torr och våt tillagning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sweet-potato-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: svensk synonym, botanisk kontrast.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.zucchini-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: korrekt skördestadium och skalets utveckling.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.zucchini-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Den gamla distraktorn att kasta allt kött är absurd; jämför vanliga förberedelser.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.zucchini-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Korrigera ofullständig fysik: fuktig yta och avdunstning; gör felalternativen jämförbara.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.zucchini-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll skördestadium men gör kontrasten realistisk.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.butternut-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Tydligt längdsnitt behövs för att lokalisera fröhålan. Längdsnitt visar den aktuella fröhålan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.butternut-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Knyt handgreppet till rätt del och använd jämförbara alternativa delar. Samma längdsnitt förklarar varför halsen är lätt att tärna.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.butternut-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Jämför faktiskt skördestadium och konsistens i stället för andra växtfamiljer.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.butternut-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll praktiskt val men skriv distraktorer som möjliga matlagningsmetoder.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.asparagus-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: pedagogiskt foto med exakt referens till skottet.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.asparagus-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll odlingsprincip och lägg till foto av vit och grön sparris. Nytt jämförelsefoto av båda odlingsformerna, inte dokumentation av själva odlingen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.asparagus-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydligt handgrepp utan överdrivet exakt mått.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.asparagus-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: användbar koppling mellan tjocklek och tillagningstid.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.leek-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: exakt anatomi i vardagligt språk. Helbilden visar den långa ljusa delen frågan avser; inte ett genomskuret lager.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.leek-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: vanlig kökssituation, fyra parallella åtgärder.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.leek-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Nytt variationsmål: tidigare facit om mild lökbas var alltför givet. Förklara fransk term. Varianttyp ändrad till terminology; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.leek-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll tillämpning av svettning, inte en orsak-om-fråga. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mung-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll enkel grundkunskap om baljväxter; relevant för senare frågor om fröets stärkelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.mung-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: koppling mellan böna och vanliga groddar, ingen groddningsinstruktion.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.mung-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: distinkt kunskap om stärkelse som nudelråvara.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.mung-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: viktig ingredienskontroll eftersom glasnudlar även kan tillverkas av annan stärkelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.beetroot-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: exakt pigmentfråga med förklaring av skillnaden mot antocyaniner.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.beetroot-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: naturlig kökssituation och mekanism, kopplar till vattenlöslighet.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.beetroot-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktisk lösning och tydlig återkoppling om färgöverföring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.beetroot-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Använd ett faktiskt exempel på en gul beta och undvik felaktig artidentifiering utifrån färg. Nytt dokumenterat foto av gulbetans gula inre.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sunchoke-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterat foto, igenkänning utan påstående om unik form.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sweet-potato-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: två dokumenterade sorter, ingen slutsats om insidans färg.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.zucchini-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: foto visar en dokumenterad grön handelsvariant.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.butternut-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterad hel pumpa, annan vinkel än det nya längdsnittet.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.asparagus-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterade skott i tillagningsmiljö.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.leek-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydligt foto av hela purjolökar, inte en ensam obestämd del.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.mung-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterade hela frön och relevanta baljväxtalternativ.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.beetroot-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterat foto av sorten Bulls Blood; återkopplingen avser just fotot.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.savoy-cabbage-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt den anglicistiska förklaringen och precisera typisk skillnad mot vitkål.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.savoy-cabbage-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: exakt praktisk åtgärd inför kåldolmar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.savoy-cabbage-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: huvudkål, tydlig kategori och begreppsförklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.savoy-cabbage-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: konkret synlig del att tunna ut; klassificera som tillämpning snarare än mekanism. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.black-salsify-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: klar växtdelsfråga utan okänd arts ätlighet.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.black-salsify-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: exakt hänvisning till rätt detalj i fotot.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.black-salsify-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: konkret åtgärd och rimlig mekanism.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.black-salsify-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tillagning för önskad konsistens i sås.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.green-lentils-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: praktisk jämförelse mellan två linstyper; komplettera med jämförande råvarufoto. Nytt jämförelsefoto av hela och delade linser före kokning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.green-lentils-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Rätta grammatik i alternativ, gör alla alternativen till möjliga linspreparat.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.green-lentils-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: baljväxtens form förklarar skillnaden i tillagning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.green-lentils-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ersätt upprepad linstypsfråga med ursprungsbeteckning, så att inte alla små gröna linser kallas Puy. Varianttyp ändrad till culture; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.portobello-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: artkontrast, uttryckligen odlad handelsvara.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.portobello-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig referens till hattens undersida och mörka skivor.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.portobello-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: konkret hel hatt som tillämpning; ramen gäller odlade svampar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.portobello-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "De gamla svaren om fotens riktning och hattens riktning var delvis överlappande; renodla orienteringen. Visar undersidan uppåt; foten sitter kvar på bilden, därför är den en orienteringsbild snarare än en färdig fylld svamp.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.savoy-cabbage-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterad närbild och visuell igenkänning med reservation om variation.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.black-salsify-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt upprepad bildfråga om färg till tysk råvaruterm; behåll bildkopplingen som förklaring av namnet. Varianttyp ändrad till terminology; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.green-lentils-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: foto och användning ger naturlig visuell igenkänning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.portobello-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Kalla delarna skivor i återkopplingen, inte radiella blad i frågan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.turnip-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: försiktig färgkontrast utan absolut sortregel.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.turnip-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktiskt val av späd, tunnskivad majrova.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.turnip-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Den tidigare frågan efter förtjockad del nära markytan gav nästan inget nytt; fråga om växtdel som ofta slängs. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens. Befintligt foto visar bara rotfrukterna, inte de efterfrågade bladen; bilden finns kvar i 05.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.turnip-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: översätter alla fyra relevanta engelska rotfruktsnamn.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.root-parsley-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: relevant aromkontrast i den färdiga purén.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.root-parsley-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll foto och praktiskt användningsområde, men jämför verkliga kryddörter.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.root-parsley-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: odlingsmål för pålroten, tydlig kontrast.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.root-parsley-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: föredömlig uppdelning av den tyska termen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pumpkin-seeds-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt trivial färgfråga mot användbar termfråga; översätt även spanska. Varianttyp ändrad till terminology; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pumpkin-seeds-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig praktisk koppling mellan krämig soppa och krispig topping.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pumpkin-seeds-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ge foto av de oskalade fröna och precisera fröskalet. Nytt foto av det synliga ljusa fröskalet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pumpkin-seeds-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: annan användning än topping, förklarar fett och fasta partiklar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pimenton-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll mekanismen och knyt den till dokumenterat foto av själva kryddan, inte bevis för rökprocess. Nytt dokumenterat foto av den skyddade kryddan, inte bevis för rökprocessen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pimenton-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Specificera skyddad produkt och översätt också chilipulvrets benämning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pimenton-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: geografiskt ursprung och skyddad beteckning utan slutsats från utseendet.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pimenton-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: skiljer röksmak från hetta, fotografiet av stark variant används inte här.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.black-cardamom-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll skillnaden men gör alla svar till jämförbara kapselkaraktärer.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.black-cardamom-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: korrekt ursprung till den rökiga aromen och traditionellt tillverkningssätt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.black-cardamom-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "De gamla distraktorerna innehöll två kryddor som inte låg på fotot; fråga utan att begränsa till två synliga alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.black-cardamom-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: badi elaichi översätts till stor kardemumma på hindi.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.turnip-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ta bort kålrot som konkurrerande utseendealternativ eftersom foto av en hel lila rot inte visar köttets färg.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.root-parsley-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterade rötter och blad, kombinerar synlig form med angiven arom.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pumpkin-seeds-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterat foto av gröna kärnor, kontrast mot det nya fotot av hela frön.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.black-cardamom-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterat jämförelsefoto och tydlig riktning i bilden.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.rutabaga-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: klassisk svensk rotmosbas och förklaring av kombinationen med potatis.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.rutabaga-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: brittisk/nordamerikansk termkontrast.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.rutabaga-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: jämnstora bitar och bryning, märk att frågan avser förberedelse inför ugnsrostning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.rutabaga-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: typiskt fruktkött med reservation om skalfärg; sök lämplig snittbild. Nytt foto av kålrotens inre; inte bara skalfärgen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.kale-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig skillnad mellan lösbladig kål och huvudkål.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.kale-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör alternativen till naturliga arbetssteg och återkopplingen till nyttan med de grova nerverna.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.kale-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: krusighet som typisk form hos just den avbildade grönkålen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.kale-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: engelsk termöversättning inklusive chard.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.shallot-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: typisk samlad form, uttrycklig sortvariation. Dokumenterat kluster visar den samlade formen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.shallot-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: konkret användning i vinaigrette och rimliga lökvarianter.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.shallot-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: fransk term med kontrast mot vitlök.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.shallot-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör orsak och alternativ mer naturliga; konkret anknytning till sås och silning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.black-beans-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: specifikt engelskt handelsnamn, bra alternativ bland bönor och linser.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.black-beans-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: direkt översättning av frijoles negros i två delar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.black-beans-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Rätta den tidigare inkonsekventa frågan om torkade frön där alternativ redan var kokta; praktiskt val vid inköp. Foto av torkade bönor skulle vara missvisande när frågan handlar om färdigkokta bönor på burk; det finns kvar i 05.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.black-beans-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt upprepad namnskillnad mellan böna/lins mot konsistensfråga om soppa. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.risotto-rice-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: rissort och alternativa klassiska sorter.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.risotto-rice-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: stärkelse förklaras, dokumenterat Arboriofoto.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.risotto-rice-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: korrekt översättning av al dente och skillnad mellan korn och vätska; använd färdig risotto som kontext utan att påstå att tuggmotstånd syns. Färdig risotto som konkret illustration, fotografiet visar inte hur kornen känns när man biter i dem.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.risotto-rice-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör långa villkoret kortare och jämför tillagade konsistenser i parallella alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.rutabaga-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterad planta, inget löfte om att alla har lila skal.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.kale-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt duplicerad bildfråga till svartkål med italiensk term och verkligt fotomotiv. Varianttyp ändrad till terminology; tidigare svar är inte likvärdig evidens. Nytt foto av svartkål; skylt med sortnamnet ligger utanför beskärningen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.shallot-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: korrekt dokumenterad grupp av lökar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.black-beans-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: dokumenterade torkade bönor; storlek och form är vägledning, inte säker artbestämning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.risotto-rice-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Den tidigare frågan upprepar 01 och 02; använd en praktisk konsistensfråga utan beroende av ett rått risfoto. Foto av rått Arborioris visar inte hur tjock en färdig risotto är; det finns kvar i 02.",
+      "migration": "conservative-review-required"
+    }
+  ],
+  "entityChanges": [
+    {
+      "id": "concept.ricotta",
+      "fields": [
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.eggplant",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.tomatillo",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.romanesco",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.fava-bean",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.chestnut",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.sunchoke",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.zucchini",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.butternut",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.asparagus",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.leek",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.beetroot",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.black-salsify",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.green-lentils",
+      "fields": [
+        "assetIds",
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.pumpkin-seeds",
+      "fields": [
+        "assetIds",
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.pimenton",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.rutabaga",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.kale",
+      "fields": [
+        "assetIds",
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.black-beans",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.risotto-rice",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    }
+  ],
+  "newAssets": [
+    "asset.butternut-section",
+    "asset.asparagus-white-green",
+    "asset.beetroot-yellow",
+    "asset.romanesco-detail",
+    "asset.green-lentils-comparison",
+    "asset.pimenton-photo",
+    "asset.pumpkin-seeds-whole",
+    "asset.kale-lacinato",
+    "asset.rutabaga-section"
+  ],
+  "newSources": [
+    "source.tomatillo-prep-umn",
+    "source.taameya-tasteatlas",
+    "source.chestnut-peel-bbc",
+    "source.poireau-dictionary",
+    "source.beet-betalain-cultivars",
+    "source.puy-pdo",
+    "source.schwarzwurzel-dictionary",
+    "source.pepita-dictionary",
+    "source.cavolo-nero-dictionary",
+    "source.beans-cooked-umd",
+    "source.black-bean-soup-purdue",
+    "source.risotto-loosen-arch"
+  ],
+  "limitations": "Redaktionell modellgranskning. Individuell granskning av 154 frågor i detta pass; 667/1 022 är nu individuellt slutgranskade i 5K. Övriga 355 frågor återstår. Revisionsbeslut är inte tillstånd för semantisk ekvivalens eller migration i 5L."
+}

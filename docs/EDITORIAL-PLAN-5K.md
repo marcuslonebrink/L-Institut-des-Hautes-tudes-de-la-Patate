@@ -10,8 +10,8 @@ Utgångspunkt: 0.9.0, 1 022 frågor, 220 kunskapskoncept. Målet är en stringen
 | 5K.2 | Fonder och såser | 118 | Lokalt verifierad kandidat 0.9.2 |
 | 5K.3 | Matens kemi | 103 | Lokalt verifierad kandidat 0.9.3 |
 | 5K.4 | Råvarukunskap del 1 (t.o.m. concept.paneer) | 155 | Lokalt verifierad kandidat 0.9.4 |
-| 5K.5 | Råvarukunskap del 2 (fr.o.m. concept.ricotta) | 154 | Nästa |
-| 5K.6–7 | Smak och matkultur (två pass vid konceptgränser) | 245 | Återstår |
+| 5K.5 | Råvarukunskap del 2 (fr.o.m. concept.ricotta) | 154 | Lokalt verifierad kandidat 0.9.5 |
+| 5K.6–7 | Smak och matkultur (två pass vid konceptgränser) | 245 | 5K.6 nästa, 5K.7 återstår |
 | 5K.8 | Bageri och konditori | 110 | Återstår |
 | 5K.9 | Tvärgående slutkontroll, överlapp, käll- och bildgrind, revisionssammanställning inför 5L | Alla 1 022 | Återstår |
 
@@ -24,6 +24,8 @@ Efter 5K.2: 255 unika individuellt granskade frågor (130 reviderade, 125 bevara
 Efter 5K.3: 358 unika individuellt granskade frågor (201 reviderade, 157 bevarade); 664 återstår. Äggkrämsfacit förtydligat, fem varianttyper ändrade och åtta nya CC-foton. Samma konservativa migrationsgrind gäller. Se [5K.3:s verifiering](VALIDATION-STAGE-5K3.md).
 
 Efter 5K.4: 513 unika individuellt granskade frågor (267 reviderade, 246 bevarade); 509 återstår. Tofu-facitet förtydligat, elva varianttyper ändrade, sju nya CC-foton och sex återanvända foton i nya frågekopplingar. Se [5K.4:s verifiering](VALIDATION-STAGE-5K4.md).
+
+Efter 5K.5: 667 unika individuellt granskade frågor (334 reviderade, 333 bevarade); 355 återstår. Hela råvaruområdet (309 frågor) granskat. Rättat den inkonsekventa frågan om torkade svarta bönor och färdigkokta svarsalternativ; tretton varianttyper ändrade, nio nya CC-foton. Se [5K.5:s verifiering](VALIDATION-STAGE-5K5.md).
 
 ## Bildinventering
 
