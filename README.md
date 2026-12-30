@@ -8,6 +8,8 @@ Institutet kombinerar fyralternativsfrågor, förklarande återkoppling, illustr
 
 ## Utvecklingsstatus
 
+Etapp 5F.2: [konkret frågereferens och pedagogiskt bildstöd](docs/VALIDATION-STAGE-5F2.md) – ny 0.5.2-kandidat: en förtydligad kålrabbifråga med befintligt CC-foto, 554 frågor och 66 unika bilder (67 bildstödda frågor). Utökad [redaktionell standard](docs/EDITORIAL-STANDARD.md) gäller inför 5G. Ingen aktivering eller ny APK. Förhandsvisning (startar med den reviderade frågan): `node scripts/build-bank-preview.mjs output.html 0.5.2`.
+
 Etapp 5F.1: [språk- och frågegranskning](docs/VALIDATION-STAGE-5F1.md) – ny 0.5.1-kandidat med alla 554 frågor individuellt granskade (540 reviderade, 14 bevarade), 124 koncept, 164 källor och identiska 66 bilder. [Redaktionell standard](docs/EDITORIAL-STANDARD.md) gäller all fortsatt expansion. Fråge-ID och facit-ID är bevarade; samlad aktivering 5L kräver revisionsmedveten historikmigration, inte enbart tidigare strikt additiv migrering. Ingen ny APK. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.5.1`.
 
 Etapp 5F: [fjärde kunskapsexpansionen](docs/VALIDATION-STAGE-5F.md) – ny separat 0.5.0-kandidat med 124 koncept, 554 frågor, 158 faktakällor och 66 bilder (64 CC-fotografier + två originaldiagram). 24 nya koncept, 112 nya frågor och 16 nya licensierade fotografier. Exakt additivt relativt 0.4.0; 178 lokala kärntester, schemagrind och offlineförhandsvisning. Ingen aktivering, migration eller ny APK. Arbetsmål minst 1 000 frågor genom 5J, samlad granskning i 5K och aktivering i 5L. Förhandsvisning: `node scripts/build-bank-preview.mjs output.html 0.5.0`.

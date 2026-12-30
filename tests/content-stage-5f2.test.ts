@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import type { ContentPack } from "../core/content/types.ts";
+import { validateContentPack } from "../core/content/validator.ts";
+import { validatePackTransition } from "../core/content/transition.ts";
+import { assertAdditiveExpansion } from "../core/study/expansion.ts";
+import { imageCredit } from "../core/content/image-credits.ts";
+
+const directory=(v:string)=>new URL(`../content/candidates/gastronomy-core-${v}/`,import.meta.url);
+const read=(v:string,path:string)=>readFile(new URL(path,directory(v)));
+const pack:ContentPack=JSON.parse(await read("0.5.2","pack.json").then(b=>b.toString("utf8")));
+const previous:ContentPack=JSON.parse(await read("0.5.1","pack.json").then(b=>b.toString("utf8")));
+const active:ContentPack=JSON.parse(await read("0.3.0","pack.json").then(b=>b.toString("utf8")));
+
+test("5F.2 changes only the intended question; source, answer IDs, concept and licensed image bytes remain unchanged",async()=>{
+  const validation=await validateContentPack(pack,{mode:"release",readAsset:path=>read("0.5.2",path)});
+  assert.equal(validation.ok,true);
+  assert.deepEqual(validation.diagnostics,[]);
+  assert.deepEqual(validatePackTransition(previous,pack),{ok:true,diagnostics:[]});
+  assert.deepEqual(validatePackTransition(active,pack),{ok:true,diagnostics:[]});
+  assert.throws(()=>assertAdditiveExpansion(active,pack),{code:"invalid-expansion"});
+  assert.equal(pack.questions.length,554);
+  assert.equal(pack.assets.length,66);
+  assert.equal(pack.questions.filter(q=>q.assetId).length,67);
+  const old=previous.questions.find(q=>q.questionId==="question.kohlrabi-01")!;
+  const current=pack.questions.find(q=>q.questionId===old.questionId)!;
+  assert.equal(current.revision,old.revision+1);
+  assert.equal(current.variantKind,"mechanism");
+  assert.equal(current.assetId,"asset.kohlrabi-photo");
+  assert.equal(current.correctOptionId,old.correctOptionId);
+  assert.deepEqual(current.options.map(o=>o.optionId),old.options.map(o=>o.optionId));
+  assert.equal(current.options.find(o=>o.optionId===current.correctOptionId)!.text,"En stam");
+  assert.match(current.prompt,/runda, ätliga delen.*på bilden/);
+  assert.match(current.rationale,/stam har vuxit sig tjock och rund ovanför marken/);
+  const {revision,prompt,options,rationale,assetId,...rest}=current;
+  const {revision:prevRev,prompt:prevPrompt,options:prevOptions,rationale:prevRationale,...oldRest}=old;
+  assert.deepEqual(rest,oldRest);
+  assert.deepEqual({...pack,contentVersion:previous.contentVersion,questions:pack.questions.map(q=>q.questionId===old.questionId?old:q)},previous);
+  assert.equal(pack.questions.filter(q=>q.conceptId===current.conceptId&&!q.assetId).length,3);
+  assert.equal(pack.questions.filter(q=>q.conceptId===current.conceptId&&q.variantKind==="visual-identification").length,1);
+  const asset=pack.assets.find(a=>a.assetId===current.assetId)!;
+  assert.ok(asset.neutralAltText&&!asset.neutralAltText.includes("förtjockade stammen"));
+  assert.equal(imageCredit(asset).licenseLabel,"CC BY 2.0");
+  assert.ok(pack.concepts.find(c=>c.conceptId===current.conceptId)!.assetIds.includes(asset.assetId));
+  for(const a of pack.assets)assert.deepEqual(await read("0.5.2",a.path),await read("0.5.1",a.path));
+  assert.deepEqual(await read("0.5.2","photo-credits.json"),await read("0.5.1","photo-credits.json"));
+});

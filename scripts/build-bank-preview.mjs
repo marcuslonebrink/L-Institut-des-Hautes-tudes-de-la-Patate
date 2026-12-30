@@ -7,16 +7,16 @@ import { resolve } from "node:path";
 import { validateContentPack } from "../core/content/validator.ts";
 import { validatePackTransition } from "../core/content/transition.ts";
 const version=process.argv[3]??"0.2.0";
-if(!["0.2.0","0.3.0","0.4.0","0.5.0","0.5.1"].includes(version))throw Error("Unknown candidate version");
+if(!["0.2.0","0.3.0","0.4.0","0.5.0","0.5.1","0.5.2"].includes(version))throw Error("Unknown candidate version");
 const dir=new URL(`../content/candidates/gastronomy-core-${version}/`,import.meta.url);
-const previous=version==="0.2.0"?"../content/packs/gastronomy-core/pack.json":version==="0.3.0"?"../content/candidates/gastronomy-core-0.2.0/pack.json":version==="0.4.0"?"../content/candidates/gastronomy-core-0.3.0/pack.json":version==="0.5.0"?"../content/candidates/gastronomy-core-0.4.0/pack.json":"../content/candidates/gastronomy-core-0.5.0/pack.json";
+const previous=version==="0.2.0"?"../content/packs/gastronomy-core/pack.json":version==="0.3.0"?"../content/candidates/gastronomy-core-0.2.0/pack.json":version==="0.4.0"?"../content/candidates/gastronomy-core-0.3.0/pack.json":version==="0.5.0"?"../content/candidates/gastronomy-core-0.4.0/pack.json":version==="0.5.1"?"../content/candidates/gastronomy-core-0.5.0/pack.json":"../content/candidates/gastronomy-core-0.5.1/pack.json";
 const old=JSON.parse(await readFile(new URL(previous,import.meta.url),"utf8"));
 const pack=JSON.parse(await readFile(new URL("pack.json",dir),"utf8"));
 const readAsset=path=>readFile(new URL(path,dir));
 const checked=await validateContentPack(pack,{mode:"release",readAsset});
 if(!checked.ok || checked.diagnostics.length || !validatePackTransition(old,pack).ok)throw Error("Invalid expansion candidate");
-const output=process.argv[2];if(!output)throw Error("Usage: node scripts/build-bank-preview.mjs output.html [0.2.0|0.3.0|0.4.0|0.5.0|0.5.1]");
-const editorial=version==="0.5.1";
+const output=process.argv[2];if(!output)throw Error("Usage: node scripts/build-bank-preview.mjs output.html [0.2.0|0.3.0|0.4.0|0.5.0|0.5.1|0.5.2]");
+const editorial=version==="0.5.1"||version==="0.5.2";
 const revisionById=new Map(pack.questions.map(q=>[q.questionId,q.revision]));
 const originalIds=old.questions.filter(q=>!editorial||revisionById.get(q.questionId)===q.revision).map(q=>q.questionId);
 const pictureData=Object.fromEntries(await Promise.all(pack.assets.map(async a=>[a.assetId,`data:${a.mediaType};base64,${(await readAsset(a.path)).toString("base64")}`])));
@@ -89,7 +89,7 @@ function tab(view){const active=view==="quiz";el("quiz-tab").setAttribute("aria-
 el("quiz-tab").onclick=()=>tab("quiz");el("library-tab").onclick=()=>tab("library");
 for(const t of pack.topics){for(const id of ["topic","library-topic"]){const opt=node("option",t.title);opt.value=t.topicId;el(id).append(opt)}}
 let pool=[],queue=[],current=null,answered=0,correct=0,submitted=false,previous=null;
-function resetPool(first=false){const scope=el("scope").value,topic=el("topic").value,pictures=el("pictures-only").checked;pool=pack.questions.filter(q=>(scope==="all"||!originals.has(q.questionId))&&(!topic||concepts.get(q.conceptId).topicIds.includes(topic))&&(!pictures||q.assetId));queue=shuffle(pool);answered=0;correct=0;previous=null;if(first){const i=queue.findIndex(q=>q.assetId);if(i>0)[queue[0],queue[i]]=[queue[i],queue[0]]}el("available").textContent=pool.length+" frågor i urvalet";showNext(false)}
+function resetPool(first=false){const scope=el("scope").value,topic=el("topic").value,pictures=el("pictures-only").checked;pool=pack.questions.filter(q=>(scope==="all"||!originals.has(q.questionId))&&(!topic||concepts.get(q.conceptId).topicIds.includes(topic))&&(!pictures||q.assetId));queue=shuffle(pool);answered=0;correct=0;previous=null;if(first){const i=queue.findIndex(q=>q.assetId);if(i>0)[queue[0],queue[i]]=[queue[i],queue[0]]}el("available").textContent=pool.length+(pool.length===1?" fråga i urvalet":" frågor i urvalet");showNext(false)}
 function scoreboard(){el("answered").textContent=answered+" besvarade · "+correct+" rätt"}
 function showNext(focus=true){scoreboard();el("question-card").hidden=!pool.length;el("empty").hidden=!!pool.length;if(!pool.length){current=null;return}if(!queue.length){queue=shuffle(pool);if(queue.length>1&&queue[0].questionId===previous)[queue[0],queue[1]]=[queue[1],queue[0]]}current=queue.shift();previous=current.questionId;submitted=false;el("feedback").hidden=true;el("feedback").className="feedback";el("submit").hidden=false;el("submit").disabled=true;el("skip").hidden=false;el("options").disabled=false;el("question-prompt").textContent=current.prompt;el("caption").hidden=true;el("caption").textContent="";const image=assets.get(current.assetId);el("question-image").hidden=!image;if(image){el("question-img").src=pictureData[image.assetId];el("question-img").alt=image.neutralAltText}else{el("question-img").removeAttribute("src");el("question-img").alt=""}
 const list=el("option-list");list.replaceChildren();for(const o of shuffle(current.options)){const lab=node("label",undefined,"option"),input=node("input"),txt=node("span",o.text,"option-text");input.type="radio";input.name="answer";input.value=o.optionId;input.addEventListener("change",()=>{for(const l of list.children)l.classList.toggle("selected",l.querySelector("input").checked);el("submit").disabled=false});lab.append(input,txt);list.append(lab)}if(focus)el("question-prompt").focus({preventScroll:false})}

@@ -1,13 +1,22 @@
 # Redaktionell standard – Institutets frågor
 
-Införd 2026-12-30 efter fysisk användning av Androidappen. Gäller alla nya och reviderade frågor före publicering, även bildfrågor.
+Införd 2026-12-30 efter fysisk användning av Androidappen; förtydligad samma dag med konkret referens och pedagogiskt bildstöd (5F.2). Gäller alla nya och reviderade frågor före publicering, även bildfrågor.
 
 ## En fråga ska gå att säga högt
 
 - Fråga efter en sak. Skriv som en kunnig svensk matlagningslärare skulle tala med en nyfiken elev. Läs meningen högt och pröva om den är naturlig.
 - Använd konkreta situationer (”Svampen släpper mycket vatten i pannan. Vad gör du?”) hellre än långa hypotetiska instruktioner. Behåll villkor som avgör facit; korthet får inte skapa tvetydighet.
 - Byt onödigt abstrakta uttryck som ”vilken beskrivning är mest träffsäker”, ”vilken egenskap bör särskilt beaktas” och ”enligt den gastronomiska principen” mot vardaglig, idiomatisk svenska. Behåll facktermer när de lär något.
+- Skilj på svår kunskap och svår frågeformulering. Eleven ska kunna förstå exakt vad som efterfrågas utan att redan behärska den botaniska, kemiska eller kulinariska facktermen som testas. Använd vardagliga ord för den konkreta delen eller företeelsen (”den runda, ätliga delen” i stället för en vag ”utbuktning”) och ställ alternativen som tydliga kategorier.
 - Genuint olika frågevarianter ska pröva vad, hur, varför eller igenkänning, inte samma ordfråga fyra gånger.
+
+## Bilder som hjälper eleven att förstå frågan
+
+- Använd bildstöd när utseende, form, växtdelar, snitt, konsistens eller en synlig förändring är central, särskilt när det annars är svårt att veta vad frågan avser. Bilden ska hjälpa eleven att förstå frågan, inte bara dekorera den. Även mekanism- och tillämpningsfrågor kan ha bildstöd utan att bli bildidentifieringsfrågor.
+- Välj ett tydligt, sakkontrollerat fotografi av rätt motiv där den avsedda delen syns. Hänvisa till den konkreta detaljen i frågan och knyt gärna återkopplingen till vad eleven ser. Återanvänd en rättighetsklarerad bild när den fyller syftet; välj en alternativ vinkel eller närbild om den befintliga inte gör det.
+- Bilden får ge samma naturliga ledtrådar som en verklig råvara, men inga etiketter, filnamn, figurbeskrivningar eller alttexter får explicit avslöja facit före svar. Alttexten ska beskriva det som syns neutralt, även för en elev som inte kan se bilden. Bildkrediter och facitanknuten bildbeskrivning visas efter svar.
+- Använd verkliga fotografier med verifierad rättighet och korrekt attribution enligt bildpolicyn i 5A.1. Beskärningen måste bevara de relevanta delarna. Om ingen lämplig bild finns: gör frågan begriplig på egna ben, eller skjut upp frågan hellre än att använda en missvisande bild.
+- Att visa en bild innebär inte automatiskt att en ny eller självständig kunskapsvariant har skapats. Bevara andra frågor utan bild så att kunskapen kan prövas även utan visuella ledtrådar.
 
 ## Fyra svar som känns som verkliga alternativ
 
