@@ -1,0 +1,1605 @@
+{
+  "stage": "5K.2",
+  "baseVersion": "0.9.1",
+  "candidateVersion": "0.9.2",
+  "date": "2026-12-30",
+  "reviewScope": [
+    "topic.sauces"
+  ],
+  "questionCount": 118,
+  "revised": 72,
+  "retained": 46,
+  "questions": [
+    {
+      "questionId": "question.mirepoix-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Tydlig klassisk ingrediensfråga; kompletteras med foto där just de tre grönsakerna syns. Nytt CC-foto av dokumenterat motiv med just tre grönsaker.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mirepoix-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Förenkla frågan och svaren: testa syftet, inte elevens förståelse av ordet extrahera.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mirepoix-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Frågan upprepar ingredienserna i 01; fokusera på storlek och användning. Varianttypen ändras till application eftersom den nya frågan gäller praktiskt snittval; kräver ny evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.roux-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: begriplig, kort ingrediensfråga med översättning och kulinarisk betydelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.roux-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Gör alternativen till konkreta handgrepp; förtydliga att rouxen tillagas utan att brynas. Nytt CC-foto visar det färdiga förstadiet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.roux-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: jämför fyra mekanismer och förklarar stärkelsens roll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.fond-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Behåll: lättbegriplig definition med funktion. Nytt CC-foto visar att det är den silade vätskan som avses.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fond-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Rätta inkongruensen mellan hur-fråga och alternativen, skilj rostning från mild tillagning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fond-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: tydlig praktisk igenkänning av fond som bas.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.reduktion-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: tydlig definition och svensk betydelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.reduktion-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Den gamla situationen upprepade exakt saltmekanismen i 03; låt eleven förutse smakbalans vid reduktion.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.reduktion-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: numerisk tillämpning, bra förklaring med skillnad mellan salt och flyktiga aromer.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bechamel-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: kontrasterar andra verkliga grundsåser, entydig. Nytt CC-foto visar grundsåsens konsistens; ingredienserna efterfrågas, inte visuell gissning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bechamel-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Velouté kan också berikas med ost; avgränsa avsikten till mjölkbaserad gratängsås.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bechamel-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tydlig praktisk kontrast till velouté, begriplig.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bechamel-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förenkla utan att ta bort facktermen i förklaringen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.veloute-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: svensk betydelse av velouté finns direkt efter facit.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.veloute-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tydlig anpassning till grönsaksfond och trovärdiga alternativa tekniker.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.veloute-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: avgränsad skillnad mellan två grundsåser och förklarar vätskan.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.veloute-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Undvik en fjärde nästan identisk stärkelsefråga; pröva samma mekanism i en konkret situation.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-blanc-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: definition och ordagrann översättning som användaren särskilt efterfrågat. Nytt CC-foto sätter såsen i ett konkret serveringssammanhang.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-blanc-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byt robotiska och orimliga alternativ mot konkreta konsekvenser för såsen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-blanc-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör den återstående åtgärden konkret och undvik ordet fettrik fas.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-blanc-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör alternativen till möjliga diagnoser; översätt emulsion till synligt resultat.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.vinaigrette-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: enkelt ordförklarande facit med tydlig svensk betydelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.vinaigrette-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätt abstrakta fasord och orimliga mekanismer med begriplig förklaring.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.vinaigrette-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: konkret praktisk tillsats och nyanserad förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.vinaigrette-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll frågans självständiga praktiska tillämpning, men förtydliga vad som skakas ihop.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-noisette-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: utmärkt ordagrann och kulinarisk förklaring utan nötmyt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.beurre-noisette-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätt vattenånga och bubblor med tänkbara fasta beståndsdelar; foto kan visa just partiklarna. Befintligt foto visar de brynta partiklarna separat så att detaljen blir begriplig.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-noisette-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tydlig smakbaserad valfråga; förklaringen översätter termen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.beurre-noisette-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll mekanismen men gör svaren idiomatiska och jämförbara.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mirepoix-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: bra kontrast mellan råvarukombination och snitt; förklaringen ger ett konkret exempel.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.roux-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byt ja/nej-liknande jämförelse mot doseringssituation; samma kunskapsmål om ljus och mörk roux. Nytt CC-foto visar hur färgen faktiskt kan utvecklas.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fond-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Vässa felsvaren och grammatiken; konkretisera saltets koncentration.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.reduktion-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byt onaturlig texturformulering och absurda alternativ mot olika effekter på smak och konsistens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.vinaigrette-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Foto visar tillsättning av olja, inte redan färdig emulsion; gör frågan till ett begripligt moment.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-noisette-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: fotografiet skiljer partiklar från fett; tydlig förklaring och översättning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.hollandaise-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: ingredienser och översättning är tydliga. Nytt CC-foto av en klassisk servering; ställer ingen fråga om ingredienser som färgen ensam inte belägger.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.hollandaise-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör alternativen rimliga konkurrerande förklaringar och svenska mindre akademisk.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.hollandaise-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: rätt tydlig jämförelse mellan två emulsioner.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.hollandaise-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Verkligt fel: gamla facit är substantivfrasen Den stabila emulsionen, inte ett svar på Vad har hänt. Korrigera texten i samma facit-ID och dokumentera.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mayonnaise-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Frågan rent fysikaliskt låter akademisk; formulera som observerbar konsistens och gör alternativen parallella. Nytt närbildsfoto av den observerbara konsistensen; mikromekanismen förklaras först efter svaret.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mayonnaise-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Rätta kongruensfel: alternativen börjar med De men frågan gäller äggulan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mayonnaise-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör svaren plausibla diagnoser, inte omöjlig karamellisering och stärkelse i olja.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mayonnaise-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: användbar exempel på kall sås; kort direkt förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.beurre-manie-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: översättning och ingredienser i förklaringen. Nytt CC-foto av den faktiska smör-mjölpastan, före upphettning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-manie-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byt stela ordval till konkret skillnad i köket.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-manie-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förbättra distraktorer: alternativen bör vara verkliga redningar; två kan användas, så efterfråga smör-mjölpasta. Avgränsar mot en redan tillagad roux.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.beurre-manie-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Pröva varför smör hjälper till att fördela mjölet i stället för att upprepa gelatinisering.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sabayon-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tillagningsfråga med italiensk term och konkret förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sabayon-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Rätta Den i alternativen och ge vispningen tydligt syfte.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sabayon-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: tydlig kontrast mot crème anglaise; praktiskt dessertval. Nytt CC-foto av verklig dessertservering; förutsättningarna skiljer den från crème anglaise.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sabayon-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: bra fråga om vattenbad och varför försiktig värme används.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bearnaise-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: tydlig och direkt om dragon. Förklaringen anger namnets geografiska betydelse utan att hävda att såsen uppfanns i Béarn; kompletterad ordbokskälla.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bearnaise-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: relevant såsfamilj.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bearnaise-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör distraktorer till plausibla syrliga reduktioner och förklaringen mindre robotisk.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bearnaise-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ersätt övernaturliga mekanismer med rimliga tillstånd. Korta, parallella diagnoser utan tydlig längdledtråd.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pesto-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: källbelagd ordöversättning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pesto-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: örtfrågan är tydlig; facit förankras i traditionen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pesto-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: klassisk mortelmetod; trovärdiga moderna redskap som alternativ.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pesto-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör svaren till direkta kontraster, med skillnad i konsistens och ingredienser.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.romesco-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: tydlig ingrediensfråga; katalansk tradition. Nytt CC-foto visar typisk konsistens och färg; ingredienserna är ledtråden, inte ett obelagt recept från fotot.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.romesco-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Mer konkreta alternativ för nötternas roll.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.romesco-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktisk kombination och tydlig regional avgränsning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.romesco-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: jämför fyra faktiska spanska regioner.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.espagnole-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll frågan, men ge svensk ordmening även när definitionen testas.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.espagnole-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Svarsalternativ a var grammatiskt och sakligt svagt; gör parallella jämförelser.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.espagnole-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt uppenbart orelaterade såser mot de andra grundsåserna; förklara demi-glace som kulinariskt begrepp.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.espagnole-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: bokstavlig översättning med viktig kontext.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bearnaise-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: bildstödd målbild av konsistens med relevant förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pesto-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Foto av mortel stödjer frågan; skilj denna variant från ren redskapsfråga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-gribiche-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig skillnad mot majonnäs; avser ingredienser, inte äggsäkerhet.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-gribiche-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Kapris är mjukare än inlagd gurka; undvik att påstå att båda är krispiga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-gribiche-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör distraktorerna till närliggande franska såser, behåll praktiskt val.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-gribiche-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Rätta kongruensen Mosa dem; låt alla alternativ vara tänkbara sätt att använda vitan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.salsa-verde-italian-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: bra direkt översättning, men mer konkret kulinarisk förklaring.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.salsa-verde-italian-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: regional ingrediensfråga med förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.salsa-verde-italian-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör jämförelsen parallell, undvik felsvar om varm äggsås och alltid dill.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.salsa-verde-italian-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: avgränsat praktiskt tillbehör.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.chimichurri-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: välvalda alternativa såsprofiler.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.chimichurri-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt alltför avlägsna matkulturer mot närliggande sydamerikanska traditioner; fråga efter särskild förknippning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chimichurri-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll kunskapsmålet om syra, gör alternativen till sensoriska effekter.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chimichurri-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll strukturfrågan; ta bort missvisande påstående om att pesto måste vara helt slät.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.monter-au-beurre-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Frågan upprepar redan svensk term; gör fransk term primär och förklara översättning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.monter-au-beurre-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Tunn kan antyda en redning snarare än montering; avgränsa att konsistens är tillräcklig och smak lagom.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.monter-au-beurre-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: direkt mekanism och värmekontroll; förtydliga i svarsalternativen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.monter-au-beurre-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig kontrast mellan smör och mjölblandning, förklarar teknik.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-gribiche-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: visuell variant stöds av ingrediensuppgifter och foto, hävdar inte identifiering enbart på utseende.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.salsa-verde-italian-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: foto och ingrediensledtrådar, korrekt regional avgränsning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.chimichurri-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: regional och ingrediensbaserad ledtråd tillsammans med foto.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-supreme-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: korrekt grundsås, förtydliga originalterm.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-supreme-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt orimligt brynt socker till närliggande smaksättningar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-supreme-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Rätta omvänd formulering rouxen reds med fond; mer trovärdiga tekniker.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-supreme-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Förenkla orsak till fondens smak och låt facit behålla béchamel. Gör förväxlingen konkret snarare än en allmän definitionsfråga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-mornay-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig ingrediensfråga om en såsfamilj.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-mornay-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: klassisk ostsås till gratäng, direkt förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-mornay-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt normal Mornay mot konkret formulering med närliggande vätskor.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-mornay-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör alternativen olika realistiska sätt att tillsätta ost; fråga efter slät sås.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.toum-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: ordöversättning; färg kan variera enligt konceptbeskrivningen. Ta bort absolut färgangivelse: oljan kan påverka färgen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.toum-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Trovärdiga ingredienser i stället för den färdiga toumen, förklaring knyter till teknik.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.toum-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: entydig skillnad mot klassisk äggbaserad majonnäs.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.toum-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktisk fråga, tydlig smakprofil.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-tomate-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: ordöversättning och klassisk roll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-tomate-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör alternativen till verkliga redningar och precisera äldre recept. Jämför verkliga redningar; undvik facit som enda korta namn.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-tomate-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt abstrakt kropp och absurda svar mot en konkret metod.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-tomate-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig kunskap om fem grundsåser, historiskt avgränsad tradition.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-mornay-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Kortare konkret bildfråga, inte omständlig dubbelexposition.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.toum-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt fast mot tjock; mer vardaglig återkoppling än fettfas/vätskefas.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-tomate-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Låt foto visa synliga bitar och pröva metod; gör alla svar till konkreta teknikval.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.napper-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: originalfras med direkt översättning. Nytt CC-foto av en dokumenterad nappé-servering; fråga om ordet, inte om fiskens tillagningsmetod.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.napper-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: central visuell detalj beskriven enkelt med översättning; prioritera skedfoto.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.napper-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktiskt skedprov för rätt konsistens; prioritera bild av spåret.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.napper-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll mekanismen, gör alternativ mindre absurda. Svar beskriver andra förtjockningsmekanismer eller tillstånd.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-soubise-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: enkel ingrediensfråga om löksåsen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-soubise-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: anger rätt variant av såsen; tydliga ingredienser som olika såsprofiler.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sauce-soubise-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Förenkla invecklad mening och pröva avsikt med färgen, behåll samma kunskapsmål.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-soubise-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: väl avvägd jämförelse av två béchamelbaserade såser.",
+      "migration": "unchanged"
+    }
+  ],
+  "entityChanges": [
+    {
+      "id": "concept.mirepoix",
+      "fields": [
+        "assetIds",
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.roux",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.fond",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.bechamel",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.beurre-blanc",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.hollandaise",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.mayonnaise",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.beurre-manie",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.sabayon",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.bearnaise",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.romesco",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.sauce-tomate",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.napper",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    }
+  ],
+  "newAssets": [
+    "asset.mirepoix-photo",
+    "asset.roux-photo",
+    "asset.roux-dark",
+    "asset.fond-photo",
+    "asset.bechamel-photo",
+    "asset.beurre-blanc-photo",
+    "asset.hollandaise-photo",
+    "asset.mayonnaise-photo",
+    "asset.beurre-manie-photo",
+    "asset.sabayon-photo",
+    "asset.romesco-photo",
+    "asset.napper-photo"
+  ],
+  "newSources": [
+    "source.mirepoix-duke",
+    "source.mayonnaise-packing",
+    "source.tomate-escoffier-original",
+    "source.bearnaise-larousse"
+  ],
+  "limitations": "Redaktionell modellgranskning. Individuell granskning av 118 frågor i detta pass; 255/1 022 är nu individuellt slutgranskade i 5K. Övriga 767 frågor återstår. Revisionsbeslut är inte tillstånd för semantisk ekvivalens eller migration i 5L."
+}

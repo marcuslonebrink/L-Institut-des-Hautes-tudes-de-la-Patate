@@ -25,6 +25,7 @@ Införd 2026-12-30 efter fysisk användning av Androidappen; förtydligad samma 
 
 - Ett entydigt rätt svar under de angivna förutsättningarna. Tre trovärdiga felaktiga alternativ, helst vanliga förväxlingar. Undvik uppenbara absurditeter, grammatisk ledtråd, upprepning av frågans formulering och systematisk längdskillnad.
 - Låt inte frågan innehålla sitt eget facit (”vilken teknik ger den friterade ytan?”). När ordningen är det som testas, fråga uttryckligen efter ordningen. Låt en felsökningsfråga kräva en användbar diagnos eller åtgärd i stället för en ren omskrivning av problemet.
+- Sätt in varje alternativ som ett faktiskt svar på den ställda frågan. Ett korrekt nyckelord räcker inte: på ”Vad har hänt?” måste facit ange vad som hänt (”Emulsionen har brutits”), inte bara nämna företeelsen (”Den stabila emulsionen”). Kontrollera att förklaringen inte är det enda ställe där det fullständiga facit står.
 - Parallell grammatik och ungefärlig jämförbarhet; inte mekanisk likalängd. Varje alternativ ska kunna läsas som ett svar på just frågan. Vid regional variation, ange vilken tradition eller typ som avses.
 
 ## En förklaring ska ge ett aha

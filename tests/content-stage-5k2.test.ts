@@ -1,0 +1,198 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import type { ContentPack } from "../core/content/types.ts";
+import { validateContentPack } from "../core/content/validator.ts";
+import { validatePackTransition } from "../core/content/transition.ts";
+import { makeStudyCatalog } from "../core/study/catalog.ts";
+import { makeKnowledgeLibrary } from "../core/library/index.ts";
+import { DEFAULT_STUDY_SETTINGS, planNextQuestion, submitAnswer } from "../core/study/session.ts";
+import { projectStudy } from "../core/study/ledger.ts";
+import { assertAdditiveExpansion } from "../core/study/expansion.ts";
+import { imageCredit } from "../core/content/image-credits.ts";
+import type { ReviewEvent } from "../core/study/types.ts";
+
+const directory=(v:string)=>new URL(`../content/candidates/gastronomy-core-${v}/`,import.meta.url);
+const read=(v:string,path:string)=>readFile(new URL(path,directory(v)));
+const load=async(v:string):Promise<ContentPack>=>JSON.parse(await read(v,"pack.json").then(b=>b.toString("utf8")));
+const old=await load("0.9.1"),pack=await load("0.9.2"),active=await load("0.3.0");
+const audit=JSON.parse(await readFile(new URL("../docs/EDITORIAL-AUDIT-5K2.json",import.meta.url),"utf8"));
+const inventory=JSON.parse(await readFile(new URL("../docs/EDITORIAL-INVENTORY-5K2.json",import.meta.url),"utf8"));
+const catalog=await makeStudyCatalog(pack,{mode:"release",readAsset:path=>read("0.9.2",path)});
+const oldCatalog=await makeStudyCatalog(old,{mode:"release",readAsset:path=>read("0.9.1",path)});
+const scope=new Set(["topic.sauces"]);
+const concepts=new Set(old.concepts.filter(c=>c.topicIds.some(t=>scope.has(t))).map(c=>c.conceptId));
+const oldq=new Map(old.questions.map(q=>[q.questionId,q]));
+const oldc=new Map(old.concepts.map(c=>[c.conceptId,c]));
+const olda=new Map(old.assets.map(a=>[a.assetId,a]));
+const revised=pack.questions.filter(q=>q.revision!==oldq.get(q.questionId)!.revision);
+const newAssets=pack.assets.filter(a=>!olda.has(a.assetId));
+const changes=(a:object,b:object)=>[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>!["revision","reviewedOn","verifiedOn"].includes(k)&&JSON.stringify((a as Record<string,unknown>)[k])!==JSON.stringify((b as Record<string,unknown>)[k])).sort();
+
+test("5K.2 candidate is release-valid; no activation, no identity or tombstone changes",async()=>{
+  const checked=await validateContentPack(pack,{mode:"release",readAsset:path=>read("0.9.2",path)});
+  assert.equal(checked.ok,true);assert.deepEqual(checked.diagnostics,[]);
+  assert.deepEqual(validatePackTransition(old,pack),{ok:true,diagnostics:[]});
+  assert.deepEqual(validatePackTransition(active,pack),{ok:true,diagnostics:[]});
+  assert.throws(()=>assertAdditiveExpansion(old,pack),{code:"invalid-expansion"});
+  assert.throws(()=>assertAdditiveExpansion(active,pack),{code:"invalid-expansion"});
+  assert.equal(pack.questions.length,1022);assert.equal(pack.concepts.length,220);
+  assert.equal(pack.assets.length,171);assert.equal(pack.sources.length,368);
+  assert.deepEqual(pack.topics,old.topics);assert.deepEqual(pack.retiredIds,old.retiredIds);
+  assert.deepEqual(pack.sources.slice(0,old.sources.length),old.sources);
+  assert.deepEqual(pack.questions.map(q=>q.questionId),old.questions.map(q=>q.questionId));
+  assert.deepEqual(pack.concepts.map(c=>c.conceptId),old.concepts.map(c=>c.conceptId));
+});
+
+test("5K.2 exactly 118 individually documented decisions; only scoped questions revised",()=>{
+  assert.equal(audit.questionCount,118);
+  assert.equal(audit.questions.length,118);
+  const rows=new Map<string,any>(audit.questions.map((r:any)=>[r.questionId,r]));
+  assert.equal(rows.size,118);
+  let retained=0,changed=0,outside=0,totalCorrect=0,totalRest=0;
+  const prompts=new Set<string>();
+  for(const q of pack.questions){
+    const pre=oldq.get(q.questionId)!;
+    const prompt=q.prompt+"|"+(q.assetId??"");
+    assert.ok(!prompts.has(prompt),q.questionId);prompts.add(prompt);
+    assert.deepEqual(q.options.map(o=>o.optionId),pre.options.map(o=>o.optionId));
+    assert.equal(q.correctOptionId,pre.correctOptionId);
+    if(!concepts.has(q.conceptId)){
+      assert.deepEqual(q,pre);assert.ok(!rows.has(q.questionId));outside++;continue;
+    }
+    const row=rows.get(q.questionId);assert.ok(row,q.questionId);assert.ok(row.reason.length>15);
+    const fields=changes(pre,q);
+    assert.deepEqual(row.fields,fields);
+    assert.equal(row.previousRevision,pre.revision);
+    assert.equal(row.revision,q.revision);
+    assert.ok(fields.every(f=>["prompt","options","rationale","sourceIds","assetId","variantKind"].includes(f)));
+    assert.deepEqual(q.sourceIds.slice(0,pre.sourceIds.length),pre.sourceIds);
+    assert.equal(row.decision,fields.length?"revised":"retained");
+    assert.equal(q.revision,pre.revision+Number(Boolean(fields.length)));
+    if(q.questionId==="question.mirepoix-03"){assert.equal(q.variantKind,"application");assert.equal(pre.variantKind,"identification");}else assert.equal(q.variantKind,pre.variantKind);
+    if(fields.length){changed++;assert.equal(row.migration,"conservative-review-required");}
+    else{retained++;assert.deepEqual(q,pre);}
+    const lengths=q.options.map(o=>[...o.text].length);
+    const i=q.options.findIndex(o=>o.optionId===q.correctOptionId);
+    totalCorrect+=lengths[i];totalRest+=lengths.filter((_,k)=>k!==i).reduce((a,b)=>a+b,0)/3;
+    assert.equal(new Set(q.options.map(o=>o.text)).size,4);
+  }
+  assert.deepEqual([outside,changed,retained],[904,72,46]);
+  assert.ok(Math.abs(totalCorrect/totalRest-1)<.10,"systematic answer length cue");
+});
+
+test("5K.2 concept revisions have documented scope; all previous image metadata, licenses and bytes are immutable",async()=>{
+  const rows=new Map<string,any>(audit.entityChanges.map((r:any)=>[r.id,r]));
+  let count=0;
+  for(const c of pack.concepts){
+    const pre=oldc.get(c.conceptId)!;
+    const fields=changes(pre,c);
+    if(fields.length){
+      assert.ok(concepts.has(c.conceptId));assert.ok(rows.has(c.conceptId));count++;
+      assert.deepEqual(rows.get(c.conceptId).fields,fields);
+      assert.equal(c.revision,pre.revision+1);
+      assert.deepEqual(c.assetIds.slice(0,pre.assetIds.length),pre.assetIds);
+      assert.deepEqual(c.sourceIds.slice(0,pre.sourceIds.length),pre.sourceIds);
+    }else assert.deepEqual(c,pre);
+  }
+  for(const a of pack.assets){
+    const pre=olda.get(a.assetId);
+    if(!pre)continue;
+    assert.deepEqual(await read("0.9.2",a.path),await read("0.9.1",pre.path));
+    assert.deepEqual(a.rights,pre.rights);assert.equal(a.sha256,pre.sha256);
+    const fields=changes(pre,a);
+    if(fields.length){
+      assert.fail("Prior asset metadata unexpectedly revised: "+a.assetId);
+    }else assert.deepEqual(a,pre);
+  }
+  assert.equal(count,rows.size);
+  assert.equal(count,13);
+});
+
+test("5K.2 twelve new CC photos use a verified provenance manifest, all 171 assets reachable",async()=>{
+  const manifest=JSON.parse(await read("0.9.2","photo-credits.json").then(b=>b.toString("utf8")));
+  const prev=JSON.parse(await read("0.9.1","photo-credits.json").then(b=>b.toString("utf8")));
+  assert.deepEqual(manifest.images.slice(0,prev.images.length),prev.images);
+  assert.equal(manifest.images.length,169);
+  assert.equal(newAssets.length,12);
+  assert.deepEqual(audit.newAssets,newAssets.map(a=>a.assetId));
+  assert.equal(pack.assets.filter(a=>a.origin==="original").length,2);
+  assert.equal(pack.assets.filter(a=>a.origin==="generated").length,0);
+  const unique=new Set<string>();
+  for(const e of manifest.images){
+    const a=pack.assets.find(a=>a.assetId===e.assetId)!;
+    assert.ok(a&&!unique.has(a.assetId));unique.add(a.assetId);assert.equal(e.path,a.path);
+    assert.equal(createHash("sha256").update(await read("0.9.2",a.path)).digest("hex"),e.sha256);
+    assert.equal(a.sha256,e.sha256);assert.equal(a.sourceUrl,e.sourcePage);
+    assert.ok(e.creator&&e.changes&&e.sourceTitle);
+    assert.match(e.originalFileSha1,/^[a-f0-9]{40}$/);assert.match(e.downloadedSha256,/^[a-f0-9]{64}$/);
+    assert.equal(e.license,e.adaptedImageLicense);assert.match(e.license,/^CC(?:0 1\.0| BY(?:-SA)? [234]\.[05])$/);
+    const credit=imageCredit(a);assert.equal(credit.licenseLabel,e.license);assert.equal(credit.licenseUrl,e.licenseUrl);assert.equal(credit.sourceUrl,new URL(e.sourcePage).href);
+    assert.ok(pack.questions.some(q=>q.assetId===a.assetId));
+  }
+  assert.equal(unique.size,169);
+  assert.equal(pack.questions.filter(q=>q.assetId).length,216);
+  const lib=await makeKnowledgeLibrary(pack,path=>read("0.9.2",path));
+  assert.equal(lib.entries.length,220);
+  for(const c of pack.concepts){assert.deepEqual(lib.get(c.conceptId)!.images.map(i=>i.id),c.assetIds);}
+  assert.deepEqual(lib.get("concept.roux")!.images.map(i=>i.id),["asset.roux-photo","asset.roux-dark"]);
+  assert.deepEqual(lib.get("concept.napper")!.images.map(i=>i.id),["asset.napper-photo"]);
+  for(const q of revised){
+    if(q.assetId){
+      const a=pack.assets.find(a=>a.assetId===q.assetId)!;
+      const correct=q.options.find(o=>o.optionId===q.correctOptionId)!.text;
+      assert.ok(!a.neutralAltText.toLocaleLowerCase("sv").includes(correct.toLocaleLowerCase("sv")),q.questionId);
+    }
+  }
+});
+
+test("5K.2 whole-bank automated inventory is complete and transparent, not an editorial approval of other topics",()=>{
+  assert.equal(inventory.questionCount,1022);assert.equal(inventory.illustrated,216);
+  assert.equal(inventory.topics.reduce((n:number,t:any)=>n+t.questions,0),1022);
+  assert.equal(inventory.topics.reduce((n:number,t:any)=>n+t.illustrated,0),216);
+  const missing=new Set<string>(inventory.topics.flatMap((t:any)=>t.unillustrated));
+  assert.equal(missing.size,806);assert.deepEqual([...missing].sort(),pack.questions.filter(q=>!q.assetId).map(q=>q.questionId).sort());
+  assert.equal(inventory.topics.reduce((n:number,t:any)=>n+t.possibleVisualPriority.length,0),207);
+  assert.deepEqual(inventory.flags.explicitImageReferenceWithoutAsset,[]);assert.deepEqual(inventory.flags.literalAltAnswer,[]);
+  for(const t of inventory.topics)for(const id of t.possibleVisualPriority)assert.ok(missing.has(id));
+});
+
+test("5K.2 in-memory historical replay conservatively reviews changed question or concept revision, not old answer data",()=>{
+  assert.deepEqual(DEFAULT_STUDY_SETTINGS,{questionLimit:null,newConceptLimit:null,continuePractice:true});
+  const start=Date.UTC(2026,11,30,12),day=(t:number)=>new Date(t).toISOString().slice(0,10);
+  let history:readonly ReviewEvent[]=[];
+  for(let i=0;i<250;i++){
+    const t=start+i*1000;
+    const r=planNextQuestion(oldCatalog,history,{sessionId:"5k2-synthetic",nowMs:t,logicalStudyDay:day(t)});
+    if(r.kind!=="question")throw Error("unexpected quota");
+    const q=oldCatalog.questions.get(r.presentation.questionId)!;
+    history=submitAnswer(oldCatalog,history,{presentation:r.presentation,eventId:"5k2-"+i,selectedOptionId:q.correctOptionId,answeredAtMs:t,logicalStudyDay:day(t)}).events;
+  }
+  const original=structuredClone(history),projection=projectStudy(catalog,history),before=projectStudy(oldCatalog,history);
+  assert.deepEqual(history,original);assert.equal(projection.eventCount,250);
+  const expected=history.filter(e=>catalog.questions.get(e.questionId)!.revision!==e.questionRevision||catalog.concepts.get(e.conceptId)!.revision!==e.conceptRevision);
+  assert.ok(expected.length>0&&expected.length<250);
+  assert.equal(Object.values(projection.questions).filter(q=>q.status==="revision-review").length,new Set(expected.map(e=>e.questionId)).size);
+  for(const e of history)if(!expected.includes(e))assert.deepEqual(projection.questions[e.questionId],before.questions[e.questionId]);
+  const t=start+251000,r=planNextQuestion(catalog,history,{sessionId:"5k2-revised",nowMs:t,logicalStudyDay:day(t)});
+  if(r.kind!=="question")throw Error("unexpected quota");
+  const q=catalog.questions.get(r.presentation.questionId)!;
+  const result=submitAnswer(catalog,history,{presentation:r.presentation,eventId:"5k2-fresh",selectedOptionId:q.correctOptionId,answeredAtMs:t,logicalStudyDay:day(t)});
+  assert.equal(result.feedback?.rationale,q.rationale);assert.deepEqual(result.events.slice(0,250),original);
+  // Only an in-memory replay. Activation must follow the separate 5L protocol.
+});
+
+test("5K.2 preserves option IDs but explicitly corrects the incomplete hollandaise answer, with no silent acceptance of old evidence",()=>{
+  const id="question.hollandaise-04",pre=oldq.get(id)!,q=pack.questions.find(q=>q.questionId===id)!;
+  assert.equal(pre.options.find(o=>o.optionId===pre.correctOptionId)!.text,"Den stabila emulsionen");
+  assert.equal(q.options.find(o=>o.optionId===q.correctOptionId)!.text,"Emulsionen har brutits");
+  assert.equal(pre.correctOptionId,q.correctOptionId);assert.equal(q.revision,pre.revision+1);
+  const row=audit.questions.find((r:any)=>r.questionId===id);assert.match(row.reason,/Verkligt fel/);assert.equal(row.migration,"conservative-review-required");
+  assert.deepEqual(pack.sources.slice(old.sources.length).map(s=>s.sourceId),audit.newSources);
+  assert.equal(audit.newSources.length,4);
+  for(const id of audit.newSources){assert.ok(pack.questions.some(q=>q.sourceIds.includes(id)));assert.ok(pack.concepts.some(c=>c.sourceIds.includes(id)));}
+  // Scope decisions from 5K.1 and 5K.2 must not overlap.
+  const priorIds=new Set(old.questions.filter(q=>!concepts.has(q.conceptId)).map(q=>q.questionId));
+  for(const r of audit.questions)assert.ok(!priorIds.has(r.questionId));
+});
