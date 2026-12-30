@@ -7,16 +7,18 @@ import { resolve } from "node:path";
 import { validateContentPack } from "../core/content/validator.ts";
 import { validatePackTransition } from "../core/content/transition.ts";
 const version=process.argv[3]??"0.2.0";
-if(!["0.2.0","0.3.0","0.4.0","0.5.0"].includes(version))throw Error("Unknown candidate version");
+if(!["0.2.0","0.3.0","0.4.0","0.5.0","0.5.1"].includes(version))throw Error("Unknown candidate version");
 const dir=new URL(`../content/candidates/gastronomy-core-${version}/`,import.meta.url);
-const previous=version==="0.2.0"?"../content/packs/gastronomy-core/pack.json":version==="0.3.0"?"../content/candidates/gastronomy-core-0.2.0/pack.json":version==="0.4.0"?"../content/candidates/gastronomy-core-0.3.0/pack.json":"../content/candidates/gastronomy-core-0.4.0/pack.json";
+const previous=version==="0.2.0"?"../content/packs/gastronomy-core/pack.json":version==="0.3.0"?"../content/candidates/gastronomy-core-0.2.0/pack.json":version==="0.4.0"?"../content/candidates/gastronomy-core-0.3.0/pack.json":version==="0.5.0"?"../content/candidates/gastronomy-core-0.4.0/pack.json":"../content/candidates/gastronomy-core-0.5.0/pack.json";
 const old=JSON.parse(await readFile(new URL(previous,import.meta.url),"utf8"));
 const pack=JSON.parse(await readFile(new URL("pack.json",dir),"utf8"));
 const readAsset=path=>readFile(new URL(path,dir));
 const checked=await validateContentPack(pack,{mode:"release",readAsset});
 if(!checked.ok || checked.diagnostics.length || !validatePackTransition(old,pack).ok)throw Error("Invalid expansion candidate");
-const output=process.argv[2];if(!output)throw Error("Usage: node scripts/build-bank-preview.mjs output.html [0.2.0|0.3.0|0.4.0|0.5.0]");
-const originalIds=old.questions.map(q=>q.questionId);
+const output=process.argv[2];if(!output)throw Error("Usage: node scripts/build-bank-preview.mjs output.html [0.2.0|0.3.0|0.4.0|0.5.0|0.5.1]");
+const editorial=version==="0.5.1";
+const revisionById=new Map(pack.questions.map(q=>[q.questionId,q.revision]));
+const originalIds=old.questions.filter(q=>!editorial||revisionById.get(q.questionId)===q.revision).map(q=>q.questionId);
 const pictureData=Object.fromEntries(await Promise.all(pack.assets.map(async a=>[a.assetId,`data:${a.mediaType};base64,${(await readAsset(a.path)).toString("base64")}`])));
 const data=JSON.stringify({pack,originalIds,pictureData,pictureCredits:Object.fromEntries(pack.assets.map(a=>[a.assetId,imageCredit(a)]))}).replaceAll("<","\\u003c").replaceAll("\u2028","\\u2028").replaceAll("\u2029","\\u2029");
 const css=await readFile(new URL("../app/style.css",import.meta.url),"utf8");
@@ -48,11 +50,11 @@ main{width:min(100%,48rem);padding-top:1.75rem}
 </style></head>
 <body><main>
 <header class="identity"><span class="seal" aria-hidden="true">P</span><span class="brand" lang="fr">L'Institut des Hautes Études<span>de la Patate</span></span></header>
-<section class="preview-head"><div class="eyebrow">FOTOGRAFISK KUNSKAPSBANK · ${pack.contentVersion}</div><h1>Välkommen till läsesalen.</h1><p class="intro">${pack.concepts.length} begrepp · ${pack.questions.length} frågor · ${pack.assets.filter(a=>a.origin==="third-party").length} fotografiska bilder och ${pack.assets.filter(a=>a.origin==="original").length} diagram</p><p class="intro">Prova materialet. Den här fristående förhandsvisningen sparar inte dina svar och påverkar inte Androidappen.</p></section>
+<section class="preview-head"><div class="eyebrow">${editorial?"SPRÅKGRANSKAD KUNSKAPSBANK":"FOTOGRAFISK KUNSKAPSBANK"} · ${pack.contentVersion}</div><h1>Välkommen till läsesalen.</h1><p class="intro">${pack.concepts.length} begrepp · ${pack.questions.length} frågor · ${pack.assets.filter(a=>a.origin==="third-party").length} fotografiska bilder och ${pack.assets.filter(a=>a.origin==="original").length} diagram</p><p class="intro">Prova materialet. Den här fristående förhandsvisningen sparar inte dina svar och påverkar inte Androidappen.</p></section>
 <nav class="tabs" aria-label="Välj vy"><button id="quiz-tab" aria-pressed="true">Examination</button><button id="library-tab" aria-pressed="false">Bibliotek</button></nav>
 <section id="quiz-view">
 <div class="panel controls">
-<div class="filter-grid"><div><label for="scope">Frågeurval</label><select id="scope"><option value="new">Nya frågor (${pack.questions.length-old.questions.length})</option><option value="all">Alla frågor (${pack.questions.length})</option></select></div><div><label for="topic">Kunskapsområde</label><select id="topic"><option value="">Alla områden</option></select></div></div>
+<div class="filter-grid"><div><label for="scope">Frågeurval</label><select id="scope"><option value="new">${editorial?"Reviderade frågor":"Nya frågor"} (${pack.questions.length-originalIds.length})</option><option value="all">Alla frågor (${pack.questions.length})</option></select></div><div><label for="topic">Kunskapsområde</label><select id="topic"><option value="">Alla områden</option></select></div></div>
 <div class="checkline"><input type="checkbox" id="pictures-only"><label for="pictures-only">Endast bildfrågor</label></div>
 </div>
 <div class="counter"><span id="available"></span><span id="answered" aria-live="polite"></span></div>
