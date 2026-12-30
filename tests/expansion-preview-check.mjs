@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 const version=process.argv[3]??"0.2.0";
-const expected={"0.2.0":{added:156,newPhotos:16,images:18,questions:218,concepts:52,baking:4},"0.3.0":{added:112,newPhotos:16,images:34,questions:330,concepts:76,baking:9},"0.4.0":{added:112,newPhotos:16,images:50,questions:442,concepts:100,baking:10},"0.5.0":{added:112,newPhotos:16,images:66,questions:554,concepts:124,baking:12}}[version];
+const expected={"0.2.0":{added:156,newPhotos:16,images:18,questions:218,concepts:52,baking:4},"0.3.0":{added:112,newPhotos:16,images:34,questions:330,concepts:76,baking:9},"0.4.0":{added:112,newPhotos:16,images:50,questions:442,concepts:100,baking:10},"0.5.0":{added:112,newPhotos:16,images:66,questions:554,concepts:124,baking:12},"0.6.0":{added:117,newPhotos:25,images:92,questions:671,concepts:148,baking:13}}[version];
 if(!expected)throw Error("Unknown candidate version");
 const file=process.argv[2];if(!file)throw Error("Usage: node tests/expansion-preview-check.mjs path.html");
 const browser=await chromium.launch();
@@ -30,7 +30,7 @@ try{
   const seen=new Set();
   for(let i=0;i<expected.newPhotos;i++){
     const prompt=await page.locator("#question-prompt").innerText();
-    seen.add(prompt);
+    seen.add(prompt+"|"+await page.locator("#question-img").getAttribute("src"));
     await page.locator("#question-img").evaluate(img=>img.decode());
     assert.ok(await page.locator("#question-img").evaluate(img=>img.complete&&img.naturalWidth===1024));
     assert.ok(await page.locator("#question-img").getAttribute("alt"));
@@ -98,7 +98,7 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
   assert.deepEqual(errors,[]);
   assert.deepEqual(requests,[]);
-  console.log(`PASS: offline preview ${version}; all ${expected.newPhotos} new licensed photos decoded in context; feedback/credits after submit; ${expected.questions} questions, ${expected.concepts} concepts; original terms, large text, narrow layout, no HTTP requests.`);
+  console.log(`PASS: offline preview ${version}; all ${expected.newPhotos} new illustrated questions decoded in context; feedback/credits after submit; ${expected.questions} questions, ${expected.concepts} concepts; original terms, large text, narrow layout, no HTTP requests.`);
   // Internal visual inspection; optional screenshot path.
   if(process.env.PATATE_PREVIEW_SCREENSHOT){
     await page.setViewportSize({width:390,height:844});

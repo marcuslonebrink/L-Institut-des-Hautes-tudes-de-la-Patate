@@ -12,6 +12,8 @@ Införd 2026-12-30 efter fysisk användning av Androidappen; förtydligad samma 
 
 ## Bilder som hjälper eleven att förstå frågan
 
+- Långsiktig ambition (5G): varje fråga får ett ändamålsenligt visuellt stöd. Följ upp antalet bildstödda frågor separat från antalet unika bilder. Prioritera frågor om konkreta former, delar, handgrepp och synliga resultat. Använd inte en dekorativ eller tvetydig bild bara för att öka täckningsgraden; behåll en tydlig textfråga tills rätt visuellt stöd finns.
+
 - Använd bildstöd när utseende, form, växtdelar, snitt, konsistens eller en synlig förändring är central, särskilt när det annars är svårt att veta vad frågan avser. Bilden ska hjälpa eleven att förstå frågan, inte bara dekorera den. Även mekanism- och tillämpningsfrågor kan ha bildstöd utan att bli bildidentifieringsfrågor.
 - Välj ett tydligt, sakkontrollerat fotografi av rätt motiv där den avsedda delen syns. Hänvisa till den konkreta detaljen i frågan och knyt gärna återkopplingen till vad eleven ser. Återanvänd en rättighetsklarerad bild när den fyller syftet; välj en alternativ vinkel eller närbild om den befintliga inte gör det.
 - Bilden får ge samma naturliga ledtrådar som en verklig råvara, men inga etiketter, filnamn, figurbeskrivningar eller alttexter får explicit avslöja facit före svar. Alttexten ska beskriva det som syns neutralt, även för en elev som inte kan se bilden. Bildkrediter och facitanknuten bildbeskrivning visas efter svar.

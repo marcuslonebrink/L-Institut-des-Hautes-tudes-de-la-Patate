@@ -34,6 +34,7 @@ jobs:
       - run: npm run validate:stage5f
       - run: npm run validate:stage5f1
       - run: npm run validate:stage5f2
+      - run: npm run validate:stage5g
       - run: npm run validate:fixture
       - run: node design/prototype-smoke.cjs
       - run: npx --no-install playwright install --with-deps chromium --only-shell
@@ -52,6 +53,11 @@ jobs:
           node tests/editorial-preview-check.mjs "$RUNNER_TEMP/patate-stage5f1.html"
           node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-stage5f2.html" 0.5.2
           node tests/kohlrabi-preview-check.mjs "$RUNNER_TEMP/patate-stage5f2.html"
+
+      - name: 5G offline preview
+        run: |
+          node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-stage5g.html" 0.6.0
+          node tests/expansion-preview-check.mjs "$RUNNER_TEMP/patate-stage5g.html" 0.6.0
 
   android-build:
     runs-on: ubuntu-24.04
