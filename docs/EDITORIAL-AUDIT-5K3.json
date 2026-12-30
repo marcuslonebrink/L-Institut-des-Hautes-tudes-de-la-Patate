@@ -1,0 +1,1509 @@
+{
+  "stage": "5K.3",
+  "baseVersion": "0.9.2",
+  "candidateVersion": "0.9.3",
+  "date": "2026-12-30",
+  "reviewScope": [
+    "topic.science"
+  ],
+  "questionCount": 103,
+  "revised": 71,
+  "retained": 32,
+  "questions": [
+    {
+      "questionId": "question.emulsion-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: korrekt vardagsnära definition med majonnäs som exempel.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.emulsion-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Kortare kökssvenska och mer närliggande felalternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.emulsion-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Behåll sakfrågan, förklara gränsytan utan onödiga abstraktioner. Återanvänder riktigt foto av majonnäs; bilden visar konsistens, inte lecitin eller dropparna.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gelatinisering-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förenkla utan att förväxla med gelatin. Varianttyp ändrad till mechanism; tidigare svar är inte likvärdig evidens. Bilden visar en faktisk mjölredd sås, inte de mikroskopiska kornen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gelatinisering-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: konkret köksproblem, direkt förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gelatinisering-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ta bort orimliga alternativ; behåll nödvändiga förutsättningar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.maillard-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll korrekt kemisk precision; förklaringen gör facktermer begripliga.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.maillard-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Praktiska, jämförbara stekmetoder i stället för uppenbara nonsensalternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.maillard-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Behåll tydlig kontrast mot ren sockerkarmellisering. Verkligt före/efter-foto; frågan ber inte läsaren dra kemisk slutsats enbart av färgen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.karamellisering-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Behåll definitionen men enklare alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.karamellisering-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Knyt till konkret sockeryta på dessert. Återanvänder fotot av den karamelliserade sockerytan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.karamellisering-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Behåll skillnaden men språkligt stramare.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gluten-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Fackordet hydrera byts till vatten; svar och förklaring knyts till degen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gluten-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Gör facit till en faktisk köksåtgärd.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gluten-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Behåll fråga och naturlig förklaring; trovärdiga texturalternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pektin-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: god definition och närliggande kemiska alternativ.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pektin-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: enkel råvaruförankring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pektin-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll princip; kortare och jämförbara svar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pektin-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Felsökning utan antydan om att konsistens visar hållbarhet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.enzymatisk-bruning-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: enkel och korrekt igenkänning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.enzymatisk-bruning-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll mekanismen men gör enzymsvaret naturligare.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.enzymatisk-bruning-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Mer tillämpad fråga om att begränsa brunfärgning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.enzymatisk-bruning-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll tydlig avgränsning mot karamellisering.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.proteinkoagulation-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tydlig skillnad mellan veckning och nedbrytning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.proteinkoagulation-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll fråga, förenkla molekylspråk. Återanvänder stekta ägg; den fasta vita äggvitan syns.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.proteinkoagulation-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förtydliga facit: det är för kraftig koagulation, inte koagulation i sig, som är felet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.proteinkoagulation-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll korrekt begreppspar och direkt förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.retrogradering-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byt återassocierar mot begriplig men precis definition.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.retrogradering-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tydligt köksfenomen och nyanserad förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.retrogradering-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Justera grammatik och svarens symmetri.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.retrogradering-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör tillämpningen annorlunda än 02: uppvärmningens tillfälliga effekt. Varianttyp ändrad till mechanism; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.emulsion-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byt självklara ingrediensalternativ till observerbara konsistenser.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gelatinisering-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Undvik dubblering av 03 genom jämförelse med reducering.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.maillard-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Naturlig jämförelse, samma orsakssamband.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.karamellisering-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Avlägsna upprepning; test av skillnaden upplösning/karamellisering. Varianttyp ändrad till mechanism; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gluten-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Normal avgasning vid hantering var tvetydig; använd ett sträckprov. Fönsterprovet blir begripligt genom fotot.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.enzymatisk-bruning-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Undvik att endast ställa 01 på nytt med foto; observation utan exakt tidsuppgift.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.aquafaba-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll naturlig fråga och etymologi.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.aquafaba-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Växtbaserade alternativ i stället för lätt eliminerat smör.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.aquafaba-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör alternativen till verkliga texturmekanismer. Vitbönsspaden är korrekt identifierad, inte felaktigt kallad kikärtsspad. Bilden visar skummet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.aquafaba-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätt nonsensalternativ och gör jämförelsen konkret.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chocolate-tempering-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ta bort redundant fett i kakaosmör; naturlig fråga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chocolate-tempering-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll praktiskt gjutningsproblem med tydlig förklaring. Fotot visar gjutning och krympning, inte ett mätbevis för temperatur eller kristallform.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chocolate-tempering-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Knyt till verklig bild av fettblomning; skilj observation från orsak. Dokumenterad fettblomning, inte ett antagande utifrån vit färg.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chocolate-tempering-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll definition men ta bort upprepade överförklaringar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chlorophyll-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll kemisk detalj och ta bort facit från frågan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chlorophyll-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Fråga om en konkret tidpunkt med jämförbara alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chlorophyll-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ta bort orimliga ämnesomvandlingar men behåll pigmentkunskapen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chlorophyll-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll sakfrågan; praktisk kontroll av konsistens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.anthocyanins-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: praktisk observation och tydlig pH-förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.anthocyanins-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: ämnesalternativen är trovärdiga.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.anthocyanins-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förenkla alternativen, förklaringen anknyter direkt till kokvatten.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.anthocyanins-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Knyt till bild av indikator; nyansering av vad fotot visar. Färgserien illustrerar variationen utan att tillskriva maträtter exakta pH-värden.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.capsaicin-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tidigare efterfrågat anatomiskt bildstöd; svar via synlig vävnad, namn i förklaringen. Längdsnitt visar den anatomiska del frågan avser; alttexten beskriver hela snittet utan facknamnet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.capsaicin-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll princip; gör frågan och svaren enklare.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.capsaicin-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: direkt termfråga med översättning av SHU.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.capsaicin-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Undvik upprepade falska absolutpåståenden; förklara praktisk betydelse.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.nixtamalization-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll tydlig beskrivning; lägg till spansk term. Dokumenterat före/efter-motiv, inte en instruktion för alkalisk behandling.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.nixtamalization-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Översätt masa harina och ersätt långsökta risalternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.nixtamalization-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll översättningen, gör alternativen till närliggande majsprodukter.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.nixtamalization-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll skillnaden malning/behandling; klart formulerad utan praktiska instruktioner.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.agar-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll sakfrågan, jämna ut längden på råvarualternativen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.agar-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Flytta från redan avslöjad algkälla till konkret jämförelse av gelbildare. Ett konkret bruk av agar i japansk matkultur; frågan kan besvaras utan att gissa ingrediensen från utseendet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.agar-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byt binär fråga till observerbar jämförelse vid uppvärmning. Varianttyp ändrad till cause-effect; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.agar-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll viktig varning mot direkt mängdersättning, bättre närliggande alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gelatin-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll råvarufrågan med relevanta alternativ.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gelatin-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll ordets betydelse, gör alternativen symmetriska.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gelatin-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll praktiskt ämne, ersätt irrelevanta alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gelatin-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll viktig terminologisk kontrast, enklare formulering.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.osmosis-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll tydlig kökssituation, gör felalternativen möjliga fenomen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.osmosis-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: konkret användning i tzatziki.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.osmosis-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll princip, jämför små ämnen i stället för hela celler.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.osmosis-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: naturlig fråga och direkt förklaring av celltryck.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sugar-crystallization-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll tydlig löslighetsfråga.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sugar-crystallization-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: naturlig tillämpning med trovärdiga sockerarter.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sugar-crystallization-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ta bort krystad bildjämförelse, behåll storlekens betydelse. Ta bort det missvisande storleksexemplet på foto; bilden används fortfarande i 05 och konceptet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sugar-crystallization-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Undvik ja/nej-form och behåll fysisk/kemisk skillnad.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.freezing-point-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Förtydliga vad svårare att frysa betyder.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.freezing-point-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Tydliggör att övriga förhållanden är lika.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.freezing-point-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll korrekt mekanism för kvarvarande vätskefas.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.freezing-point-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll definitionen som kort termfråga.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.whipped-cream-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktiskt och korrekt om delvis fast fett.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.whipped-cream-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Rätta oklart svar om luft mellan fett och vätska.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.whipped-cream-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll naturlig fråga men gör svaren till möjliga texturförlopp.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.whipped-cream-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Skilj från volymfrågan: identifiera skillnaden skum/emulsion.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sugar-crystallization-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ta bort facit från frågetext; foto visar faktiskt kantig struktur.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.whipped-cream-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll korrekt nätverksförklaring, åtskiljd från volymfrågan.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.osmosis-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Undvik direkt upprepning av tzatziki; fråga om vätskan i en saltad sallad.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fruit-proteases-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: direkt korrekt felsökning av ananasgelé.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.fruit-proteases-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: fruktalternativ relevanta och kunskapsrika.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.fruit-proteases-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Precisera tillräcklig värmebehandling med konkret exempel.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fruit-proteases-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: kort och direkt begreppsförklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.acid-curd-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör frågan konkret och mekanismen tydligare.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.acid-curd-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: naturlig fråga och skillnad mot kärnmjölk.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.acid-curd-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll korrekt metod och trovärdiga ostar. Fotot visar ostbitar, frågan identifierar osten via metoden, inte formen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.acid-curd-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Redskap som kan förekomma i osttillverkning men inte skilja delarna på samma sätt.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.heat-transfer-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig värmeledning med avgränsning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.heat-transfer-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig definition och ugnsexempel.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.heat-transfer-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktisk ugnssituation, korrekt avgränsad mekanism.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.heat-transfer-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: förståelig förklaring av påtvingad konvektion.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.fruit-proteases-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ny tillämpning med oförändrat ämne, undvik upprepning av 01. Varianttyp ändrad till mechanism; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.acid-curd-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig visuell identifiering och förväxlingsord.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.heat-transfer-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör bildfrågan till en annan tillämpning än 01.",
+      "migration": "conservative-review-required"
+    }
+  ],
+  "entityChanges": [
+    {
+      "id": "concept.emulsion",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.gelatinisering",
+      "fields": [
+        "assetIds",
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.maillard",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.karamellisering",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.gluten",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.pektin",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.enzymatisk-bruning",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.proteinkoagulation",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.retrogradering",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.aquafaba",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.chocolate-tempering",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.anthocyanins",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.capsaicin",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.nixtamalization",
+      "fields": [
+        "assetIds",
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.agar",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.fruit-proteases",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.acid-curd",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    }
+  ],
+  "newAssets": [
+    "asset.maillard-photo",
+    "asset.aquafaba-photo",
+    "asset.chocolate-tempering-bloom",
+    "asset.chocolate-tempering-mold",
+    "asset.anthocyanins-photo",
+    "asset.capsaicin-photo",
+    "asset.nixtamalization-photo",
+    "asset.agar-photo"
+  ],
+  "newSources": [
+    "source.apple-citrus-ucd",
+    "source.apple-citrus-csu",
+    "source.bread-refresh-gisslen",
+    "source.masa-cambridge",
+    "source.harina-cambridge",
+    "source.kanten-japan"
+  ],
+  "limitations": "Redaktionell modellgranskning. Individuell granskning av 103 frågor i detta pass; 358/1 022 är nu individuellt slutgranskade i 5K. Övriga 664 frågor återstår. Revisionsbeslut är inte tillstånd för semantisk ekvivalens eller migration i 5L."
+}

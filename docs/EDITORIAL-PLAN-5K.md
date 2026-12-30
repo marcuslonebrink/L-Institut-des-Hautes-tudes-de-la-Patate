@@ -8,8 +8,9 @@ Utgångspunkt: 0.9.0, 1 022 frågor, 220 kunskapskoncept. Målet är en stringen
 |---|---|---:|---|
 | 5K.1 | Mise en place och knivteknik, tillagningsmetoder | 137 | Lokalt verifierad kandidat 0.9.1 |
 | 5K.2 | Fonder och såser | 118 | Lokalt verifierad kandidat 0.9.2 |
-| 5K.3 | Matens kemi | 103 | Nästa |
-| 5K.4–5 | Råvarukunskap (två pass vid konceptgränser) | 309 | Återstår |
+| 5K.3 | Matens kemi | 103 | Lokalt verifierad kandidat 0.9.3 |
+| 5K.4 | Råvarukunskap del 1 (t.o.m. concept.paneer) | 155 | Nästa |
+| 5K.5 | Råvarukunskap del 2 (fr.o.m. concept.ricotta) | 154 | Återstår |
 | 5K.6–7 | Smak och matkultur (två pass vid konceptgränser) | 245 | Återstår |
 | 5K.8 | Bageri och konditori | 110 | Återstår |
 | 5K.9 | Tvärgående slutkontroll, överlapp, käll- och bildgrind, revisionssammanställning inför 5L | Alla 1 022 | Återstår |
@@ -19,6 +20,8 @@ Inga artificiella mål för antal omskrivningar. Behåll fungerande frågor. Fö
 Varje pass lämnar en separat kandidat och en ID-baserad beslutslogg (behåll/revidera, fält, skäl, tidigare och ny revision). Bevarade post-ID, alternativa ID och facit-ID är nödvändiga men inte tillräckliga för semantisk ekvivalens. Vid 5L hanteras förändrat innehåll konservativt, utan omrättning eller omskrivning av historiska svar. Om ett verkligt felaktigt facit behöver korrigeras ska korrigeringen och migreringskonsekvensen dokumenteras särskilt.
 
 Efter 5K.2: 255 unika individuellt granskade frågor (130 reviderade, 125 bevarade); 767 återstår. Ett ofullständigt facit i hollandaise har korrigerats med bevarat facit-ID men måste hanteras konservativt som ändrad text i 5L. Se [5K.2:s verifiering](VALIDATION-STAGE-5K2.md).
+
+Efter 5K.3: 358 unika individuellt granskade frågor (201 reviderade, 157 bevarade); 664 återstår. Äggkrämsfacit förtydligat, fem varianttyper ändrade och åtta nya CC-foton. Samma konservativa migrationsgrind gäller. Se [5K.3:s verifiering](VALIDATION-STAGE-5K3.md).
 
 ## Bildinventering
 
