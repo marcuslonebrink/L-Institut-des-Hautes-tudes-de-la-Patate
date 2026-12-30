@@ -12,8 +12,8 @@ Utgångspunkt: 0.9.0, 1 022 frågor, 220 kunskapskoncept. Målet är en stringen
 | 5K.4 | Råvarukunskap del 1 (t.o.m. concept.paneer) | 155 | Lokalt verifierad kandidat 0.9.4 |
 | 5K.5 | Råvarukunskap del 2 (fr.o.m. concept.ricotta) | 154 | Lokalt verifierad kandidat 0.9.5 |
 | 5K.6 | Smak och matkultur del 1 (t.o.m. concept.caponata) | 121 | Lokalt verifierad kandidat 0.9.6 |
-| 5K.7 | Smak och matkultur del 2 (fr.o.m. concept.panzanella) | 124 | Nästa |
-| 5K.8 | Bageri och konditori | 110 | Återstår |
+| 5K.7 | Smak och matkultur del 2 (fr.o.m. concept.panzanella) | 124 | Lokalt verifierad kandidat 0.9.7 |
+| 5K.8 | Bageri och konditori | 110 | Nästa |
 | 5K.9 | Tvärgående slutkontroll, överlapp, käll- och bildgrind, revisionssammanställning inför 5L | Alla 1 022 | Återstår |
 
 Inga artificiella mål för antal omskrivningar. Behåll fungerande frågor. För varje fråga: läs prompt, samtliga alternativ, facit, förklaring, källkoppling och eventuellt foto. Bedöm språket som en kunnig svensk matlagningslärare. Säkra att facit inte kräver gissning och att återkopplingen faktiskt lär ut kunskapsmålet. Översätt originalord där de testas; nytt faktapåstående, osäker term eller säkerhetskritisk detalj kräver riktad källkontroll. Ändringar i fråge- eller konceptrevisioner får inte användas som automatiskt tillstånd att migrera gammal evidens.
@@ -29,6 +29,8 @@ Efter 5K.4: 513 unika individuellt granskade frågor (267 reviderade, 246 bevara
 Efter 5K.5: 667 unika individuellt granskade frågor (334 reviderade, 333 bevarade); 355 återstår. Hela råvaruområdet (309 frågor) granskat. Rättat den inkonsekventa frågan om torkade svarta bönor och färdigkokta svarsalternativ; tretton varianttyper ändrade, nio nya CC-foton. Se [5K.5:s verifiering](VALIDATION-STAGE-5K5.md).
 
 Efter 5K.6: 788 unika individuellt granskade frågor (397 reviderade, 391 bevarade); 234 återstår. Första 121 frågorna i smak och matkultur granskade, med korrigerat ofullständigt gnocchifacit, nio varianttypsändringar och tio nya CC-foton. Se [5K.6:s verifiering](VALIDATION-STAGE-5K6.md).
+
+Efter 5K.7: 912 unika individuellt granskade frågor (455 reviderade, 457 bevarade); 110 återstår. Hela smak- och matkulturområdets 245 frågor granskat. Ofullständigt facit avseende masarepa och masa harina förtydligat, elva ändrade varianttyper och nio nya CC-foton. Se [5K.7:s verifiering](VALIDATION-STAGE-5K7.md).
 
 ## Bildinventering
 
