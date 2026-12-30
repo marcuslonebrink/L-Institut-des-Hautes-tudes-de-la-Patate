@@ -1,0 +1,31 @@
+# 5K – Samlad redaktionell slutgranskning
+
+Utgångspunkt: 0.9.0, 1 022 frågor, 220 kunskapskoncept. Målet är en stringent, användbar och mänskligt skriven kunskapsbank före aktivering i 5L. Den befintliga Androidbanken aktiveras inte stegvis.
+
+## Avgränsade granskningspass
+
+| Pass | Kunskapsområden | Frågor i 0.9.0 | Status |
+|---|---|---:|---|
+| 5K.1 | Mise en place och knivteknik, tillagningsmetoder | 137 | Lokalt verifierad kandidat 0.9.1 |
+| 5K.2 | Fonder och såser | 118 | Nästa |
+| 5K.3 | Matens kemi | 103 | Återstår |
+| 5K.4–5 | Råvarukunskap (två pass vid konceptgränser) | 309 | Återstår |
+| 5K.6–7 | Smak och matkultur (två pass vid konceptgränser) | 245 | Återstår |
+| 5K.8 | Bageri och konditori | 110 | Återstår |
+| 5K.9 | Tvärgående slutkontroll, överlapp, käll- och bildgrind, revisionssammanställning inför 5L | Alla 1 022 | Återstår |
+
+Inga artificiella mål för antal omskrivningar. Behåll fungerande frågor. För varje fråga: läs prompt, samtliga alternativ, facit, förklaring, källkoppling och eventuellt foto. Bedöm språket som en kunnig svensk matlagningslärare. Säkra att facit inte kräver gissning och att återkopplingen faktiskt lär ut kunskapsmålet. Översätt originalord där de testas; nytt faktapåstående, osäker term eller säkerhetskritisk detalj kräver riktad källkontroll. Ändringar i fråge- eller konceptrevisioner får inte användas som automatiskt tillstånd att migrera gammal evidens.
+
+Varje pass lämnar en separat kandidat och en ID-baserad beslutslogg (behåll/revidera, fält, skäl, tidigare och ny revision). Bevarade post-ID, alternativa ID och facit-ID är nödvändiga men inte tillräckliga för semantisk ekvivalens. Vid 5L hanteras förändrat innehåll konservativt, utan omrättning eller omskrivning av historiska svar. Om ett verkligt felaktigt facit behöver korrigeras ska korrigeringen och migreringskonsekvensen dokumenteras särskilt.
+
+## Bildinventering
+
+Vid varje pass granskas befintliga foton i kontext och rättighetsmanifestet kontrolleras. Kandidater utan bild inventeras i en maskinläsbar lista; automatisk prioritet (ordträffar eller identifieringsvariant) är inte ett redaktionellt godkännande. Börja med frågor om former, förberedelser, värmeöverföring, skikt, konsistens och synliga resultat. Använd reala CC-fotografier av belagda motiv, licens och upphovsperson. Befintliga originaldiagram kan användas där formen är tydligare än på ett foto; använd endast en tydlig och meningsfull bild. Bevara fristående textvarianter. Inget krav på kosmetisk full täckning i 5K. Bilder som inte bevisar tillagningsmetod, exakt sort eller mätning ska inte användas som sådant bevis.
+
+## Innehållsprioritering efter 5L
+
+Beslut 2026-12-30: framtida kunskapsuppdateringar ska i synnerhet stärka **tillagningsmetoder, matens kemi samt fonder och såser**, med praktiska frågor, felsökning av tillagning och sammanhang mellan teknik och resultat. Bakgrunden är att råvaror och matkultur tillsammans står för 54,2 % av 0.9.0, medan den praktiska kökskompetensen är huvudsyftet. Fördelningen ska inte göras mekaniskt jämn; prioritera verkliga förkunskapsluckor, kunskapsvärde och bra frågor framför en procentkvot. Granskningen i 5K går före expansion.
+
+## Grind före aktivering
+
+5K.9 ska kunna redovisa exakt 1 022 individuella granskningsbeslut över alla pass, även om en fråga behållits. Kontrollera alla kandidaters transitions, att varje koncept och källa är nåbar, att ingen fråga blir tvetydig genom korsvisa variationer, och att varje bild har kvar korrekt licens, attribution och neutral alttext. Dubbletter av källadresser bedöms i sitt sammanhang; stabila käll-ID får inte raderas för en kosmetisk deduplicering. Kör full kärnsvit och offlineförhandsvisning. Ingen samlad aktivering utan 5L:s särskilda migrerings- och enhetsacceptans.

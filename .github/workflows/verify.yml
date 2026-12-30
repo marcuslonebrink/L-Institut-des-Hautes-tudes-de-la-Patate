@@ -38,6 +38,7 @@ jobs:
       - run: npm run validate:stage5h
       - run: npm run validate:stage5i
       - run: npm run validate:stage5j
+      - run: npm run validate:stage5k1
       - run: npm run validate:fixture
       - run: node design/prototype-smoke.cjs
       - run: npx --no-install playwright install --with-deps chromium --only-shell
@@ -74,6 +75,10 @@ jobs:
         run: |
           node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-stage5j.html" 0.9.0
           node tests/expansion-preview-check.mjs "$RUNNER_TEMP/patate-stage5j.html" 0.9.0
+      - name: 5K.1 editorial offline preview
+        run: |
+          node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-stage5k1.html" 0.9.1
+          node tests/editorial-5k1-preview-check.mjs "$RUNNER_TEMP/patate-stage5k1.html"
 
   android-build:
     runs-on: ubuntu-24.04

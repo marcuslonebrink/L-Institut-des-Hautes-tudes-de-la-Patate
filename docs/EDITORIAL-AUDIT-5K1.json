@@ -1,0 +1,1724 @@
+{
+  "stage": "5K.1",
+  "baseVersion": "0.9.0",
+  "candidateVersion": "0.9.1",
+  "date": "2026-12-30",
+  "reviewScope": [
+    "topic.preparation",
+    "topic.heat"
+  ],
+  "questionCount": 137,
+  "revised": 58,
+  "retained": 79,
+  "questions": [
+    {
+      "questionId": "question.mise-en-place-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: tydlig termfråga; svensk betydelse redan i förklaringen. Nytt CC-foto, konkret exempel på ordnade råvaror.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mise-en-place-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Mer idiomatiskt svar och realistiska arbetsordningar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mise-en-place-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Rätta oklart pronomen; gör skillnad mellan jämna snitt och arbetsflöde.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.julienne-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: konkret snittform och begriplig jämförelse med tändstickor.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.julienne-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Samma grammatisk form; snittordningen blir lätt att följa. Befintligt snittschema visar resultatets form; den fristående textfrågan om definition kvarstår.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.julienne-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Mer trovärdiga felalternativ; förtydliga att jämn tjocklek ger liknande tillagningstid.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.julienne-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: schematiskt stöd gör snittet otvetydigt, facit inte i alttext.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.brunoise-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tydlig definition, kontrast mot julienne.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.brunoise-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Behåll: korrekt följdsnitt och kort handgreppsförklaring. Befintligt snittschema förtydligar slutmålet utan att avslöja handgreppet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.brunoise-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör soppfrågan till en användbar jämförelse av garnityrsnitt i stället för en ren upprepning av definitionen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.brunoise-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: schemat för små likformiga kuber är ändamålsenligt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sautering-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: franskans sauter översätts, metoden och vändningen konkretiseras.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sautering-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Tydligare kökssituation, rimliga arbetsalternativ. Nytt CC-foto visar ett avsett resultat, inte ett dokumenterat försök med olika mängder.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sautering-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: förklarar orsak, i stället för att bara upprepa lösningen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pochering-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: tydlig metod utan koktid eller påstående om säkerhet.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pochering-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: konkret ömtåligt päron och relevant metodval. Nytt CC-foto visar ömtålig råvara som behållit formen efter pochering.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pochering-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: vätska kontra ånga förklaras med samma råvara.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.angkokning-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: kondensation som värmeöverföring, skild från direkt metallkontakt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.angkokning-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Behåll: placering i perforerad insats utan nedsänkning. Nytt CC-foto av verklig ånginsats; frågan prövar relationen mellan råvara och vatten.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.angkokning-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Förtydliga metodens normala förutsättningar och fysiologiskt rimliga alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.brasering-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: klassisk tvåfasmetod, med vätska och lock.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.brasering-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: konkret endiveexempel, inte en definition utan situation.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.brasering-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Gör svar grammatiskt användbara och lockets funktion naturlig.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.blanchering-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: översättning, kort värmebehandling och kylning när syftet kräver.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.blanchering-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Använd broccoli för att renodla konsistensfrågan, inte otillräckligt kokta baljväxter; fortsatt tillagning uttrycklig.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.blanchering-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 3,
+      "revision": 4,
+      "reason": "Behåll: eftervärmen som mekanism är begriplig. Nytt CC-foto visar kylmomentet, inte bara färdig grönsak.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chiffonade-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: tydligt bladfoto, naturlig ordförklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.chiffonade-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Kortare, realistiska handgrepp i alla alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.chiffonade-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: rimlig råvaruavgränsning med exempel.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.chiffonade-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätt tre likartade nej-alternativ med konkreta former.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.paysanne-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: översättning och form förklaras utan låst mått.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.paysanne-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: liten platt form i en praktisk soppa.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.paysanne-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: bra avvägning mellan kontur och tjocklek. Fotot visar varför jämn diameter inte behövs.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.paysanne-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör negationen tydlig och alternativen jämbördiga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.deglasering-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Rätta grammatik och gör alternativen parallella.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.deglasering-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: typiskt praktiskt exempel och tydlig återkoppling till facit.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.deglasering-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Fråga uttryckligen efter ordningen så att omvänd ordning blir entydigt fel. Fotot visar det första steget; frågan kräver även kunskap om det nästa.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.deglasering-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör översättningen och felsvaren idiomatiska.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.svettning-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: vardaglig, direkt termfråga utan artificiellt språk.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.svettning-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tillämpning i en ljus soppa utan rostsmak.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.svettning-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byt självbesvarande fråga till diagnos av ett faktiskt tillagningsproblem.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.svettning-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör båda metodernas jämförelse korrekt och begriplig.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ugnsrostning-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: varm luft, strålning och värmeledning skiljs åt i förklaringen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ugnsrostning-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör alla svar till konkreta sätt att placera rotfrukterna. Nytt CC-foto visar förberedelsen före själva rostningen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ugnsrostning-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: tydlig koppling mellan lock, fukt och blek yta.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ugnsrostning-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: jämför torrvärme med vätskebaserad pochering.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.papillote-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: kulinarisk översättning och funktion. Nytt CC-foto visar själva pappersomslaget vid servering.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.papillote-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätt tekniskt onaturliga alternativ med möjliga iakttagelser från en ugn.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.papillote-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: typiskt användningsområde, ingen hård bryning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.papillote-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Naturligare fråga och färre mekaniskt konstruerade alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bain-marie-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Behåll: vattenbadets konstruktion konkret, bra kandidat för bild. Nytt CC-foto av vattenbad i ugn, visar det separata kärlet och vattnet omkring.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bain-marie-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: äggkräm, svensk översättning och konsistens.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bain-marie-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: indirekt värme runt formarnas sidor och rimliga kontraster.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bain-marie-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Komprimerad fråga som jämför samma metoder, med tydliga alternativ.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mise-en-place-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: realistisk samordning av två rätter, skild från snabb wok.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.julienne-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: prövar tjocklek snarare än snittnamn.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.brunoise-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: eleven behöver korrigera ett praktiskt felsnitt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.sautering-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Kortare konkret räddningsåtgärd i stället för komplicerad teknisk fras.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pochering-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: mekanisk påverkan är den tydliga fördelen.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.angkokning-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: korrekt placering i kontrast till kokning; undvik extra säkerhetsråd.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.brasering-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåll: skiljer bräseringens andra fas från andra tillagningsmetoder.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.blanchering-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Mer trovärdiga felaktiga följder utan påhittad teknisk omöjlighet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.paysanne-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: foto visar naturliga rundlar, förklaringen erkänner rondelles.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.deglasering-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Behåll: bilden visar vätska och rester i pannan; rimlig visuell identifiering.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gratiner-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig koppling till den brynta ytan på fotot.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gratiner-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktisk justering av övervärmen när insidan redan är färdig.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gratiner-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt uppenbart orimliga alternativ till närliggande men felaktiga mekanismer.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gratiner-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Fråga vad som avgör metoden i stället för tre ensidiga ja/nej-svar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.breading-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig ordningsfråga med fyra realistiska ordningsalternativ.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.breading-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: förklarar varför äggskiktet behövs.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.breading-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: spröd yta och praktisk förberedelse. Fotot exemplifierar önskat ytskikt, men avbildade bitar påstås inte vara selleri.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.breading-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Avgränsa till dubbelpanering så att andra paneringstyper inte utesluts.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.clarified-butter-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: skiljer vatten/mjölkpartiklar från smörfett utan absolut renhetslöfte.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.clarified-butter-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt nonsensalternativ till möjliga men felaktiga orsaker.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.clarified-butter-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Rimliga, närliggande fetter i stället för orelaterade såser.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.clarified-butter-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: skillnad mellan borttagning och avsiktlig bryning; översättning av beurre noisette.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gratiner-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: bildfrågan prövar igenkänning av teknik, skild från ytmål.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.breading-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: sträv brödsmuleyta syns tydligt och tillhör rätt teknik.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.batonnet-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: belagd ordagrann översättning och korrekt kulinarisk betydelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.batonnet-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig jämförelse med julienne.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.batonnet-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör rätt snitt konkret och alternativ relevanta.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.batonnet-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: fyra olika tänkbara följder och rätt mekanism.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.macedoine-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: synlig form, varken alttext eller bakgrund avslöjar term.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.macedoine-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: jämför storlek mellan verkliga snitt, med variation.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.macedoine-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Lägg till svensk betydelse för hela uttrycket och för macédoine.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.macedoine-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: storlek i relation till ärtor ger praktisk användning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tomato-concasse-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: klassisk beredning av tomatfruktkött, inte all concasser.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tomato-concasse-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Undvik uppenbara kemiska absurditeter; ange att skållningen är kort.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tomato-concasse-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: verkligt problem med vattnig garnering och konkret lösning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tomato-concasse-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Behåll: ordbetydelsen grovhacka och skillnad mot specifik tomatberedning, kompletterad ordbokskälla.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.citrus-supreme-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: läser den konkreta delen av citrusen, tydligt facit.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.citrus-supreme-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: handgrepp som lärs i källan och är särskilt bildlämpligt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.citrus-supreme-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: texturförklaring, kontraster mot syra och arom.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.citrus-supreme-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktisk användning av överbliven fruktsaft.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.dry-toast-spices-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: avgränsar torr panna utan tillsatt fett.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.dry-toast-spices-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Förtydliga mild rostning; ta bort felalternativet om klibbighet i fettfri panna.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.dry-toast-spices-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: eftervärme i pannan; god praktisk förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.dry-toast-spices-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: skillnaden mellan torrrostning och aromutveckling i fett.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.grilling-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: enkel definition av direkt värme.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.grilling-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Beskriv värmeledning villkorligt, utan att låsa fotots svårtolkade grillränder till parallella linjer. Förtydligad bildbeskrivning: fotot belägger inte exakta grillränder.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.grilling-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: konkret balans mellan brynt utsida och mjuk mitt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.grilling-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig kontrast grillning kontra ångkokning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.batonnet-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Förtydliga att bilden illustrerar relativ form, inte ett verifierat standardmått.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.macedoine-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Undvik att fotot påstås verifiera brunoise-storlek utan skala.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tomato-concasse-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: tydlig koppling mellan foto, textur och förberedelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.citrus-supreme-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör skillnad mellan att ta bort hinnan och skära loss filén.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.grilling-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Undvik att påstå exakt orsak för otydliga linjer; fråga vilket redskap som typiskt ger grillränder. Nytt CC-foto visar själva gallret. Den äldre bilden visar brynt zucchini men inte tydliga parallella ränder.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.confit-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör frågan idiomatisk och avgränsa till klassisk confitering i fett.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.confit-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: värme, tid och textur skiljs åt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.confit-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: direkt användning i potatispuré, inte förvaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.confit-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: garlic översätts, confit förklaras och avgränsas.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.confit-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Förtydliga att fotot visar utgångsläget, inte att resultatet eller temperaturen är belagd.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ciseler-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: specifik köksbetydelse och direkt översättning av hela uttrycket.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ciseler-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt svagt och onaturligt alternativ; behåll samma handgrepp.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ciseler-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Undvik den onaturliga svenska verbformen ciselats.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ciseler-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: förklarar hur korsande snitt samverkar med lökens lager.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.emincer-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: den svenska betydelsen och exempel gör ordfrågan naturlig.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.emincer-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Lägg till översättning i återkopplingen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.emincer-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: praktisk mekanism; foto visar just de tunna skivor frågan avser.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.emincer-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: enkel formjämförelse, med svensk termförklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.citrus-zest-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: konkret del av frukten, direkt svensk betydelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.citrus-zest-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Gör frågan mindre omständlig; testa användning av det synliga skalet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.citrus-zest-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: relevant bitterhet; albedo förklaras direkt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.citrus-zest-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: väl avgränsat redskapsval för att få finrivet skal.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bouquet-garni-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Översätt även garni och använd realistiska franska köksberedningar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bouquet-garni-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: belagd tradition; regional variation erkänns.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bouquet-garni-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Naturligare alternativ kring när buketten ska läggas i eller tas upp.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bouquet-garni-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt osannolika absoluta påståenden mot begripliga felidéer.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.deep-frying-01",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: full nedsänkning kontra mindre fett i panna.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.deep-frying-02",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byt svaga felalternativ och ge yta/mitt en konkret förklaring.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.deep-frying-03",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: torrvärme är en kulinarisk klassifikation, inte avsaknad av flytande värmemedium.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.deep-frying-04",
+      "reviewedOn": "2026-12-30",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ta bort ordet friterad som avslöjade facit, låt metoden väljas utifrån önskad rätt.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ciseler-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: visuellt igenkännande, inte bara översättning; bild utan etiketter.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.emincer-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: jämför franska skärtekniker med bild.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.citrus-zest-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: neutral alttext, foto och matvaror med liknande färg.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bouquet-garni-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: foto visar sammanbunden örtbunt, relevant termförklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.deep-frying-05",
+      "reviewedOn": "2026-12-30",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåll: bilden visar maten i hett fett, återkoppling beskriver faktiskt motiv.",
+      "migration": "unchanged"
+    }
+  ],
+  "entityChanges": [
+    {
+      "id": "concept.mise-en-place",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.julienne",
+      "fields": [
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.brunoise",
+      "fields": [
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.sautering",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.pochering",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.angkokning",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.blanchering",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.ugnsrostning",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.papillote",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.bain-marie",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.tomato-concasse",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.grilling",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "asset.grilling-photo",
+      "fields": [
+        "neutralAltText",
+        "postAnswerDescription"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    }
+  ],
+  "newAssets": [
+    "asset.mise-en-place-photo",
+    "asset.sautering-photo",
+    "asset.pochering-photo",
+    "asset.angkokning-photo",
+    "asset.blanchering-photo",
+    "asset.ugnsrostning-photo",
+    "asset.papillote-photo",
+    "asset.bain-marie-photo",
+    "asset.grilling-grate"
+  ],
+  "newSources": [
+    "source.concasser-larousse"
+  ],
+  "limitations": "Redaktionell modellgranskning. Individuell granskning av 137 frågor; återstående 885 frågor är inte slutgranskade. Revisionsbeslut är inte tillstånd för semantisk ekvivalens eller migration i 5L."
+}

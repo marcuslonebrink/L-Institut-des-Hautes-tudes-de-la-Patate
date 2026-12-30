@@ -16,6 +16,7 @@ Införd 2026-12-30 efter fysisk användning av Androidappen; förtydligad samma 
 
 - Använd bildstöd när utseende, form, växtdelar, snitt, konsistens eller en synlig förändring är central, särskilt när det annars är svårt att veta vad frågan avser. Bilden ska hjälpa eleven att förstå frågan, inte bara dekorera den. Även mekanism- och tillämpningsfrågor kan ha bildstöd utan att bli bildidentifieringsfrågor.
 - Välj ett tydligt, sakkontrollerat fotografi av rätt motiv där den avsedda delen syns. Hänvisa till den konkreta detaljen i frågan och knyt gärna återkopplingen till vad eleven ser. Återanvänd en rättighetsklarerad bild när den fyller syftet; välj en alternativ vinkel eller närbild om den befintliga inte gör det.
+- Bedöm det färdiga beskurna fotot, inte bara källans rubrik. Om en bild visar förberedelsen eller slutresultatet men inte själva metoden, ska frågan och bildbeskrivningen vara tydliga med det. Påstå inte exakta mått eller former, värmekällor eller råvarusorter som inte går att belägga utifrån motiv och källa.
 - Bilden får ge samma naturliga ledtrådar som en verklig råvara, men inga etiketter, filnamn, figurbeskrivningar eller alttexter får explicit avslöja facit före svar. Alttexten ska beskriva det som syns neutralt, även för en elev som inte kan se bilden. Bildkrediter och facitanknuten bildbeskrivning visas efter svar.
 - Använd verkliga fotografier med verifierad rättighet och korrekt attribution enligt bildpolicyn i 5A.1. Beskärningen måste bevara de relevanta delarna. Om ingen lämplig bild finns: gör frågan begriplig på egna ben, eller skjut upp frågan hellre än att använda en missvisande bild.
 - Att visa en bild innebär inte automatiskt att en ny eller självständig kunskapsvariant har skapats. Bevara andra frågor utan bild så att kunskapen kan prövas även utan visuella ledtrådar.
@@ -23,6 +24,7 @@ Införd 2026-12-30 efter fysisk användning av Androidappen; förtydligad samma 
 ## Fyra svar som känns som verkliga alternativ
 
 - Ett entydigt rätt svar under de angivna förutsättningarna. Tre trovärdiga felaktiga alternativ, helst vanliga förväxlingar. Undvik uppenbara absurditeter, grammatisk ledtråd, upprepning av frågans formulering och systematisk längdskillnad.
+- Låt inte frågan innehålla sitt eget facit (”vilken teknik ger den friterade ytan?”). När ordningen är det som testas, fråga uttryckligen efter ordningen. Låt en felsökningsfråga kräva en användbar diagnos eller åtgärd i stället för en ren omskrivning av problemet.
 - Parallell grammatik och ungefärlig jämförbarhet; inte mekanisk likalängd. Varje alternativ ska kunna läsas som ett svar på just frågan. Vid regional variation, ange vilken tradition eller typ som avses.
 
 ## En förklaring ska ge ett aha
