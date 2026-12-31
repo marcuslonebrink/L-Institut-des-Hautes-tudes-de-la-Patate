@@ -1,4 +1,4 @@
-name: Publish verified Android APK (one-time)
+name: Store verified Android APK as a Git download
 on:
   push:
     branches:
@@ -6,17 +6,17 @@ on:
 permissions:
   contents: read
 jobs:
-  publish:
-    if: github.event.deleted == false && github.event.head_commit.message == 'Publish verified Android 0.9.9 RC1 APK'
+  download:
+    if: github.event.deleted == false && github.event.head_commit.message == 'Store verified Android 0.9.9 RC1 APK as download'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          persist-credentials: false
-      - name: Reassemble and verify the exact tested APK
+          persist-credentials: true
+      - name: Reassemble and verify tested APK
         shell: bash
         run: |
           set -euo pipefail
@@ -29,35 +29,32 @@ jobs:
           [[ "$(stat -c %s "$apk")" == 28453772 ]]
           printf '%s  %s\n' aa912f024f1819bdc2e64344199b010c7c0e052203c29f3f49fb66aadeaaf576 "$apk" | sha256sum --check
           unzip -tq "$apk"
-      - name: Upload to a draft prerelease and verify downloaded bytes
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          [[ "$(git hash-object "$apk")" == 8b7c1c55d2f86bed4e30cf58dbaf3b51dde74fc8 ]]
+      - name: Commit only the verified download to a new dedicated branch
+        id: git_download
         shell: bash
+        continue-on-error: true
         run: |
           set -euo pipefail
-          tag=v0.9.9-rc.1
           apk="$RUNNER_TEMP/patate-release/Institut-de-la-Patate-0.9.9-rc.1.apk"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release already exists; refusing to overwrite."
-            exit 1
-          fi
-          gh release create "$tag" "$apk" --draft --prerelease --target 90209d778373be8fc218911a0f18ab1dc2cdc470 --title 'Institut de la Patate 0.9.9 RC1' --notes-file release-transfer/release-notes.md
-          mkdir -p "$RUNNER_TEMP/patate-release/download"
-          gh release download "$tag" --pattern 'Institut-de-la-Patate-0.9.9-rc.1.apk' --dir "$RUNNER_TEMP/patate-release/download"
-          cmp "$apk" "$RUNNER_TEMP/patate-release/download/Institut-de-la-Patate-0.9.9-rc.1.apk"
-          gh release edit "$tag" --draft=false
-          gh release view "$tag" --json url,isDraft,isPrerelease,assets
-      - name: Remove only this disposable transfer branch after publication
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          ref="repos/$GITHUB_REPOSITORY/git/ref/heads/release-transfer/0.9.9-rc.1"
-          actual="$(gh api "$ref" --jq .object.sha)"
-          if [[ "$actual" == "$GITHUB_SHA" ]]; then
-            gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/release-transfer/0.9.9-rc.1"
-          else
-            echo 'Transfer ref changed; leaving it untouched.'
-          fi
+          filename="$(basename "$apk")"
+          blob="$(git hash-object -w "$apk")"
+          checksum="$(printf '%s  %s\n' aa912f024f1819bdc2e64344199b010c7c0e052203c29f3f49fb66aadeaaf576 "$filename" | git hash-object -w --stdin)"
+          notes="$(git hash-object -w release-transfer/release-notes.md)"
+          tree="$(printf '100644 blob %s\t%s\n100644 blob %s\tSHA256SUMS\n100644 blob %s\tREADME.md\n' "$blob" "$filename" "$checksum" "$notes" | git mktree)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit="$(printf '%s\n' 'Verified Android 0.9.9 RC1 APK download' | git commit-tree "$tree")"
+          ref=refs/heads/downloads/0.9.9-rc.1
+          git push --force-with-lease="$ref:" origin "$commit:$ref"
+          [[ "$(git ls-remote origin "$ref" | cut -f1)" == "$commit" ]]
+          echo "download_commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Store the verified APK as an Actions artifact if Git push is unavailable
+        if: steps.git_download.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Institut-de-la-Patate-0.9.9-rc.1
+          path: ${{ runner.temp }}/patate-release/Institut-de-la-Patate-0.9.9-rc.1.apk
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
