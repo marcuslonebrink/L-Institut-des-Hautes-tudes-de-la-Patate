@@ -5,8 +5,14 @@ import { canonical } from "../core/content/schema-validator.ts";
 import { assertHead, sameHead } from "../core/study/store.ts";
 import type { LedgerHead, StorageAppend, StorageAppendResult, StoredLedger, StudyEventStore, StudyScope } from "../core/study/store.ts";
 import { StudyError } from "../core/study/types.ts";
+import { REVISION_SCOPE } from "../core/study/revision-scope.ts";
+import { validateRevisionSnapshot, type RevisionRequest } from "../core/study/revision-activation.ts";
+import { revisionCatalog, type VerifiedRevisionBank } from "../core/study/revision-bank.ts";
+import { projectStudy } from "../core/study/ledger.ts";
 
 export interface NativeStudyBridge {
+  inspectRevision?(input: Record<string, never>): Promise<ExpansionSnapshot>;
+  activateRevision?(input: RevisionRequest): Promise<LedgerHead>;
   inspectExpansion?(input: Record<string, never>): Promise<ExpansionSnapshot>;
   activateExpansion?(input: ExpansionRequest): Promise<LedgerHead>;
   open(input: { scope: StudyScope }): Promise<LedgerHead>;
@@ -87,4 +93,33 @@ export async function openAndroidStudyStore(scope: StudyScope, expansion?:{old:C
     throw new StudyError("storage-unavailable", "Beständig studielagring kräver Androidversionen.");
   }
   return expansion ? connectExpandedStudyBridge(expansion.old,expansion.middle,expansion.next,nativeBridge) : connectStudyBridge(scope, nativeBridge);
+}
+
+/** The 0.9.9 candidate uses a distinct, version-locked native action. An
+ * already-upgraded ledger is replay-validated on every open, never migrated
+ * twice or interpreted with the additive policy. */
+export async function connectRevisionStudyBridge(bank:VerifiedRevisionBank,bridge:NativeStudyBridge):Promise<StudyEventStore>{
+  const catalog=revisionCatalog(bank);
+  let store:StudyEventStore;
+  try { store=await connectStudyBridge(REVISION_SCOPE,bridge); }
+  catch(e){
+    if(!(e instanceof StudyError)||e.code!=="storage-scope-mismatch"||!bridge.inspectRevision||!bridge.activateRevision)throw e;
+    const snapshot=await nativeCall(()=>bridge.inspectRevision!({}));
+    const request=validateRevisionSnapshot(bank,snapshot);
+    const updated=await nativeCall(()=>bridge.activateRevision!(request));
+    const expected={...request.expected,...REVISION_SCOPE};
+    assertHead(updated,REVISION_SCOPE);
+    if(!sameHead(updated,expected))throw new StudyError("invalid-storage","Ogiltig revisionsbekräftelse.");
+    store=await connectStudyBridge(REVISION_SCOPE,bridge);
+    const after=await store.read();
+    if(!sameHead(after.head,expected)||canonical(after.events)!==canonical(snapshot.events))throw new StudyError("invalid-storage","Historiken kunde inte verifieras efter uppgraderingen.");
+  }
+  const saved=await store.read();
+  if(saved.events.length!==saved.head.count||(saved.events.at(-1)?.eventId??null)!==saved.head.lastEventId)throw new StudyError("invalid-storage","Loggens innehåll matchar inte logghuvudet.");
+  projectStudy(catalog,saved.events);
+  return store;
+}
+export async function openAndroidRevisionStudyStore(bank:VerifiedRevisionBank){
+  if(Capacitor.getPlatform()!=="android"||!Capacitor.isPluginAvailable("PatateStudyStore"))throw new StudyError("storage-unavailable","Beständig studielagring kräver Androidversionen.");
+  return connectRevisionStudyBridge(bank,nativeBridge);
 }

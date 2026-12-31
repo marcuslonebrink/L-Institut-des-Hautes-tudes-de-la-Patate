@@ -17,6 +17,11 @@ assert os.environ.get("PATATE_DISPOSABLE_EMULATOR") == "1"
 serial = os.environ.get("ANDROID_SERIAL", "")
 assert re.fullmatch(r"emulator-\d+", serial)
 app = "se.institutpatate.app"
+revision = os.environ.get("PATATE_REVISION_SMOKE") == "1"
+start_count = 76 if revision else 74
+concept_count = 220 if revision else 76
+content_version = "0.9.9" if revision else "0.3.0"
+version_code = 10 if revision else 9
 remote_dump = "/data/local/tmp/patate-release-window.xml"
 
 def adb(*args, check=True):
@@ -34,7 +39,7 @@ def offline():
 
 assert shell("getprop", "ro.kernel.qemu") == "1"
 offline()
-assert re.search(r"versionCode=9\b", shell("dumpsys", "package", app))
+assert re.search(rf"versionCode={version_code}\b", shell("dumpsys", "package", app))
 # A production-shaped test APK must deny shell app-UID access.
 denied = adb("shell", "run-as", app, "id", check=False)
 assert denied.returncode != 0 and "not debuggable" in (denied.stderr + denied.stdout).lower()
@@ -100,30 +105,30 @@ def history(count):
 
 launch()
 exact("Fortsätt träna", enabled=True)
-history(74)
+history(start_count)
 # The library is visible in the real non-debuggable app. Only the user's
 # deliberate taps drive it; there is no CDP or storage access.
 click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Bibliotek" for v in labels(n)),
            "open library", "up"))
-find(lambda n: "76 begrepp" in labels(n), "offline library count")
+find(lambda n: f"{concept_count} begrepp" in labels(n), "offline library count")
 shell("input", "keyevent", "4")
 exact("Fortsätt träna", enabled=True)
-history(74)
+history(start_count)
 print("PASS: non-debuggable release opens offline library via native tap and returns with unchanged answer count.")
 # Open progression from the native accessibility UI and return without writing.
 click(find(lambda n: n.get("enabled") == "true" and any(v.strip(" ›‹")=="Visa min progression" for v in labels(n)),
            "open progression", "up"))
 exact("Mina studier")
 exact("Besvarade frågor totalt", scroll="down")
-exact("74", scroll="down")
+exact(str(start_count), scroll="down")
 shell("input", "keyevent", "4")
 exact("Fortsätt träna", enabled=True)
-history(74)
+history(start_count)
 print("PASS: non-debuggable release opens offline progression via native tap with unchanged answer count.")
 # Scroll back and enter a real new question, without WebView debug support.
 click(exact("Fortsätt träna", scroll="up", enabled=True))
 pack = json.loads((Path(__file__).resolve().parents[2] /
-                   "content/candidates/gastronomy-core-0.3.0/pack.json").read_text())
+                   f"content/candidates/gastronomy-core-{content_version}/pack.json").read_text())
 options = {o["text"] for q in pack["questions"] for o in q["options"]}
 radio = find(lambda n: n.get("enabled") == "true" and
              (n.get("class") == "android.widget.RadioButton" or bool(labels(n) & options)),
@@ -139,8 +144,8 @@ exact("Svaret är sparat.", scroll="down")
 shell("am", "force-stop", app)
 launch()
 exact("Fortsätt träna", enabled=True)
-history(75)
+history(start_count+1)
 offline()
 shell("am", "force-stop", app)
 shell("rm", "-f", remote_dump)
-print("PASS: non-debuggable release replacement, native accessibility/tap study flow, 74 prior answers and 75 after new answer + restart while offline.")
+print(f"PASS: non-debuggable release replacement, native accessibility/tap study flow, {start_count} prior answers and {start_count+1} after new answer + restart while offline.")

@@ -12,9 +12,8 @@ import {validateContentPack} from "../core/content/validator.ts";
 import {validatePackTransition} from "../core/content/transition.ts";
 import type {ContentPack,Concept,Question} from "../core/content/types.ts";
 
-export const LEGACY_VERSIONS=["0.1.1","0.2.0","0.3.0"] as const;
-export const TARGET_VERSION="0.9.9";
-export const REVIEWED_MANIFEST_SHA256="0d39f2d730cd869daf3bbdae1d9baa3ed9b95dd1c2f6facee3983fb2c31d526f";
+import {LEGACY_VERSIONS,TARGET_VERSION,REVIEWED_MANIFEST_SHA256} from "../core/study/revision-scope.ts";
+export {LEGACY_VERSIONS,TARGET_VERSION,REVIEWED_MANIFEST_SHA256};
 export const MANIFEST_URL=new URL("../docs/EVIDENCE-DECISIONS-5L1.json",import.meta.url);
 export const snapshotDir=(version:string)=>new URL(version==="0.1.1"?"../content/packs/gastronomy-core/":`../content/candidates/gastronomy-core-${version}/`,import.meta.url);
 export const sha256=(b:Uint8Array)=>createHash("sha256").update(b).digest("hex");

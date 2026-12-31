@@ -81,12 +81,19 @@ node tests/android/installed-flow.mjs
 
 # Test native SQLite against the *updated* debug application.
 # The app and its tests are run on the real Android OS. A successful adb
-# process exit is not enough: AndroidJUnitRunner must actually report 15 cases.
+# process exit is not enough: AndroidJUnitRunner must actually report 16 cases.
 instrument="$RUNNER_TEMP/patate-instrumentation.log"
 timeout 240 adb shell am instrument -w -r \
   se.institutpatate.app.test/androidx.test.runner.AndroidJUnitRunner | tee "$instrument"
-tr -d '\r' < "$instrument" | grep -E '^OK \(15 tests?\)$'
+tr -d '\r' < "$instrument" | grep -E '^OK \(16 tests?\)$'
 if grep -E 'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|shortMsg=' "$instrument"; then exit 1; fi
 # Replace the updated debug build with the non-debuggable candidate, same signer and scope.
 adb install -r "$PATATE_CI_RELEASE_APK"
 python3 tests/android/release-smoke.py
+
+# Return to the same code-9 debuggable build to inspect the synthetic ledger
+# after the baseline release smoke, then update in-place to code 10.
+adb install -r "$PATATE_CI_DEBUG_APK"
+node tests/android/installed-flow.mjs revision
+adb install -r "$PATATE_REVISION_RELEASE_APK"
+PATATE_REVISION_SMOKE=1 python3 tests/android/release-smoke.py

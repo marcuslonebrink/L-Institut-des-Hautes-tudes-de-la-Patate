@@ -63,7 +63,7 @@ function App() {
         </>}
       </section>
     </>}
-    <footer>Institut de la Patate · Testversion {appVersion}</footer>
+    <footer>Institut de la Patate · Testversion {import.meta.env.MODE==="revision-candidate"?"0.9.9-rc.1":appVersion}</footer>
   </main>;
 }
 

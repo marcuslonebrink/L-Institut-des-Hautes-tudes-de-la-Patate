@@ -59,6 +59,12 @@ public class PatateStudyStorePlugin extends Plugin {
             call.reject("Lokal studiehistorik kunde inte hanteras.", "storage-error");
         }
     }
+    @PluginMethod public void inspectRevision(PluginCall call) {
+        expand(call, StudyDatabase::inspectRevision);
+    }
+    @PluginMethod public void activateRevision(PluginCall call) {
+        expand(call, file -> StudyDatabase.activateRevision(file,call.getObject("expected"),call.getObject("target"),call.getString("fingerprint"),call.getString("manifestSha256")));
+    }
     @PluginMethod public void inspectExpansion(PluginCall call) {
         expand(call, StudyDatabase::inspectExpansion);
     }

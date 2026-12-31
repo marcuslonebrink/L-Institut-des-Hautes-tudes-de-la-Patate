@@ -247,4 +247,36 @@ public class StudyDatabaseTest {
             assertEquals(1,db.readHead().getLong("count"));
         }
     }
+
+    @Test public void reviewedRevisionCasPreservesRawRows() throws Exception {
+        scope=new StudyDatabase.Scope("pack.gastronomy-core","0.3.0");
+        JSONObject first=firstEvent();
+        try (StudyDatabase db=StudyDatabase.open(file,scope,true)) { db.append(db.readHead(),first); }
+        JSONObject snapshot=StudyDatabase.inspectRevision(file);
+        JSONObject target=target().put("contentVersion","0.9.9");
+        String pin="0d39f2d730cd869daf3bbdae1d9baa3ed9b95dd1c2f6facee3983fb2c31d526f";
+        assertThrows(StudyDatabase.StoreException.class,()->StudyDatabase.activateRevision(file,snapshot.getJSONObject("head"),target,snapshot.getString("fingerprint"),"bad"));
+        try (SQLiteDatabase raw=SQLiteDatabase.openDatabase(file.getPath(),null,SQLiteDatabase.OPEN_READWRITE)) {
+            raw.execSQL("UPDATE study_event SET body=body||' ' WHERE sequence=1");
+        }
+        assertEquals("storage-conflict",assertThrows(StudyDatabase.StoreException.class,()->StudyDatabase.activateRevision(file,snapshot.getJSONObject("head"),target,snapshot.getString("fingerprint"),pin)).code);
+        JSONObject fresh=StudyDatabase.inspectRevision(file);
+        try (SQLiteDatabase raw=SQLiteDatabase.openDatabase(file.getPath(),null,SQLiteDatabase.OPEN_READWRITE)) {
+            raw.execSQL("CREATE TRIGGER stop_revision BEFORE UPDATE ON study_scope BEGIN SELECT RAISE(ABORT,'synthetic'); END;");
+        }
+        assertThrows(Exception.class,()->StudyDatabase.activateRevision(file,fresh.getJSONObject("head"),target,fresh.getString("fingerprint"),pin));
+        assertEquals(fresh.toString(),StudyDatabase.inspectRevision(file).toString());
+        try (SQLiteDatabase raw=SQLiteDatabase.openDatabase(file.getPath(),null,SQLiteDatabase.OPEN_READWRITE)) {
+            raw.execSQL("DROP TRIGGER stop_revision");
+        }
+        assertEquals("0.9.9",StudyDatabase.activateRevision(file,fresh.getJSONObject("head"),target,fresh.getString("fingerprint"),pin).getString("contentVersion"));
+        try (StudyDatabase db=StudyDatabase.open(file,new StudyDatabase.Scope(scope.packId,"0.9.9"),false)) {
+            assertEquals(fresh.getJSONArray("events").toString(),db.read().getJSONArray("events").toString());
+        }
+        try (SQLiteDatabase raw=SQLiteDatabase.openDatabase(file.getPath(),null,SQLiteDatabase.OPEN_READONLY);
+             android.database.Cursor row=raw.rawQuery("SELECT body FROM study_event WHERE sequence=1",null)) {
+            assertTrue(row.moveToFirst());
+            assertEquals(first.toString()+" ",row.getString(0));
+        }
+    }
 }

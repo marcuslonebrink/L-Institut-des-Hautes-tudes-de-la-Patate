@@ -5,6 +5,7 @@ import { projectStudy } from "./ledger.ts";
 import { assertHead } from "./store.ts";
 import type { LedgerHead, StoredLedger, StudyScope } from "./store.ts";
 import { StudyError } from "./types.ts";
+import { revisionUpgradeAllowed } from "./revision-scope.ts";
 import type { Catalog } from "./types.ts";
 
 // This is an explicit allowlist, not a generic semver-based migration.
@@ -16,7 +17,7 @@ export const equalScope=(a:StudyScope,b:StudyScope)=>a.packId===b.packId&&a.cont
 export const allowedExpansion=(from:StudyScope,to:StudyScope)=>
   (equalScope(from,OLD_SCOPE)&&equalScope(to,NEW_SCOPE))||
   ((equalScope(from,OLD_SCOPE)||equalScope(from,NEW_SCOPE))&&equalScope(to,ACTIVE_SCOPE));
-export const historicalScopeAllowed=(active:StudyScope,event:StudyScope)=>equalScope(active,event)||allowedExpansion(event,active);
+export const historicalScopeAllowed=(active:StudyScope,event:StudyScope)=>equalScope(active,event)||allowedExpansion(event,active)||revisionUpgradeAllowed(event,active);
 export type ExpansionSnapshot = StoredLedger & {fingerprint:string};
 export type ExpansionRequest = {expected:LedgerHead;target:StudyScope;fingerprint:string};
 const fail=()=>{throw new StudyError("invalid-expansion","Kunskapsbanken eller studiehistoriken kan inte uppgraderas säkert. Historiken har inte nollställts.");};

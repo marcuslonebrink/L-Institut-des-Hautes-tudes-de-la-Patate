@@ -25,8 +25,8 @@ assert.equal(shell("settings", "get", "global", "airplane_mode_on"), "1");
 assert.equal(shell("settings", "get", "global", "wifi_on"), "0");
 
 const mode=process.argv[2]??"sequential";
-assert.ok(["fresh","direct","sequential"].includes(mode));
-let dir = new URL(mode==="fresh"?"../../content/candidates/gastronomy-core-0.3.0/":"../../content/packs/gastronomy-core/", import.meta.url);
+assert.ok(["fresh","direct","sequential","revision"].includes(mode));
+let dir = new URL((mode==="fresh"||mode==="revision")?"../../content/candidates/gastronomy-core-0.3.0/":"../../content/packs/gastronomy-core/", import.meta.url);
 let pack = JSON.parse(await readFile(new URL("pack.json", dir), "utf8"));
 let catalog = await makeStudyCatalog(pack, { mode: "release", readAsset: p => readFile(new URL(p, dir)) });
 const matches = (fn, name) => {
@@ -214,7 +214,7 @@ async function answer(correct, duplicate = false) {
   }
 }
 
-let rawInitial = null, rawPrefix = null, rawMiddle = null;
+let rawInitial = null, rawPrefix = null, rawMiddle = null, rawRevision = null;
 async function databaseSnapshot(expected) {
   // Called only while the brand-new test app is force-stopped. Read only the
   // actual test ledger through run-as, in memory/temp folder; no upload.
@@ -235,6 +235,8 @@ async function databaseSnapshot(expected) {
       if(expected>=72 && rawPrefix)assert.deepEqual(rows.slice(0,72),rawPrefix);
       if(expected===73 && pack.contentVersion==="0.2.0" && !rawMiddle)rawMiddle=rows;
       if(expected>=73 && rawMiddle)assert.deepEqual(rows.slice(0,73),rawMiddle);
+      if(mode==="revision"&&expected===75&&!rawRevision)rawRevision=rows;
+      if(rawRevision)assert.deepEqual(rows.slice(0,75),rawRevision);
       rows.forEach((r, i) => assert.equal(r.sequence, i + 1));
       assert.equal(new Set(rows.map(r => r.event_id)).size, expected);
       assert.equal(new Set(rows.map(r => r.presentation_id)).size, expected);
@@ -252,6 +254,31 @@ async function databaseSnapshot(expected) {
 
 try {
   await verifyOffline();
+  if(mode==="revision"){
+    await stop();
+    const prefix=await databaseSnapshot(75);
+    const uid=shell("dumpsys","package",app).match(/(?:userId|appId)=(\d+)/)?.[1];
+    assert.ok(uid);
+    adb("install","-r",process.env.PATATE_REVISION_DEBUG_APK);
+    assert.match(shell("dumpsys","package",app),/versionCode=10\b/);
+    assert.equal(shell("dumpsys","package",app).match(/(?:userId|appId)=(\d+)/)?.[1],uid);
+    const {readEvidenceInputs,snapshotDir}=await import("../../scripts/verify-evidence-manifest.ts");
+    const {verifyRevisionBank,revisionCatalog,revisionTargetPack}=await import("../../core/study/revision-bank.ts");
+    const {manifestBytes,bytes}=await readEvidenceInputs();
+    const bank=await verifyRevisionBank({manifestBytes,snapshots:bytes,readAsset:p=>readFile(new URL(p,snapshotDir("0.9.9")))});
+    catalog=revisionCatalog(bank);pack=revisionTargetPack(bank);
+    await launch();await home(75);await stop();
+    assert.deepEqual(await databaseSnapshot(75),prefix);
+    await launch();await start(75);await answer(true);
+    await button("Avsluta passet");await button("Till startsidan");await home(76);await stop();
+    const latest=await databaseSnapshot(76);
+    assert.deepEqual(latest.slice(0,75),prefix);
+    assert.equal(latest[75].contentVersion,"0.9.9");
+    await launch();await home(76);await stop();
+    assert.deepEqual(await databaseSnapshot(76),latest);
+    await verifyOffline();
+    console.log("PASS: actual offline revision upgrade code 9 -> 10, same UID, raw 75-event prefix, new answer and restart.");
+  }else{
   await launch();
   await home(0);
   await button("Starta kunskapskontroll");
@@ -514,6 +541,7 @@ try {
   assert.equal(updated[73].contentVersion,"0.3.0");
   console.log("PASS: real package updates 7 -> 8 -> 9, same UID, exact 73-event history, new 74th answer saved after update.");
 
+  }
   }
 } finally {
   detach();

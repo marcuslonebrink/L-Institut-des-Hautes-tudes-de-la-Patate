@@ -2,6 +2,9 @@
  * Not bundled into Android/web; the mobile adapter must implement the
  * same transaction contract. No automatic data migrations. */
 import { createHash } from "node:crypto";
+import { ACTIVE_SCOPE } from "../study/expansion.ts";
+import { revisionUpgradeAllowed, REVIEWED_MANIFEST_SHA256 } from "../study/revision-scope.ts";
+import type { RevisionRequest } from "../study/revision-activation.ts";
 import { OLD_SCOPE, NEW_SCOPE, allowedExpansion, equalScope, historicalScopeAllowed, type ExpansionRequest, type ExpansionSnapshot } from "../study/expansion.ts";
 import { DatabaseSync } from "node:sqlite";
 import { existsSync } from "node:fs";
@@ -80,12 +83,12 @@ export function openNodeSqliteStore(path:string,suppliedScope:StudyScope):StudyE
 
 
 // Reference implementation of the native, fixed-scope snapshot CAS.
-function expansionSnapshot(db:DatabaseSync):ExpansionSnapshot {
+function expansionSnapshot(db:DatabaseSync,revision=false):ExpansionSnapshot {
   const meta=db.prepare("SELECT * FROM study_scope").all();
   if(meta.length!==1||meta[0].singleton!==1||meta[0].schema_version!==1)throw new StudyError("invalid-storage","Ogiltig loggmetadata.");
   const rows=db.prepare("SELECT sequence,event_id,presentation_id,body FROM study_event ORDER BY sequence").all();
   const head={packId:String(meta[0].pack_id),contentVersion:String(meta[0].content_version),count:rows.length,lastEventId:rows.length?String(rows.at(-1)!.event_id):null};
-  const scope=equalScope(head,OLD_SCOPE)?OLD_SCOPE:equalScope(head,NEW_SCOPE)?NEW_SCOPE:null;
+  const scope=equalScope(head,OLD_SCOPE)?OLD_SCOPE:equalScope(head,NEW_SCOPE)?NEW_SCOPE:revision&&equalScope(head,ACTIVE_SCOPE)?ACTIVE_SCOPE:null;
   if(!scope)throw new StudyError("storage-scope-mismatch","Ingen tillåten källa för uppgradering.");
   assertHead(head,scope);
   const digest=createHash("sha256");
@@ -110,14 +113,25 @@ function expandTransaction<T>(path:string,write:boolean,fn:(db:DatabaseSync)=>T)
   }finally{db.close();}
 }
 export function inspectNodeExpansion(path:string):ExpansionSnapshot {
-  return expandTransaction(path,false,expansionSnapshot);
+  return expandTransaction(path,false,db=>expansionSnapshot(db));
+}
+export function inspectNodeRevision(path:string):ExpansionSnapshot {
+  return expandTransaction(path,false,db=>expansionSnapshot(db,true));
 }
 export function activateNodeExpansion(path:string,input:ExpansionRequest):LedgerHead {
   if(!input.target||!allowedExpansion(input.expected,input.target))throw new StudyError("invalid-storage","Ogiltig uppgraderingsbegäran.");
+  return activateSnapshot(path,input,false);
+}
+export function activateNodeRevision(path:string,input:RevisionRequest):LedgerHead {
+  if(!input.target||!revisionUpgradeAllowed(input.expected,input.target)||input.manifestSha256!==REVIEWED_MANIFEST_SHA256)
+    throw new StudyError("invalid-storage","Ogiltig revisionsuppgradering.");
+  return activateSnapshot(path,input,true);
+}
+function activateSnapshot(path:string,input:ExpansionRequest,revision:boolean):LedgerHead {
   assertHead(input.expected,input.expected);
   if(!/^[a-f0-9]{64}$/.test(input.fingerprint))throw new StudyError("invalid-storage","Ogiltigt fingeravtryck.");
   return expandTransaction(path,true,db=>{
-    const current=expansionSnapshot(db);
+    const current=expansionSnapshot(db,revision);
     if(!sameHead(current.head,input.expected)||current.fingerprint!==input.fingerprint)throw new StudyError("storage-conflict","Historiken ändrades.");
     const result=db.prepare("UPDATE study_scope SET content_version=? WHERE singleton=1 AND schema_version=1 AND pack_id=? AND content_version=?").run(input.target.contentVersion,input.expected.packId,input.expected.contentVersion);
     if(result.changes!==1)throw new StudyError("storage-conflict","Historiken ändrades.");

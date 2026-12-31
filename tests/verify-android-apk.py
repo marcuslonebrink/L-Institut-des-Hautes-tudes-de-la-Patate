@@ -17,6 +17,7 @@ RES = ROOT / "android/app/src/main/res"
 parser = argparse.ArgumentParser()
 parser.add_argument("apk", nargs="?", type=Path,
                     default=ROOT / "android/app/build/outputs/apk/debug/app-debug.apk")
+parser.add_argument("--revision", action="store_true")
 args = parser.parse_args()
 APK = args.apk
 assert (DIST / "index.html").is_file(), "Build the production bundle first"
@@ -25,7 +26,7 @@ expected = {
     for p in DIST.rglob("*") if p.is_file()
 }
 assert len([p for p in expected if p.endswith(".png")]) == 2, "Original diagrams missing"
-assert len([p for p in expected if p.endswith(".webp")]) == 32, "Photographs missing"
+assert len([p for p in expected if p.endswith(".webp")]) == (226 if args.revision else 32), "Photographs missing"
 icons = ("patate_kiss_foreground", "patate_kiss_legacy")
 # AAPT may rename and recompress drawables in release. Resolve actual resource
 # table names, then compare decoded RGBA pixels (not compression/metadata).

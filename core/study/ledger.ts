@@ -1,5 +1,6 @@
 import { canonical } from "../content/schema-validator.ts";
 import { asciiCompare, assertLogicalDay, compareVersion, DAY_MS, requireTime, validEntityId, validId, validRevision, validVersion } from "./clock.ts";
+import { revisionPolicyFor } from "./revision-bank.ts";
 import { advanceSchedule } from "./schedule.ts";
 import { STUDY_MODEL_VERSION, StudyError } from "./types.ts";
 import type { Catalog, ConceptProjection, Evidence, QuestionProjection, ReviewEvent, Schedule, StudyProjection } from "./types.ts";
@@ -26,8 +27,9 @@ function validateEventShape(e:ReviewEvent){
 function initConcept(catalog:Catalog,conceptId:string):ConceptProjection{
   return {conceptId,conceptRevision:catalog.concepts.get(conceptId)!.revision,classification:"new",reason:"unseen",introduced:false,firstEventId:null,firstSessionId:null,lastEvent:null,lastCurrentEvent:null,lastErrorEvent:null,totalAttempts:0,currentAttempts:0,currentErrors:0,revisionInvalidatedEvidence:false,evidence:[],novelChecks:{attempted:0,correct:0,latest:null}};
 }
-function classify(c:ConceptProjection){
+function classify(c:ConceptProjection,pendingRevision=false){
   if(!c.introduced){c.classification="new";c.reason="unseen";return;}
+  if(pendingRevision){c.classification="needs-practice";c.reason="changed-content";return;}
   const days=new Set(c.evidence.map(e=>e.logicalStudyDay));
   const latest=c.evidence.at(-1);
   if(c.evidence.length>=2&&days.size>=2&&latest?.delayed){c.classification="mastered";c.reason="independent-delayed-evidence";return;}
@@ -43,6 +45,9 @@ function classify(c:ConceptProjection){
  * mutate its state. This is not a trusted persisted checkpoint or database.
  */
 export function createStudyReplayCursor(catalog:Catalog){
+  const policy=revisionPolicyFor(catalog);
+  // Pending repeats are derived, never persisted or counted as new answers.
+  const pendingByConcept=new Map<string,Set<string>>();
   const qs:Record<string,QuestionProjection>=Object.create(null),cs:Record<string,ConceptProjection>=Object.create(null);
   for(const [id,q] of catalog.questions)qs[id]={questionId:id,conceptId:q.conceptId,questionRevision:q.revision,conceptRevision:catalog.concepts.get(q.conceptId)!.revision,status:"unseen",schedule:null,totalAttempts:0};
   for(const id of catalog.concepts.keys())cs[id]=initConcept(catalog,id);
@@ -70,7 +75,12 @@ export function createStudyReplayCursor(catalog:Catalog){
       const ids=q.options.map(o=>o.optionId);
       if(e.variantKind!==q.variantKind||ids.some(id=>!e.optionOrder.includes(id))||(!q.shuffleAllowed&&ids.some((id,j)=>id!==e.optionOrder[j]))||e.correct!==(e.selectedOptionId===q.correctOptionId))historyError("Sparat svar stämmer inte med oförändrad frågerevision.");
     }
-    const key=keyOf(e),previous=schedules.get(key)||null;
+    // With a pinned release policy, verify against the exact *source* even
+    // if the new revision happens to have the same facit ID. Old event
+    // schedules always use their original revision key; target events use
+    // the effective inherited schedule. No event object is re-keyed.
+    const eligible=policy?.isCurrent(e);
+    const key=keyOf(e),previous=policy&&e.contentVersion===catalog.contentVersion?qs[e.questionId].schedule:schedules.get(key)||null;
     const after=advanceSchedule(previous,e.correct,e.answeredAtMs);
     if(canonical(e.previousSchedule)!==canonical(previous)||canonical(e.nextSchedule)!==canonical(after))historyError("Sparat schematillstånd kan inte reproduceras.");
     // Commit cursor bookkeeping only after all fallible validations.
@@ -79,7 +89,7 @@ export function createStudyReplayCursor(catalog:Catalog){
     lastQuestionRevision.set(e.questionId,e.questionRevision);lastConceptRevision.set(e.conceptId,e.conceptRevision);
     eventCount++;
     schedules.set(key,after);
-    const current=!!q&&!!c&&e.questionRevision===q.revision&&e.conceptRevision===c.revision;
+    const current=eligible??(!!q&&!!c&&e.questionRevision===q.revision&&e.conceptRevision===c.revision);
     const firstAnswer=!!q&&qs[q.questionId].totalAttempts===0;
     if(q){
       const state=qs[q.questionId];state.totalAttempts++;
@@ -91,7 +101,16 @@ export function createStudyReplayCursor(catalog:Catalog){
     state.totalAttempts++;
     if(!state.introduced){state.introduced=true;state.firstEventId=e.eventId;state.firstSessionId=e.sessionId;}
     state.lastEvent=e;
-    if(!current){state.revisionInvalidatedEvidence=true;classify(state);return;}
+    let pending=pendingByConcept.get(c.conceptId);
+    if(!current){
+      state.revisionInvalidatedEvidence=true;
+      if(policy){if(!pending){pending=new Set();pendingByConcept.set(c.conceptId,pending);}pending.add(e.questionId);}
+      classify(state,!!pending?.size);return;
+    }
+    if(policy&&e.contentVersion===catalog.contentVersion&&pending){
+      pending.delete(e.questionId);
+      state.revisionInvalidatedEvidence=pending.size>0;
+    }
     // First recorded answer to this ID, after prior current-revision study.
     // Time is measured at offer, so dwelling on an item cannot manufacture delay.
     // A prior unrecorded preview cannot be ruled out; this is not a blind test.
@@ -105,7 +124,7 @@ export function createStudyReplayCursor(catalog:Catalog){
     if(!e.correct){
       // A failure invalidates the accumulated independent evidence for
       // current mastery, without deleting any review event.
-      state.currentErrors++;state.lastErrorEvent=e;state.evidence=[];classify(state);return;
+      state.currentErrors++;state.lastErrorEvent=e;state.evidence=[];classify(state,!!pending?.size);return;
     }
     const delayed=!!prior&&e.logicalStudyDay!==prior.logicalStudyDay&&e.answeredAtMs-prior.answeredAtMs>=DAY_MS;
     if(!prior||delayed){
@@ -114,7 +133,7 @@ export function createStudyReplayCursor(catalog:Catalog){
       state.evidence=state.evidence.filter(x=>x.questionId!==e.questionId);
       state.evidence.push(evidence);
     }
-    classify(state);
+    classify(state,!!pending?.size);
   }
   function snapshot():StudyProjection{
     // Copy nested state including schedules and evidence. Keep null-prototype ID maps.

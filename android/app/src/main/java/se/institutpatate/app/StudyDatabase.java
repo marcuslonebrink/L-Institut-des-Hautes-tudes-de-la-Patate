@@ -16,7 +16,7 @@ import org.json.JSONObject;
 /**
  * Append-only local store. No arbitrary SQL, caller-provided path, delete,
  * arbitrary migration, import or reset bridge method. The sole migration is
- * the fixed additive gastronomy expansion, with a snapshot CAS. The TS reducer verifies the
+ * fixed additive and separately pinned revision transitions, with a snapshot CAS. The TS reducer verifies the
  * complete study event before append and during replay.
  *
  * Uses ordinary SQLite tables with explicit constraints, not STRICT (older
@@ -29,13 +29,19 @@ final class StudyDatabase implements AutoCloseable {
     private static Scope oldScope() throws StoreException { return new Scope("pack.gastronomy-core","0.1.1"); }
     private static Scope middleScope() throws StoreException { return new Scope("pack.gastronomy-core","0.2.0"); }
     private static Scope newScope() throws StoreException { return new Scope("pack.gastronomy-core","0.3.0"); }
+    private static Scope revisionScope() throws StoreException { return new Scope("pack.gastronomy-core","0.9.9"); }
+    private static final String REVISION_MANIFEST_SHA256 = "0d39f2d730cd869daf3bbdae1d9baa3ed9b95dd1c2f6facee3983fb2c31d526f";
+    private static boolean revisionSource(Scope scope) throws StoreException {
+        return priorScope(scope) || scope.matches(newScope());
+    }
     private static boolean priorScope(Scope scope) throws StoreException {
         return scope.matches(oldScope()) || scope.matches(middleScope());
     }
     private static boolean historicalAllowed(Scope active, Scope event) throws StoreException {
         return active.matches(event) ||
             (active.matches(middleScope()) && event.matches(oldScope())) ||
-            (active.matches(newScope()) && priorScope(event));
+            (active.matches(newScope()) && priorScope(event)) ||
+            (active.matches(revisionScope()) && revisionSource(event));
     }
     private final SQLiteDatabase db;
     private final Scope scope;
@@ -286,10 +292,29 @@ final class StudyDatabase implements AutoCloseable {
         try (StudyDatabase store = open(file,oldScope(),false)) { return store.snapshot(); }
     }
 
+    static JSONObject inspectRevision(File file) throws Exception {
+        // Only these actual historical releases are valid sources.
+        try (StudyDatabase store = open(file,newScope(),false)) { return store.snapshot(); }
+        catch (StoreException error) { if (!"storage-scope-mismatch".equals(error.code)) throw error; }
+        return inspectExpansion(file);
+    }
+
     static JSONObject activateExpansion(File file, JSONObject expectedJson, JSONObject targetJson, String fingerprint) throws Exception {
         Head expected = Head.from(expectedJson);
-        if (!priorScope(expected.scope) || !newScope().matches(Scope.from(targetJson)) || fingerprint == null || !fingerprint.matches("[a-f0-9]{64}"))
+        if (!priorScope(expected.scope) || !newScope().matches(Scope.from(targetJson)))
             throw new StoreException("invalid-storage","Ogiltig uppgraderingsbegäran.");
+        return activateSnapshot(file,expected,newScope(),fingerprint);
+    }
+    static JSONObject activateRevision(File file, JSONObject expectedJson, JSONObject targetJson, String fingerprint, String manifestSha256) throws Exception {
+        Head expected = Head.from(expectedJson);
+        Scope target = Scope.from(targetJson);
+        if (!revisionSource(expected.scope) || !revisionScope().matches(target) || !REVISION_MANIFEST_SHA256.equals(manifestSha256))
+            throw new StoreException("invalid-storage","Ogiltig revisionsuppgraderingsbegäran.");
+        return activateSnapshot(file,expected,target,fingerprint);
+    }
+    private static JSONObject activateSnapshot(File file, Head expected, Scope target, String fingerprint) throws Exception {
+        if (fingerprint == null || !fingerprint.matches("[a-f0-9]{64}"))
+            throw new StoreException("invalid-storage","Ogiltigt fingeravtryck.");
         try (StudyDatabase store = open(file,expected.scope,false)) {
             store.db.beginTransaction();
             try {
@@ -298,11 +323,11 @@ final class StudyDatabase implements AutoCloseable {
                 if (!expected.matches(Head.from(current.getJSONObject("head"))) || !fingerprint.equals(current.getString("fingerprint")))
                     throw new StoreException("storage-conflict","Historiken ändrades under uppgraderingen.");
                 ContentValues values = new ContentValues();
-                values.put("content_version",newScope().contentVersion);
+                values.put("content_version",target.contentVersion);
                 if (store.db.update("study_scope",values,"singleton=1 AND schema_version=1 AND pack_id=? AND content_version=?",
                     new String[]{expected.scope.packId,expected.scope.contentVersion}) != 1)
                     throw new StoreException("storage-conflict","Historiken ändrades under uppgraderingen.");
-                JSONObject result = new Head(newScope(),expected.count,expected.lastEventId).json();
+                JSONObject result = new Head(target,expected.count,expected.lastEventId).json();
                 store.db.setTransactionSuccessful();
                 return result;
             } finally { store.db.endTransaction(); }

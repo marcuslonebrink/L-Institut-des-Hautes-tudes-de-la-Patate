@@ -1,6 +1,9 @@
 import { canonical } from "../content/schema-validator.ts";
 import type { AssetReader } from "../content/types.ts";
 import { makeStudyCatalog } from "./catalog.ts";
+import { revisionCatalog } from "./revision-bank.ts";
+import type { VerifiedRevisionBank } from "./revision-bank.ts";
+import { isRevisionTarget } from "./revision-scope.ts";
 import { createStudyReplayCursor } from "./ledger.ts";
 import { describeStudyProgress } from "./progress.ts";
 import { describeDetailedStudyProgress } from "./detail-progress.ts";
@@ -8,7 +11,7 @@ import { DEFAULT_STUDY_SETTINGS, nextWithProjection, prepareAnswer } from "./ses
 import { afterAppend, assertHead, sameHead } from "./store.ts";
 import type { LedgerHead, StudyEventStore } from "./store.ts";
 import { StudyError } from "./types.ts";
-import type { AnswerInput, AnswerResult, ReviewEvent, StudySettings } from "./types.ts";
+import type { AnswerInput, AnswerResult, Catalog, ReviewEvent, StudySettings } from "./types.ts";
 
 /** App-facing serialized runtime. The catalog is validated and privately
  * owned; no externally mutable ledger/projection is trusted. Only durable
@@ -17,7 +20,15 @@ import type { AnswerInput, AnswerResult, ReviewEvent, StudySettings } from "./ty
  * after a racing readHead. This is not a storage implementation. */
 export async function openStudyRuntime(input:unknown,options:{store:StudyEventStore;mode?:"fixture"|"release";readAsset?:AssetReader}){
   const catalog=await makeStudyCatalog(input,{mode:options.mode??"release",readAsset:options.readAsset});
-  const scope={packId:catalog.packId,contentVersion:catalog.contentVersion},store=options.store;
+  if(isRevisionTarget(catalog))throw new StudyError("invalid-revision-bank","Slutbanken kräver verifierat revisionsunderlag.");
+  return runtimeForCatalog(catalog,options.store);
+}
+export async function openRevisionStudyRuntime(bank:VerifiedRevisionBank,store:StudyEventStore){
+  // Fresh privately owned catalog on every open; same verified policy.
+  return runtimeForCatalog(revisionCatalog(bank),store);
+}
+async function runtimeForCatalog(catalog:Catalog,store:StudyEventStore){
+  const scope={packId:catalog.packId,contentVersion:catalog.contentVersion};
   let cursor=createStudyReplayCursor(catalog),events:ReviewEvent[]=[],head:LedgerHead|null=null;
   let tail:Promise<unknown>=Promise.resolve();
   function serial<T>(fn:()=>Promise<T>):Promise<T>{
