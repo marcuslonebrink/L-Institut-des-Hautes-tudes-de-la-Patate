@@ -117,6 +117,17 @@ async function scenario(chain,loseAck){
       }
       await page.setViewportSize({width:393,height:873});
       await page.getByRole("button",{name:"Till träfflistan"}).click();
+      await page.getByRole("searchbox",{name:"Sök begrepp"}).fill("Adzjarisk khachapuri");
+      await page.locator(".concept-card").filter({hasText:"Adzjarisk khachapuri"}).click();
+      await expect(page.getByRole("heading",{name:"Adzjarisk khachapuri",exact:true})).toBeVisible();
+      await expect(page.locator(".term-list dt")).toHaveText(["Georgiska","Engelska"]);
+      await expect(page.locator('.term-list dd span[lang="ka"]')).toHaveText("აჭარული ხაჭაპური");
+      for(const size of [{width:320,height:780},{width:850,height:800}]){
+        await page.setViewportSize(size);
+        await expect.poll(()=>page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=innerWidth+1)).toBe(true);
+      }
+      await page.setViewportSize({width:393,height:873});
+      await page.getByRole("button",{name:"Till träfflistan"}).click();
       assert.deepEqual(raw(path),before);
     }
     await page.getByRole("button",{name:"Till startsidan"}).click();

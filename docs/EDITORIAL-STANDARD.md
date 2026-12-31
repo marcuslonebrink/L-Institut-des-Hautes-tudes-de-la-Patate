@@ -42,6 +42,7 @@ Införd 2026-12-30 efter fysisk användning av Androidappen; förtydligad samma 
 - Normalt en till tre korta meningar. En enkel namnfråga behöver inte en föreläsning. En kemi- eller metodfråga får gärna utvecklas när det behövs. Undvik att bara återupprepa facit med synonymer.
 - Skriv sammanhängande svenska utan stela inledningar som ”Detta är ett exempel på” eller ”Den önskade konsistensen bygger på”. Ingen nedlåtande ton, tom uppmuntran eller tilltal som påstår vad eleven tänkte.
 - Originaltermer: ge begriplig svensk översättning direkt efter svar när frågan handlar om ordet (eller namnet bidrar till förståelsen). Skilj ordagrann betydelse från etablerad kulinarisk betydelse. Om ett namn saknar säker ordagrann motsvarighet, förklara vad det betecknar; hitta inte på en etymologi. Originaltermer och originalskrift bevaras, inte översätts bort.
+- Originaltermer i biblioteket: visa språkets svenska namn, inte dess tekniska språkkod. Behåll språk- och skripttaggen i data och HTML för korrekt tillgänglighet. Vid nytt språk ska visningsnamnet läggas till och täckningstestet godkännas innan nästa bygge.
 - Fackmässig precision går före fyndighet. Källor ska stödja påståendena; ny eller osäker etymologi och nya faktapåståenden kräver källkontroll. Säkerhetskritiska råd kräver separat grind. Inga bilder används som bevis för okänd arts ätlighet.
 
 ## Granskning och versionsdisciplin

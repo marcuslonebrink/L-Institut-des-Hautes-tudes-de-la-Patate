@@ -3,8 +3,8 @@ import type { KnowledgeLibrary, LibraryEntry, LibraryImage, LibraryTerm } from "
 import { bundledAssetUrl } from "./pilot.ts";
 import { PictureCredit } from "./image-credit.tsx";
 import type { ReadingNavigation } from "./navigation.ts";
+import { languageLabel } from "./language-label.ts";
 
-const languageNames: Record<string,string> = {fr:"Franska",en:"Engelska",ja:"Japanska","ja-Latn":"Japanska (latinsk skrift)"};
 function Term({term}: {term:LibraryTerm}) {
   return <span lang={term.language}>{term.text}</span>;
 }
@@ -85,7 +85,7 @@ export function LibraryView({library, onHome, navigationRef}: {library:Knowledge
           <h2>Terminologi</h2>
           {entry.aliases.length > 0 && <p><strong>Även kallat:</strong> {entry.aliases.join(", ")}</p>}
           {entry.terms.length > 0 && <dl className="term-list">
-            {entry.terms.map((term,i)=><div key={term.language+"-"+i}><dt>{languageNames[term.language] ?? term.language}</dt>
+            {entry.terms.map((term,i)=><div key={term.language+"-"+i}><dt>{languageLabel(term.language)}</dt>
               <dd><Term term={term}/></dd></div>)}
           </dl>}
         </section>}
