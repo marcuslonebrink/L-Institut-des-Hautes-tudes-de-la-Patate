@@ -1,0 +1,1551 @@
+{
+  "stage": "5K.8",
+  "baseVersion": "0.9.7",
+  "candidateVersion": "0.9.8",
+  "date": "2026-12-31",
+  "reviewScope": [
+    "topic.baking"
+  ],
+  "reviewConceptIds": [
+    "concept.jast",
+    "concept.bakpulver",
+    "concept.fonstertest",
+    "concept.laminering",
+    "concept.creme-anglaise",
+    "concept.choux",
+    "concept.meringue",
+    "concept.blind-bake",
+    "concept.tangzhong",
+    "concept.pastry-cream",
+    "concept.pate-brisee",
+    "concept.pate-sablee",
+    "concept.creme-brulee",
+    "concept.ganache",
+    "concept.creme-diplomate",
+    "concept.frangipane",
+    "concept.clafoutis",
+    "concept.tarte-tatin",
+    "concept.madeleine",
+    "concept.gougeres",
+    "concept.pavlova",
+    "concept.challah",
+    "concept.focaccia",
+    "concept.paris-brest"
+  ],
+  "questionCount": 110,
+  "revised": 51,
+  "retained": 59,
+  "questions": [
+    {
+      "questionId": "question.jast-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Kort, tydligt facit och begriplig koppling mellan jäst och gasbubblor. Dokumenterad jäst deg efter jäsning; bilden illustrerar volymökningen, inte gasens kemiska identitet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.jast-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förenklar mekanismen och gör alternativen till jämförbara strukturer. Visar gasbubblor i dokumenterad jäst deg. Glutennätverket självt är inte synligt på molekylnivå.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.jast-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Rättar abstrakt facit som endast säger att två funktioner är olika; ny konkret felsökningsfråga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.jast-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra kontrast mellan biologisk jäsning och kemisk hävning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bakpulver-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Entydigt om bakpulvrets syrakomponent; förklarar vad rent bikarbonat behöver.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bakpulver-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Kort mekanismfråga och klar förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.bakpulver-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätter abstrakt mängdförhållande med faktisk receptsituation.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.bakpulver-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Behåller användbar dubbelverkande mekanism och två tydliga stadier.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.fonstertest-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Bilden visar faktiskt utsträckt hinna; bra vardaglig fråga.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.fonstertest-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tydligt varför hinnan indikerar utvecklat gluten. Visar det sammanhängande tunna skiktet, inte molekyler.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fonstertest-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Praktisk felsökning, varsamt formulerat utan garanti att all deg ska klara testet.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.fonstertest-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter ja/nej-form till tydlig gräns mellan struktur och jäsgrad.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.laminering-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 3,
+      "revision": 3,
+      "reason": "Foto visar genomskärning; begriplig teknikförklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.laminering-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Bra skillnad mellan ångans och jästens roller. Illustrerar resultatet av skiktning, inte ånga i realtid.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.laminering-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Förbättrar köksnära åtgärd i stället för enbart ett konstaterande om förlorade lager. Dokumenterad vikning synlig; bilden visar inte ett felaktigt eller smält smör.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.laminering-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätter upprepad definition med viktig kontrast och översättning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.creme-anglaise-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Direkt svensk översättning och kulinarisk betydelse.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.creme-anglaise-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra koagulationsfråga; förklarar vad värmen gör med proteinerna.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.creme-anglaise-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Konkreta klumpar och orsak, tydlig till skillnad från emulsion.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.creme-anglaise-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter trivialt val bland salta såser till kökspraktiskt konsistensprov. Visar hällbar dessertsås; frågan gäller hur konsistensen bedöms i kastrullen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.choux-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig ångexpansion utan jäst eller bakpulver.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.choux-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätter svårt begripliga mjöl-vätskemassa med konkret ordning. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens. Foto av arbete med branddeg, med den specifika tillagningsordningen förklarad i text i stället för påstådd synlig.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.choux-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Förklarar den franska beteckningen och choux utan att påstå obelagd etymologi.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.choux-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Väl avgränsad mekanism; skiljer expansion och stelnande.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.meringue-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Mer naturlig fråga och parallella råvarupar.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.meringue-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter ojämbördigt namnalternativ mot tre olika metoder i en praktisk fråga. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.meringue-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Relevant metodkontrast mellan olika maränger.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.meringue-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tar bort abstrakt gränsyta och förbättrar svarens realism.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.blind-bake-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Naturlig definition och skillnad på hel och delvis gräddning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.blind-bake-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Grammatisk reparation och konkreta exempel på fyllningar. Visar ett tomt förgräddat skal; källan beskriver det som delvis gräddat, inte helt färdigt.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.blind-bake-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Välgrundad praktisk mekanism; foto bör visa vikterna på plats. Visar själva keramikkulorna; fotot visar inte deras placering i skalet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.blind-bake-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Konkret varför skalet får försprång, inte en utfästelse om helt vattentätt skal.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tangzhong-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Tydlig beredning; förklarar termen med vedertagen svensk betydelse snarare än osäker ordagrann översättning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tangzhong-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Korrekt gelatinisering och vattenbindning. Kompletterad med riktad stärkelsekälla.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tangzhong-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Bra användningsfråga; inga anspråk på universell effekt. Konkreta brödtypen illustreras utan att tillskriva det avbildade receptet en obelagd metod.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.tangzhong-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätter ja/nej med praktiskt receptmoment om proportioner som kan göra verklig nytta. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.choux-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra identifiering; utsidan visar inte exakt ihålighet, facit beskriver typiskt resultat.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.meringue-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Gör bildfrågan till en faktisk synlig observation istället för molekylslutsats.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.blind-bake-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Ersätter dubbel fråga om vikternas funktion med placering. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pastry-cream-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tydlig skillnad mot anglaise; översättning av båda krämerna kompletteras. Dokumenterad konditorikräm synlig i ett fastare stadium; jämför med hällbar anglaise i texten.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pastry-cream-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Tydlig förklaring av gelatinisering; rättar grammatik ett fast gel genom ny jämförbar formulering.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pastry-cream-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter oseriösa salta distraktorer till närliggande konditorifyllningar; avgränsar klassiskt vaniljrecept. Översätter éclair med kontrollerad ordbok.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pastry-cream-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra direktöversättning och tillämpning; behåll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pate-brisee-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra tillämpning med närliggande alternativa degar.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pate-brisee-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Översätter sucrée och klargör receptvariation.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pate-brisee-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Köksnära och direkt samband med glutenutveckling.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pate-brisee-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter abstrakt neutral deg med inkavlade smörlager mot tydlig översättning. Varianttyp ändrad till terminology; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pate-sablee-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra ordled, direkt svensk förklaring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pate-sablee-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Avgränsar det söta skalet jämfört med andra typer av deg. Källan identifierar den söta mördegen i det avbildade bakverket, inte en gissning baserad enbart på utseendet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pate-sablee-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 2,
+      "revision": 2,
+      "reason": "Bra skillnad mellan två degtyper; undviker universella proportioner.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pate-sablee-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 2,
+      "revision": 3,
+      "reason": "Byter metafraga om receptvariation till klassisk praktisk metod med översättning. Varianttyp ändrad till application; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.creme-brulee-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Precis ordagrann översättning och bra förklaring av sockertäcket.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.creme-brulee-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Foto visar sked med kräm; tydlig eftersträvad textur utan att låtsas uppleva konsistens visuellt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.creme-brulee-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Klart om vattenbad och jämn upphettning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.creme-brulee-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra konkret slutmoment.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.creme-brulee-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Tydlig bildidentifiering och rimliga alternativa desserter.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ganache-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Naturlig grundfråga.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ganache-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Korrekt förhållande mellan choklad och grädde, med reservation för chokladsort.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.ganache-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Precis tillämpning; ingen universell temperatur. Visar det hällbara stadium som frågan avser.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ganache-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra förklaring av varför vispad ganache blir luftig.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.creme-diplomate-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Behåller enkel grundfråga och anger svensk diplomatkräm.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.creme-diplomate-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Bra gelatinkoppling; kompletterar receptvariation och tydlig råvara.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.creme-diplomate-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ersätter salta och degrelaterade distraktorer med nära fyllningar; förklarar jämförelse.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.creme-diplomate-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Bra praktisk försiktig vändning och luftförlust. Varianttyp ändrad till mechanism; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.frangipane-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Rättar botaniskt tvetydig nötfråga och robotiskt fyllningens kropp.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.frangipane-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Viktig exakt fransk definition; översätter båda krämerna i facit.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.frangipane-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Bra användningsfråga; lägger till svensk översättning och kulturanknytning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.frangipane-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Viktig skillnad i fransk och engelskspråkig användning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.clafoutis-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Tydligt vilken tradition som avses; moderna variationer tillåts.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.clafoutis-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra jämförelse med paj och foto av den bakade smeten.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.clafoutis-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Tydlig geografisk förankring.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.clafoutis-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Praktisk tillämpning; nytt avsnitt om traditionella körsbärskärnor ger annan kunskap än smet och pajskal. Varianttyp ändrad till culture; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.ganache-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ersätter dubbel glasyruppgift med själva emulgeringen och fotografiets begränsning. Varianttyp ändrad till mechanism; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.frangipane-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ersätter omvänd repetition av fyllningsfrågan med ny konkret tradition i just det avbildade bakverket. Varianttyp ändrad till culture; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.clafoutis-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bilden visar körsbär i smet och identifieringen är tydlig.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tarte-tatin-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Tydlig klassisk frukt, regionala varianter nämns.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tarte-tatin-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra omvänd bakordning; komplettera med foto före gräddning i annan fråga.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tarte-tatin-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Korrekt karamellisering av socker och karamellsås, inte påstående om smörets karamellisering.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tarte-tatin-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ersätter upprepad serveringsfråga med praktisk beredningsordning. Dokumenterat tillagningsstadium före gräddning med degen synlig ovanpå.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.madeleine-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Foto och fråga ger tydligt snäckskalsmönster.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.madeleine-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra avgränsning Commercy och Lorraine.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.madeleine-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Motsvarar praktiskt val av form; foto av själva plåten är mer informativt än ännu ett färdigt bakverk. Den riktiga kakplåten och sambandet mellan form och mönster syns före gräddning.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.madeleine-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Rättar fråga om konsistens där svaren blandades med olika bakverkstyper.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gougeres-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Korrigerar otydligt pâte à choux betyder petit-chouxdeg; använd etablerat svenskt namn.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gougeres-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Väl avgränsad extra ingrediens och exempel på ost.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gougeres-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Överlappar choux 01 men prövar mekanismen i ett annat sammanhang; tydlig motivering.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gougeres-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Region och serveringsform väl avgränsade.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pavlova-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra sensorisk kontrast, inte en visuell gissning.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pavlova-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Korrekt grund och toppings.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pavlova-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Naturlig fråga om topping och kontrast i smak.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.pavlova-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Tydligt att ursprunget är omdiskuterat; båda traditionerna.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.tarte-tatin-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra direkt bildidentifiering; bevarar skillnaden mot vanlig äppelpaj.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.madeleine-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Korrekt foto och identifiering.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.gougeres-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Bra överföring av kunskap om samma deg mellan två bakverk; översätter éclair om källbelagt. Lägger till belagd svensk betydelse, inte påstådd namnhistoria.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.pavlova-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Väl fungerande bildfråga.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.challah-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra kulturell kontext, shabbat förklaras.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.challah-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Tydlig teknik; kan illustreras av faktisk flätning. Dokumenterad flätning före gräddning, inte bara den färdiga skorpan.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.challah-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Förklarar äggpensling utan att en bild påstås bevisa den.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.challah-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Regional variation och mjukt jästbröd korrekt.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.focaccia-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Bra definierande egenskap med explicit regional variant.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.focaccia-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Tydlig översättning genovese och region.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.focaccia-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Rättar fokuset till den faktiska bilden av deg före gräddning. Tidigare alttext kallade motivet färdigt bröd; källan belägger groparna, inte gräddningsstadiet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.focaccia-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Korrekt olivolja men upprepning av definition; ersätter med syfte med groparna. Varianttyp ändrad till mechanism; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.paris-brest-01",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Byter inkonsekvent choudeg till svensk branddeg.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.paris-brest-02",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "rationale",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Översätt och förklara praliné som nöt- och karamellpasta, skilj från fylld chokladpralin.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.paris-brest-03",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId",
+        "prompt"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Kulturfrågan och cykelhjulsformen blir tydligare med ringfoto. Dokumenterad ringform, till skillnad från tidigare avlånga varianten.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.paris-brest-04",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Tydlig praktisk servering; använd ringfoto eller färdigt snitt utan anspråk på visad spritsning. Visar den delade och fyllda ringen; själva spritsningen är inte fotograferad.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.challah-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "retained",
+      "fields": [],
+      "previousRevision": 1,
+      "revision": 1,
+      "reason": "Korrekt bild och identifiering, behåll.",
+      "migration": "unchanged"
+    },
+    {
+      "questionId": "question.focaccia-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "assetId"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Tidigare foto visar obakad deg; behåller identifiering men tilldelar foto av färdig focaccia. Ersätter det tidigare tvetydiga, ljusa motivet med dokumenterat färdigbakat bröd.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.paris-brest-05",
+      "reviewedOn": "2026-12-31",
+      "decision": "revised",
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "previousRevision": 1,
+      "revision": 2,
+      "reason": "Ersätter upprepad pralinéfråga med konkret kontrast mellan avlång och klassisk ringform. Varianttyp ändrad till identification; tidigare svar är inte likvärdig evidens.",
+      "migration": "conservative-review-required"
+    }
+  ],
+  "entityChanges": [
+    {
+      "id": "concept.jast",
+      "fields": [
+        "assetIds",
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.bakpulver",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.laminering",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 2,
+      "revision": 3
+    },
+    {
+      "id": "concept.creme-anglaise",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.choux",
+      "fields": [
+        "assetIds",
+        "explanation"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.meringue",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.blind-bake",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.tangzhong",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.pastry-cream",
+      "fields": [
+        "assetIds",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.pate-brisee",
+      "fields": [
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.pate-sablee",
+      "fields": [
+        "assetIds",
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.creme-diplomate",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.frangipane",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.tarte-tatin",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.madeleine",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.gougeres",
+      "fields": [
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.challah",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.focaccia",
+      "fields": [
+        "assetIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "concept.paris-brest",
+      "fields": [
+        "assetIds",
+        "explanation",
+        "sourceIds"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    },
+    {
+      "id": "asset.focaccia-photo",
+      "fields": [
+        "neutralAltText",
+        "postAnswerDescription"
+      ],
+      "previousRevision": 1,
+      "revision": 2
+    }
+  ],
+  "newAssets": [
+    "asset.jast-risen",
+    "asset.jast-bubbles",
+    "asset.laminering-folding",
+    "asset.creme-anglaise-pouring",
+    "asset.choux-mixing",
+    "asset.blind-bake-shell",
+    "asset.tangzhong-milk-bread",
+    "asset.pastry-cream-photo",
+    "asset.pate-sablee-photo",
+    "asset.tarte-tatin-before-baking",
+    "asset.madeleine-pan",
+    "asset.challah-braiding",
+    "asset.focaccia-baked",
+    "asset.paris-brest-ring"
+  ],
+  "newSources": [
+    "source.yeast-cold-fermentation-ka",
+    "source.anglaise-cordon-bleu",
+    "source.sablee-cordon-bleu",
+    "source.sablage-versailles",
+    "source.brisee-collins",
+    "source.feuillete-larousse",
+    "source.eclair-collins",
+    "source.galette-des-rois-france",
+    "source.galette-des-rois-france-fr",
+    "source.gelatin-fcc",
+    "source.praline-valrhona",
+    "source.mousseline-valrhona",
+    "source.tangzhong-ka-science",
+    "source.bicarbonate-michigan",
+    "source.feve-larousse",
+    "source.meringue-peaks-nigella"
+  ],
+  "limitations": "Redaktionell modellgranskning. Individuell granskning av 110 frågor i detta pass; 1 022/1 022 är nu individuellt slutgranskade i 5K. Alla frågor har nu ett individuellt beslut; tvärgående slutgrind 5K.9 återstår. Revisionsbeslut är inte tillstånd för semantisk ekvivalens eller migration i 5L."
+}
