@@ -8,7 +8,8 @@ Införd 2026-12-30 efter fysisk användning av Androidappen; förtydligad samma 
 - Använd konkreta situationer (”Svampen släpper mycket vatten i pannan. Vad gör du?”) hellre än långa hypotetiska instruktioner. Behåll villkor som avgör facit; korthet får inte skapa tvetydighet.
 - Byt onödigt abstrakta uttryck som ”vilken beskrivning är mest träffsäker”, ”vilken egenskap bör särskilt beaktas” och ”enligt den gastronomiska principen” mot vardaglig, idiomatisk svenska. Behåll facktermer när de lär något.
 - Skilj på svår kunskap och svår frågeformulering. Eleven ska kunna förstå exakt vad som efterfrågas utan att redan behärska den botaniska, kemiska eller kulinariska facktermen som testas. Använd vardagliga ord för den konkreta delen eller företeelsen (”den runda, ätliga delen” i stället för en vag ”utbuktning”) och ställ alternativen som tydliga kategorier.
-- Genuint olika frågevarianter ska pröva vad, hur, varför eller igenkänning, inte samma ordfråga fyra gånger.
+- Genuint olika frågevarianter ska pröva vad, hur, varför eller igenkänning, inte samma ordfråga fyra gånger. Granska också tvärs över koncept: exempelvis allmän emulsion kontra majonnäsreparation. Samma faktum kan få återkomma för att överföra kunskap till en annan råvara eller tillagningssituation, men skilj på verkligt nytt kunskapsmål och kosmetisk omskrivning.
+- En förkunskap ska hjälpa eleven att förstå efterföljande koncept. Låt inte en råvara kräva att eleven redan kan en färdig rätt som byggs upp av den. En jämförelse är inte i sig en nödvändig förkunskap.
 
 ## Bilder som hjälper eleven att förstå frågan
 

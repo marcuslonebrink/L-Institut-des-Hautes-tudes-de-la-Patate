@@ -1,0 +1,381 @@
+{
+  "stage": "5K.9",
+  "baseVersion": "0.9.8",
+  "candidateVersion": "0.9.9",
+  "date": "2026-12-31",
+  "questionCount": 1022,
+  "revised": 20,
+  "questions": [
+    {
+      "questionId": "question.mayonnaise-02",
+      "previousRevision": 3,
+      "revision": 4,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "reason": "Skiljer från emulsion-03: reparera en bruten sås, inte ännu en lecitinfråga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.mayonnaise-03",
+      "previousRevision": 3,
+      "revision": 4,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "reason": "Emulsion-02 testar snabb oljetillsats; denna frågar i stället om justering av en fungerande sås.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.choux-03",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "reason": "Choux-05 prövar redan profiteroles; testar i stället ett centralt moment i branddeg.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.green-lentils-03",
+      "previousRevision": 1,
+      "revision": 2,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "reason": "Red-lentils-03 förklarar redan varför delade linser kokar snabbare. Här prövas beredning av hela gröna linser.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.green-lentils-02",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "reason": "Red-lentils-04 och green-lentils-01 prövar redan val av hela linser till sallad. Här prövas hur de kokas.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.risotto-03",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "reason": "Risotto-rice-01 testar redan Carnaroli. Fokus flyttas till risottometoden.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.risotto-rice-05",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "reason": "Risotto-04 testar redan spädning. Här prövas sortkunskap snarare än samma metod.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.eggplant-02",
+      "previousRevision": 3,
+      "revision": 4,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "reason": "Baba-ganoush-02 prövar redan rostning. Bilden visar just det urgröpta fruktköttet, vilket blir frågans fokus.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.paneer-04",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "reason": "Acid-curd-02 och 05 prövar redan vassle. Jämför i stället råvaran i paneer respektive traditionell ricotta.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.acid-curd-03",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "reason": "Paneer-01 har samma ost och metod som kärna. Frågar i stället om kaseinets stabilitet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.fava-bean-02",
+      "previousRevision": 3,
+      "revision": 4,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "reason": "Falafel-02 testar redan taameya. Skilj i stället två rätter av bondbönor.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.batonnet-04",
+      "previousRevision": 1,
+      "revision": 2,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "reason": "Julienne-03 och 05 testar redan jämn tjocklek. Ny snittföljd!",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.confit-03",
+      "previousRevision": 1,
+      "revision": 2,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "reason": "Confit-05 visar vitlök i olja och har samma fråga om mosbar vitlök. Prövar skillnad i köksresultat utan förvaringsråd.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.confit-05",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale"
+      ],
+      "reason": "Det befintliga fotot visar förberedelsen, inte färdig vitlök. Fråga om placering i fett i stället för upprepad mosfråga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.salsa-verde-italian-03",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "reason": "Fråga 02 testar persilja. Ny konkret piemontesisk beredningsdetalj, källan dokumenterar bröd och vinäger.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.gochujang-03",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds"
+      ],
+      "reason": "Bibimbap-03 testar redan koreansk chilipasta till ris. Pröva tolkning av ett recept i stället.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.aquafaba-02",
+      "previousRevision": 3,
+      "revision": 4,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "reason": "Aquafaba-01 testar redan kikärtsspadets identitet. Gör ursprungsordet till en språkfråga.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sabayon-03",
+      "previousRevision": 3,
+      "revision": 4,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "reason": "Extremt kort facit jämfört med distraktorer. Liknande namnformat och tydligare italiensk motsvarighet.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.creme-anglaise-03",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "variantKind"
+      ],
+      "reason": "Proteinkoagulation-03 testar redan diagnosen i äggkräm. Pröva förebyggande metod i den konkreta såsen.",
+      "migration": "conservative-review-required"
+    },
+    {
+      "questionId": "question.sauce-supreme-04",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "options",
+        "prompt",
+        "rationale",
+        "sourceIds",
+        "variantKind"
+      ],
+      "reason": "Béchamel-03 testar motsatt vätskebyte. En dottersåsfråga bör pröva konsistens och förfining.",
+      "migration": "conservative-review-required"
+    }
+  ],
+  "entityChanges": [
+    {
+      "id": "concept.choux",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "sourceIds"
+      ],
+      "reason": "Ny källa för momentet att kyla deg innan ägg."
+    },
+    {
+      "id": "concept.mayonnaise",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "sourceIds"
+      ],
+      "reason": "Ny källa för emulsionens reparation och konsistens."
+    },
+    {
+      "id": "concept.green-lentils",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "sourceIds"
+      ],
+      "reason": "Ny källa för konkret tillagning av torra linser."
+    },
+    {
+      "id": "concept.risotto-rice",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "sourceIds"
+      ],
+      "reason": "Källa för sorternas egenskaper."
+    },
+    {
+      "id": "concept.fava-bean",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "prerequisiteIds",
+        "sourceIds"
+      ],
+      "reason": "Råvaran är en förkunskap till rätten, inte tvärtom. Jämförelse med ful i källor."
+    },
+    {
+      "id": "concept.falafel",
+      "previousRevision": 2,
+      "revision": 3,
+      "fields": [
+        "prerequisiteIds"
+      ],
+      "reason": "Råvarukonceptet bondböna är relevant för egyptisk falafel efter att den omvända länken avlägsnats."
+    },
+    {
+      "id": "concept.chickpeas",
+      "previousRevision": 1,
+      "revision": 2,
+      "fields": [
+        "prerequisiteIds"
+      ],
+      "reason": "Tahini är en följeslagare i hummus, inte förkunskap till kikärtan."
+    },
+    {
+      "id": "concept.edamame",
+      "previousRevision": 1,
+      "revision": 2,
+      "fields": [
+        "prerequisiteIds"
+      ],
+      "reason": "Tofu och tempeh är bearbetade produkter och behöver inte läsas före det unga sojafröet."
+    },
+    {
+      "id": "concept.salsa-verde-italian",
+      "previousRevision": 1,
+      "revision": 2,
+      "fields": [
+        "prerequisiteIds"
+      ],
+      "reason": "Tomatillo är ett jämförelseobjekt, inte en ingrediens i den italienska såsen. Behåll pesto som jämförelse i texten, inte som nödvändig förkunskap."
+    },
+    {
+      "id": "concept.paneer",
+      "previousRevision": 1,
+      "revision": 2,
+      "fields": [
+        "sourceIds"
+      ],
+      "reason": "Kompletterande källa för jämförelsen med traditionell ricotta."
+    },
+    {
+      "id": "concept.sauce-supreme",
+      "previousRevision": 1,
+      "revision": 2,
+      "fields": [
+        "prerequisiteIds",
+        "sourceIds"
+      ],
+      "reason": "Källa och förkunskap för reduktion av färdig sås."
+    }
+  ],
+  "newSources": [
+    "source.mayonnaise-repair",
+    "source.lentils-cooking",
+    "source.choux-eggs",
+    "source.risotto-rice-accademia"
+  ]
+}

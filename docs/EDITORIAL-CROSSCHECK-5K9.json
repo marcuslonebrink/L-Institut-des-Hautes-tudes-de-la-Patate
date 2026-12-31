@@ -1,0 +1,2127 @@
+{
+  "stage": "5K.9",
+  "baseVersion": "0.9.8",
+  "targetVersion": "0.9.9",
+  "baseSha256": "701f52a4817b30dbe2fc041756a2d8660adbcd79564971ca15c6d599f5fe10b8",
+  "method": "TF-IDF på tecken-n-gram (3–5), min_df=2, sublinear_tf; cosinus minst 0,55 prompt eller 0,52 prompt+facit, alternativt normaliserat identiskt facit minst åtta tecken och promptlikhet minst 0,15. Kandidater bedömda i kontext; tre handidentifierade par utanför tröskeln. Inte en uttömmande semantisk eller gastronomisk verifiering av alla 521 731 möjliga par.",
+  "pairs": [
+    {
+      "ids": [
+        "question.julienne-04",
+        "question.brunoise-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.685,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.daikon-01",
+        "question.eggplant-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.528,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.daikon-01",
+        "question.asparagus-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.516,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.eggplant-05",
+        "question.asparagus-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.513,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.daikon-01",
+        "question.celeriac-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.498,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.celeriac-05",
+        "question.eggplant-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.496,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.daikon-01",
+        "question.red-lentils-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.492,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.red-lentils-05",
+        "question.eggplant-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.49,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.celeriac-05",
+        "question.asparagus-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.485,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.red-lentils-05",
+        "question.asparagus-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.479,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.celeriac-05",
+        "question.red-lentils-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.462,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.daikon-01",
+        "question.sunchoke-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.455,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.eggplant-05",
+        "question.sunchoke-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.453,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.sunchoke-05",
+        "question.asparagus-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.443,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.celeriac-05",
+        "question.sunchoke-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.428,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.red-lentils-05",
+        "question.sunchoke-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 1.0,
+      "qaScore": 0.423,
+      "decision": "distinct-images",
+      "reason": "Samma naturliga identifikationsprompt, men olika dokumenterade motiv och facit."
+    },
+    {
+      "ids": [
+        "question.parsnip-05",
+        "question.rutabaga-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.869,
+      "qaScore": 0.498,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.pate-brisee-02",
+        "question.pate-sablee-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.843,
+      "qaScore": 0.455,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.cumin-05",
+        "question.clove-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.81,
+      "qaScore": 0.47,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.chestnut-04",
+        "question.emincer-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.795,
+      "qaScore": 0.437,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.pak-choi-05",
+        "question.zucchini-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.739,
+      "qaScore": 0.46,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.tempeh-02",
+        "question.tahdig-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.739,
+      "qaScore": 0.619,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.sauce-supreme-01",
+        "question.sauce-supreme-02"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.478,
+      "qaScore": 0.736,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.emulsion-03",
+        "question.mayonnaise-02"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.421,
+      "qaScore": 0.735,
+      "decision": "differentiated",
+      "reason": "Lecitinets verkan respektive reparation."
+    },
+    {
+      "ids": [
+        "question.red-lentils-03",
+        "question.green-lentils-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.73,
+      "qaScore": 0.594,
+      "decision": "differentiated",
+      "reason": "Koktid för delade linser respektive behov av blötläggning."
+    },
+    {
+      "ids": [
+        "question.kronartskocka-04",
+        "question.sunchoke-02"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.728,
+      "qaScore": 0.572,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.clove-04",
+        "question.emincer-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.726,
+      "qaScore": 0.392,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.eggplant-02",
+        "question.baba-ganoush-02"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.724,
+      "qaScore": 0.603,
+      "decision": "differentiated",
+      "reason": "Val av fruktkött respektive roast/grillmetod."
+    },
+    {
+      "ids": [
+        "question.ratatouille-03",
+        "question.ratatouille-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.085,
+      "qaScore": 0.711,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.gnocchi-01",
+        "question.gnocchi-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.71,
+      "qaScore": 0.457,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.sauce-supreme-01",
+        "question.sauce-supreme-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.443,
+      "qaScore": 0.707,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.fava-bean-05",
+        "question.black-beans-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.704,
+      "qaScore": 0.475,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.fankal-01",
+        "question.zucchini-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.704,
+      "qaScore": 0.317,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.okra-03",
+        "question.eggplant-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.703,
+      "qaScore": 0.594,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.choux-03",
+        "question.choux-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.618,
+      "qaScore": 0.703,
+      "decision": "differentiated",
+      "reason": "Nedkylning före ägg respektive igenkänning av profiteroles."
+    },
+    {
+      "ids": [
+        "question.clove-04",
+        "question.chestnut-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.701,
+      "qaScore": 0.429,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.deglasering-04",
+        "question.pak-choi-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.691,
+      "qaScore": 0.444,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.falafel-02",
+        "question.fava-bean-02"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.326,
+      "qaScore": 0.69,
+      "decision": "differentiated",
+      "reason": "Taameyas råvara respektive skillnad mot ful medames."
+    },
+    {
+      "ids": [
+        "question.radicchio-05",
+        "question.pak-choi-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.685,
+      "qaScore": 0.439,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.creme-anglaise-01",
+        "question.pastry-cream-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.683,
+      "qaScore": 0.337,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.pate-sablee-01",
+        "question.pate-sablee-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.68,
+      "qaScore": 0.505,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.buckwheat-01",
+        "question.quinoa-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.678,
+      "qaScore": 0.653,
+      "decision": "intentional-transfer",
+      "reason": "Två olika pseudospannmål; medveten överföring av botanisk kategori, inte två varianter inom samma koncept."
+    },
+    {
+      "ids": [
+        "question.creme-diplomate-01",
+        "question.creme-diplomate-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.418,
+      "qaScore": 0.672,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.chickpeas-01",
+        "question.mung-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.491,
+      "qaScore": 0.669,
+      "decision": "intentional-transfer",
+      "reason": "Två olika baljväxter; gemensam grundkategori, annan råvara."
+    },
+    {
+      "ids": [
+        "question.shiitake-05",
+        "question.oyster-mushroom-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.665,
+      "qaScore": 0.459,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.daikon-01",
+        "question.rosti-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.661,
+      "qaScore": 0.368,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.eggplant-05",
+        "question.rosti-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.661,
+      "qaScore": 0.366,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.asparagus-05",
+        "question.rosti-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.661,
+      "qaScore": 0.358,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.red-lentils-05",
+        "question.rosti-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.661,
+      "qaScore": 0.355,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.celeriac-05",
+        "question.rosti-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.661,
+      "qaScore": 0.346,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.sunchoke-05",
+        "question.rosti-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.661,
+      "qaScore": 0.316,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.cacio-e-pepe-02",
+        "question.cacio-e-pepe-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.396,
+      "qaScore": 0.655,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.pommes-anna-01",
+        "question.pommes-anna-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.652,
+      "qaScore": 0.437,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.roux-01",
+        "question.veloute-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.651,
+      "qaScore": 0.49,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.dosa-01",
+        "question.dosa-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.639,
+      "qaScore": 0.648,
+      "decision": "intentional-transfer",
+      "reason": "Fyllning i masala dosa respektive vad som skiljer två namngivna varianter."
+    },
+    {
+      "ids": [
+        "question.leek-05",
+        "question.rosti-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.647,
+      "qaScore": 0.347,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.coriander-seed-01",
+        "question.coriander-seed-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.644,
+      "qaScore": 0.471,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.parsnip-01",
+        "question.parsnip-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.471,
+      "qaScore": 0.641,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.orecchiette-02",
+        "question.orecchiette-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.636,
+      "qaScore": 0.564,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.oyster-mushroom-04",
+        "question.oyster-mushroom-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.498,
+      "qaScore": 0.632,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.bakpulver-01",
+        "question.bakpulver-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.419,
+      "qaScore": 0.63,
+      "decision": "intentional-transfer",
+      "reason": "Identifiera syrakomponenten respektive tillämpa vid receptbyte."
+    },
+    {
+      "ids": [
+        "question.socca-02",
+        "question.ratatouille-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.614,
+      "qaScore": 0.626,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.okonomiyaki-02",
+        "question.okonomiyaki-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.624,
+      "qaScore": 0.397,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.red-lentils-04",
+        "question.green-lentils-02"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.611,
+      "qaScore": 0.58,
+      "decision": "differentiated",
+      "reason": "Val av hela linser respektive bedömning av färdigkokta linser."
+    },
+    {
+      "ids": [
+        "question.couscous-04",
+        "question.couscous-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.493,
+      "qaScore": 0.611,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.tabbouleh-01",
+        "question.tabbouleh-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.609,
+      "qaScore": 0.525,
+      "decision": "intentional-transfer",
+      "reason": "Känn igen huvudingrediensen respektive korrigera proportionen i köket."
+    },
+    {
+      "ids": [
+        "question.orecchiette-01",
+        "question.arepa-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.607,
+      "qaScore": 0.358,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.sauce-supreme-02",
+        "question.sauce-supreme-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.606,
+      "qaScore": 0.543,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.clafoutis-01",
+        "question.clafoutis-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.575,
+      "qaScore": 0.605,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.ciseler-01",
+        "question.shallot-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.507,
+      "qaScore": 0.605,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.ciseler-05",
+        "question.emincer-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.603,
+      "qaScore": 0.505,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.celeriac-03",
+        "question.capers-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.602,
+      "qaScore": 0.507,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.spanakopita-01",
+        "question.spanakopita-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.225,
+      "qaScore": 0.602,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.pate-sablee-01",
+        "question.pate-sablee-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.594,
+      "qaScore": 0.6,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.saffron-05",
+        "question.cumin-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.597,
+      "qaScore": 0.363,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.tabbouleh-02",
+        "question.madeleine-02"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.595,
+      "qaScore": 0.444,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.edamame-01",
+        "question.edamame-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.569,
+      "qaScore": 0.593,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.beurre-noisette-05",
+        "question.clarified-butter-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.158,
+      "qaScore": 0.593,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.gelatinisering-01",
+        "question.pastry-cream-02"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.281,
+      "qaScore": 0.592,
+      "decision": "intentional-transfer",
+      "reason": "Allmän stärkelsegelatinisering respektive tillämpning i ägg- och stärkelsekräm."
+    },
+    {
+      "ids": [
+        "question.daikon-01",
+        "question.leek-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.592,
+      "qaScore": 0.312,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.eggplant-05",
+        "question.leek-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.592,
+      "qaScore": 0.311,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.asparagus-05",
+        "question.leek-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.592,
+      "qaScore": 0.304,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.celeriac-05",
+        "question.leek-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.592,
+      "qaScore": 0.293,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.red-lentils-05",
+        "question.leek-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.592,
+      "qaScore": 0.29,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.sunchoke-05",
+        "question.leek-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.592,
+      "qaScore": 0.268,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.cardamom-02",
+        "question.black-cardamom-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.591,
+      "qaScore": 0.509,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.paneer-04",
+        "question.acid-curd-02"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.531,
+      "qaScore": 0.59,
+      "decision": "differentiated",
+      "reason": "Jämförelse mjölk/vassle respektive benämning av vassle."
+    },
+    {
+      "ids": [
+        "question.celeriac-03",
+        "question.cardamom-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.588,
+      "qaScore": 0.451,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.rutabaga-01",
+        "question.rutabaga-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.464,
+      "qaScore": 0.587,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.miso-04",
+        "question.tempeh-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.579,
+      "qaScore": 0.586,
+      "decision": "intentional-transfer",
+      "reason": "Två olika fermenterade sojaprodukter jämförs med tofu."
+    },
+    {
+      "ids": [
+        "question.sauce-gribiche-01",
+        "question.toum-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.585,
+      "qaScore": 0.41,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.aquafaba-01",
+        "question.aquafaba-02"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.472,
+      "qaScore": 0.584,
+      "decision": "differentiated",
+      "reason": "Spadets identitet respektive ordets betydelse."
+    },
+    {
+      "ids": [
+        "question.japchae-01",
+        "question.japchae-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.378,
+      "qaScore": 0.582,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.sauce-gribiche-03",
+        "question.sauce-gribiche-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.522,
+      "qaScore": 0.582,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.breading-02",
+        "question.breading-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.582,
+      "qaScore": 0.536,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.proteinkoagulation-03",
+        "question.creme-anglaise-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.168,
+      "qaScore": 0.581,
+      "decision": "differentiated",
+      "reason": "Diagnos av överkoagulation respektive förebyggande värmestyrning."
+    },
+    {
+      "ids": [
+        "question.bibimbap-01",
+        "question.japchae-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.58,
+      "qaScore": 0.373,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.caponata-01",
+        "question.caponata-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.288,
+      "qaScore": 0.58,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.leek-03",
+        "question.emincer-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.579,
+      "qaScore": 0.308,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.pasta-alla-norma-04",
+        "question.pasta-alla-norma-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.388,
+      "qaScore": 0.579,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.pate-brisee-02",
+        "question.pate-brisee-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.578,
+      "qaScore": 0.526,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.endive-05",
+        "question.rosti-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.574,
+      "qaScore": 0.272,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.pektin-03",
+        "question.pektin-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.573,
+      "qaScore": 0.477,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.celeriac-02",
+        "question.celeriac-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.257,
+      "qaScore": 0.573,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.cardamom-04",
+        "question.capers-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.573,
+      "qaScore": 0.462,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.aquafaba-01",
+        "question.aquafaba-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.573,
+      "qaScore": 0.37,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.blind-bake-03",
+        "question.blind-bake-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.572,
+      "qaScore": 0.404,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.pak-choi-01",
+        "question.pak-choi-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.142,
+      "qaScore": 0.571,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.challah-01",
+        "question.challah-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.571,
+      "qaScore": 0.471,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.tofu-05",
+        "question.tempeh-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.569,
+      "qaScore": 0.47,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.confit-04",
+        "question.deep-frying-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.568,
+      "qaScore": 0.417,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.clafoutis-01",
+        "question.clafoutis-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.268,
+      "qaScore": 0.568,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.turmeric-02",
+        "question.turmeric-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.52,
+      "qaScore": 0.568,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.sauce-supreme-03",
+        "question.sauce-supreme-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.566,
+      "qaScore": 0.442,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.okonomiyaki-03",
+        "question.okonomiyaki-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.566,
+      "qaScore": 0.408,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.confit-03",
+        "question.confit-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.499,
+      "qaScore": 0.563,
+      "decision": "differentiated",
+      "reason": "Användning av färdig mjuk vitlök respektive nedsänkning före tillagning."
+    },
+    {
+      "ids": [
+        "question.gazpacho-01",
+        "question.gazpacho-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.177,
+      "qaScore": 0.563,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.shallot-03",
+        "question.shallot-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.274,
+      "qaScore": 0.563,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.rutabaga-05",
+        "question.rosti-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.562,
+      "qaScore": 0.35,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.frangipane-03",
+        "question.frangipane-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.401,
+      "qaScore": 0.562,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.salsa-verde-italian-01",
+        "question.salsa-verde-italian-02"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.561,
+      "qaScore": 0.464,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.chestnut-04",
+        "question.leek-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.56,
+      "qaScore": 0.338,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.ful-medames-01",
+        "question.ful-medames-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.293,
+      "qaScore": 0.56,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.onigiri-01",
+        "question.onigiri-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.256,
+      "qaScore": 0.56,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.saffron-04",
+        "question.black-cardamom-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.559,
+      "qaScore": 0.388,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.pearl-barley-01",
+        "question.pearl-barley-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.559,
+      "qaScore": 0.388,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.pate-brisee-04",
+        "question.creme-brulee-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.559,
+      "qaScore": 0.498,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.deglasering-04",
+        "question.emincer-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.556,
+      "qaScore": 0.292,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.kronartskocka-04",
+        "question.sunchoke-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.004,
+      "qaScore": 0.554,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.radicchio-02",
+        "question.radicchio-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.452,
+      "qaScore": 0.554,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.fonstertest-03",
+        "question.gluten-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.552,
+      "qaScore": 0.411,
+      "decision": "intentional-transfer",
+      "reason": "Fönsterprovets diagnos respektive vad provet mäter."
+    },
+    {
+      "ids": [
+        "question.bouquet-garni-01",
+        "question.bouquet-garni-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.552,
+      "qaScore": 0.343,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.retrogradering-01",
+        "question.retrogradering-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.552,
+      "qaScore": 0.386,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.julienne-03",
+        "question.batonnet-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.32,
+      "qaScore": 0.551,
+      "decision": "differentiated",
+      "reason": "Jämn tillagning respektive skära tärningar av jämna stavar."
+    },
+    {
+      "ids": [
+        "question.sunchoke-01",
+        "question.sunchoke-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.395,
+      "qaScore": 0.55,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.bechamel-01",
+        "question.veloute-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.433,
+      "qaScore": 0.549,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.parsnip-02",
+        "question.parsnip-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.357,
+      "qaScore": 0.549,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.muhammara-01",
+        "question.muhammara-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.013,
+      "qaScore": 0.545,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.deglasering-01",
+        "question.deglasering-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.192,
+      "qaScore": 0.541,
+      "decision": "intentional-transfer",
+      "reason": "Svensk teknikdefinition respektive engelsk receptterm, avsiktlig språklig förstärkning."
+    },
+    {
+      "ids": [
+        "question.pastry-cream-01",
+        "question.pastry-cream-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.48,
+      "qaScore": 0.541,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.bibimbap-01",
+        "question.bibimbap-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.005,
+      "qaScore": 0.54,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.bechamel-03",
+        "question.sauce-supreme-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.4,
+      "qaScore": 0.538,
+      "decision": "differentiated",
+      "reason": "Fond eller mjölk respektive reducera färdig sauce suprême."
+    },
+    {
+      "ids": [
+        "question.beurre-noisette-04",
+        "question.clarified-butter-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.275,
+      "qaScore": 0.536,
+      "decision": "intentional-transfer",
+      "reason": "Vad klarning avlägsnar respektive dess konsekvens för bryning."
+    },
+    {
+      "ids": [
+        "question.sauce-gribiche-02",
+        "question.sauce-gribiche-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.04,
+      "qaScore": 0.534,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.clove-02",
+        "question.clove-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.103,
+      "qaScore": 0.533,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.deep-frying-04",
+        "question.deep-frying-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.421,
+      "qaScore": 0.533,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.chimichurri-01",
+        "question.chimichurri-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.01,
+      "qaScore": 0.532,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.madeleine-01",
+        "question.madeleine-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.266,
+      "qaScore": 0.531,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.cardamom-02",
+        "question.cardamom-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.221,
+      "qaScore": 0.53,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.savoy-cabbage-01",
+        "question.savoy-cabbage-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.034,
+      "qaScore": 0.527,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.cumin-02",
+        "question.cumin-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.293,
+      "qaScore": 0.524,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.mapo-tofu-04",
+        "question.mapo-tofu-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.435,
+      "qaScore": 0.524,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.gado-gado-01",
+        "question.gado-gado-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.411,
+      "qaScore": 0.524,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.gazpacho-02",
+        "question.gazpacho-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.172,
+      "qaScore": 0.524,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.risotto-03",
+        "question.risotto-rice-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.345,
+      "qaScore": 0.52,
+      "decision": "differentiated",
+      "reason": "Gradvis buljongtillsats respektive välja Carnaroli."
+    },
+    {
+      "ids": [
+        "question.fattoush-04",
+        "question.fattoush-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.389,
+      "qaScore": 0.511,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.gochujang-03",
+        "question.bibimbap-03"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.377,
+      "qaScore": 0.506,
+      "decision": "differentiated",
+      "reason": "Ersätta gochujang med chili respektive vanlig sås till bibimbap."
+    },
+    {
+      "ids": [
+        "question.star-anise-04",
+        "question.star-anise-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.154,
+      "qaScore": 0.502,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.eggplant-05",
+        "question.baba-ganoush-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.279,
+      "qaScore": 0.5,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.cumin-01",
+        "question.cumin-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.227,
+      "qaScore": 0.481,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.beurre-noisette-03",
+        "question.beurre-noisette-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.29,
+      "qaScore": 0.469,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.fava-bean-01",
+        "question.fava-bean-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.361,
+      "qaScore": 0.469,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.shallot-01",
+        "question.shallot-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.222,
+      "qaScore": 0.464,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.tomatillo-02",
+        "question.tomatillo-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.393,
+      "qaScore": 0.463,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.celeriac-03",
+        "question.celeriac-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.219,
+      "qaScore": 0.462,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.salsa-verde-italian-02",
+        "question.salsa-verde-italian-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.401,
+      "qaScore": 0.456,
+      "decision": "differentiated",
+      "reason": "Persilja respektive vinäger i bagnèt verd."
+    },
+    {
+      "ids": [
+        "question.star-anise-02",
+        "question.star-anise-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.171,
+      "qaScore": 0.443,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.star-anise-02",
+        "question.star-anise-04"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.167,
+      "qaScore": 0.436,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.shallot-02",
+        "question.shallot-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.181,
+      "qaScore": 0.435,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.choux-05",
+        "question.gougeres-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.251,
+      "qaScore": 0.424,
+      "decision": "intentional-transfer",
+      "reason": "Olika produkter av samma branddeg, bevarad koppling mellan konditorikoncept."
+    },
+    {
+      "ids": [
+        "question.parsnip-01",
+        "question.parsnip-02"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.258,
+      "qaScore": 0.422,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.salsa-verde-italian-04",
+        "question.salsa-verde-italian-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.286,
+      "qaScore": 0.397,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.falafel-02",
+        "question.ful-medames-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.257,
+      "qaScore": 0.383,
+      "decision": "intentional-transfer",
+      "reason": "Två egyptiska rätter med samma råvara men olika teknik."
+    },
+    {
+      "ids": [
+        "question.pasta-alla-norma-01",
+        "question.baba-ganoush-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.189,
+      "qaScore": 0.381,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.celeriac-02",
+        "question.celeriac-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.155,
+      "qaScore": 0.37,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.choux-03",
+        "question.gougeres-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.169,
+      "qaScore": 0.364,
+      "decision": "differentiated",
+      "reason": "Avsvalning före ägg respektive deg i gougères."
+    },
+    {
+      "ids": [
+        "question.paysanne-02",
+        "question.paysanne-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.192,
+      "qaScore": 0.357,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.buckwheat-02",
+        "question.buckwheat-03"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.183,
+      "qaScore": 0.354,
+      "decision": "intentional-transfer",
+      "reason": "Två skilda matkulturer och rätter med bovete som råvara."
+    },
+    {
+      "ids": [
+        "question.caponata-01",
+        "question.pasta-alla-norma-01"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.174,
+      "qaScore": 0.347,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.turmeric-03",
+        "question.turmeric-05"
+      ],
+      "sameConcept": true,
+      "promptScore": 0.164,
+      "qaScore": 0.344,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.bechamel-02",
+        "question.sauce-supreme-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.234,
+      "qaScore": 0.306,
+      "decision": "distinct-focus",
+      "reason": "Granskad som separat begrepp, aspekt, ord eller sammanhang; den lexikala likheten räcker inte för att behandla paret som en dubblett."
+    },
+    {
+      "ids": [
+        "question.pochering-02",
+        "question.ugnsrostning-04"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.211,
+      "qaScore": 0.298,
+      "decision": "different-visual-context",
+      "reason": "Olika motiv eller text jämfört med bild. Bildstöd räknas inte i sig som oberoende kunskapsbevis."
+    },
+    {
+      "ids": [
+        "question.bechamel-02",
+        "question.sauce-mornay-05"
+      ],
+      "sameConcept": false,
+      "promptScore": 0.178,
+      "qaScore": 0.291,
+      "decision": "intentional-transfer",
+      "reason": "Béchamel i gratäng respektive klassisk dottersås, nyttig överföring; kan prioriteras för mer variation senare."
+    },
+    {
+      "ids": [
+        "question.emulsion-02",
+        "question.mayonnaise-03"
+      ],
+      "sameConcept": false,
+      "promptScore": null,
+      "qaScore": null,
+      "decision": "differentiated",
+      "reason": "Hastighet vid tillsats av olja respektive justera redan fungerande majonnäs."
+    },
+    {
+      "ids": [
+        "question.risotto-04",
+        "question.risotto-rice-05"
+      ],
+      "sameConcept": false,
+      "promptScore": null,
+      "qaScore": null,
+      "decision": "differentiated",
+      "reason": "Späda för tjock risotto respektive jämföra kornstorlek hos två sorter."
+    },
+    {
+      "ids": [
+        "question.paneer-01",
+        "question.acid-curd-03"
+      ],
+      "sameConcept": false,
+      "promptScore": null,
+      "qaScore": null,
+      "decision": "differentiated",
+      "reason": "Tillverkningsmetod för paneer respektive syrans effekt på kasein."
+    }
+  ],
+  "sourceUrlDecisions": [
+    {
+      "url": "https://opentextbc.ca/ingredients/chapter/types-of-thickening-agents",
+      "sourceIds": [
+        "source.starch",
+        "source.agar-thickening"
+      ],
+      "decision": "retain-stable-source-ids",
+      "reason": "Olika sakavsnitt om stärkelse respektive agar."
+    },
+    {
+      "url": "https://canadianfoodfocus.org/courses/learn-to-cook-with-lentils/lessons/lentils-in-the-grocery-store/topic/lentil-options",
+      "sourceIds": [
+        "source.lentils",
+        "source.green-lentils-food"
+      ],
+      "decision": "retain-stable-source-ids",
+      "reason": "Skalade/delade respektive hela gröna linser."
+    },
+    {
+      "url": "https://www.maff.go.jp/e/policies/market/japan-cuisine/japan/7/index.html",
+      "sourceIds": [
+        "source.nori-onigiri",
+        "source.onigiri-maff"
+      ],
+      "decision": "retain-stable-source-ids",
+      "reason": "Användning av nori respektive risrättens form och fyllning."
+    },
+    {
+      "url": "https://www.mccormick.com/blogs/chefs-recipes/baba-ganoush-roasted-eggplant-dip",
+      "sourceIds": [
+        "source.aubergine-dip",
+        "source.baba-mccormick"
+      ],
+      "decision": "retain-stable-source-ids",
+      "reason": "Samma recept, separata etablerade käll-ID med närliggande källavsnitt; bevaras för oförändrad proveniens."
+    }
+  ],
+  "thematicChecks": [
+    {
+      "area": "Stärkelse, redning och såsfamiljer",
+      "observation": "Roux, beurre manié, gelatinisering, béchamel, velouté, sauce suprême, Mornay, reduktion, napper, risotto, konditorikräm. Redning med stärkelse skiljs från koncentration via avdunstning; mjölk och ljus fond skiljs åt."
+    },
+    {
+      "area": "Emulsion och skum",
+      "observation": "Emulsion, majonnäs, hollandaise, beurre blanc, vinaigrette, toum, ganache, aquafaba, maräng, vispgrädde. Olja i vattenfas skiljs från vispad luft; ägg är inte nödvändigt i alla emulsioner. Majonnäs får praktiska reparationer."
+    },
+    {
+      "area": "Protein och mjölk/ägg",
+      "observation": "Proteinkoagulation, paneer, ricotta, acid-curd, crème anglaise, sabayon, crème pâtissière, brûlée, gelatin, proteaser. Skilj denaturering och koagulation, värme och syra, kasein och vassle, stärkelse och ägg."
+    },
+    {
+      "area": "Deg och bakning",
+      "observation": "Gluten, fönstertest, jäst, bakpulver, tangzhong, branddeg, laminering, pâte sablée/brisée, blindbakning. Gasbildning är inte samma sak som att degen håller kvar gas; ånga skiljs från jäsning."
+    },
+    {
+      "area": "Snitt, tillagning och värme",
+      "observation": "Julienne, bâtonnet, brunoise, paysanne, macédoine, sautering, blanchering, pochering, bräsering, ångkokning, fritering och confitering. Form, storlek, tillagning och motivets stadium skiljs åt utan universella millimetermått."
+    },
+    {
+      "area": "Maillard, karamellisering och färg",
+      "observation": "Maillardreaktion, karamellisering, enzymatisk brunfärgning, klorofyll, antocyaniner, brynt smör och klarat smör. Olika mekanismer kan ge liknande färg. Foto bevisar inte exakt mekanism."
+    },
+    {
+      "area": "Baljväxter och kulinariska sammanhang",
+      "observation": "Röda/gröna linser, kikärta, bondböna, mungböna, falafel, ful medames, dal, hummus och aquafaba. Skilj delat/hel, råvara/färdig rätt, språkliga namn och metod."
+    },
+    {
+      "area": "Besläktade rätter och råvaror",
+      "observation": "Gochujang/bibimbap, salsa verde/tomatillo/pesto, aubergine/baba ganoush/caponata/pasta alla Norma, bovete/quinoa, arepa/tamales/nixtamalisering. Gemensam råvara är inte identisk rätt eller teknik. Förkunskap skiljs från jämförelse."
+    }
+  ]
+}

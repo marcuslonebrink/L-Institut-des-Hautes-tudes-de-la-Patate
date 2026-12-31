@@ -14,7 +14,7 @@ Utgångspunkt: 0.9.0, 1 022 frågor, 220 kunskapskoncept. Målet är en stringen
 | 5K.6 | Smak och matkultur del 1 (t.o.m. concept.caponata) | 121 | Lokalt verifierad kandidat 0.9.6 |
 | 5K.7 | Smak och matkultur del 2 (fr.o.m. concept.panzanella) | 124 | Lokalt verifierad kandidat 0.9.7 |
 | 5K.8 | Bageri och konditori | 110 | Lokalt verifierad kandidat 0.9.8 |
-| 5K.9 | Tvärgående slutkontroll, överlapp, käll- och bildgrind, revisionssammanställning inför 5L | Alla 1 022 | Nästa |
+| 5K.9 | Tvärgående slutkontroll, överlapp, käll- och bildgrind, revisionssammanställning inför 5L | Alla 1 022 | Lokalt verifierad kandidat 0.9.9 |
 
 Inga artificiella mål för antal omskrivningar. Behåll fungerande frågor. För varje fråga: läs prompt, samtliga alternativ, facit, förklaring, källkoppling och eventuellt foto. Bedöm språket som en kunnig svensk matlagningslärare. Säkra att facit inte kräver gissning och att återkopplingen faktiskt lär ut kunskapsmålet. Översätt originalord där de testas; nytt faktapåstående, osäker term eller säkerhetskritisk detalj kräver riktad källkontroll. Ändringar i fråge- eller konceptrevisioner får inte användas som automatiskt tillstånd att migrera gammal evidens.
 
@@ -33,6 +33,8 @@ Efter 5K.6: 788 unika individuellt granskade frågor (397 reviderade, 391 bevara
 Efter 5K.7: 912 unika individuellt granskade frågor (455 reviderade, 457 bevarade); 110 återstår. Hela smak- och matkulturområdets 245 frågor granskat. Ofullständigt facit avseende masarepa och masa harina förtydligat, elva ändrade varianttyper och nio nya CC-foton. Se [5K.7:s verifiering](VALIDATION-STAGE-5K7.md).
 
 Efter 5K.8: samtliga 1 022 unika individuellt granskade frågor (506 reviderade, 516 bevarade); inga återstående individuella granskningsbeslut. Hela bageri- och konditoriområdets 110 frågor granskade, tolv varianttyper ändrade och 14 nya CC-foton. Se [5K.8:s verifiering](VALIDATION-STAGE-5K8.md). Den tvärgående slutgrinden kvarstår: bland annat en längdsignal i sabayon 03, möjliga överlapp mellan områden och semantisk revisionssammanställning.
+
+Efter 5K.9: 186 par bedömda (19 med differentierade kunskapsmål), ytterligare 20 frågor reviderade; totalt 513 unika frågor ändrade i 5K, 509 bevarade. Elva koncept uppdaterade och fyra nya källposter; de tidigare bilderna bevarade. Ingen kvarvarande längdsignal enligt inventeringen. Samtliga 20 snapshots och 19 övergångar verifierade. [Verifiering](VALIDATION-STAGE-5K9.md), [revisionsrapport](REVISION-REPORT-5K9.json). 5L är nästa grind; den befintliga motorn behöver konservativ repetition av 329 av 330 gamla frågor om de har besvarats. Explicit semantisk bedömning och revisionsmedveten migrering måste föregå aktivering.
 
 ## Bildinventering
 
