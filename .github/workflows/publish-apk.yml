@@ -1,0 +1,63 @@
+name: Publish verified Android APK (one-time)
+on:
+  push:
+    branches:
+      - release-transfer/0.9.9-rc.1
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.event.deleted == false && github.event.head_commit.message == 'Publish verified Android 0.9.9 RC1 APK'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reassemble and verify the exact tested APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          mkdir -p "$RUNNER_TEMP/patate-release"
+          apk="$RUNNER_TEMP/patate-release/Institut-de-la-Patate-0.9.9-rc.1.apk"
+          parts=(release-transfer/parts/*.part)
+          [[ "${#parts[@]}" == 37 ]]
+          cat "${parts[@]}" > "$apk"
+          [[ "$(stat -c %s "$apk")" == 28453772 ]]
+          printf '%s  %s\n' aa912f024f1819bdc2e64344199b010c7c0e052203c29f3f49fb66aadeaaf576 "$apk" | sha256sum --check
+          unzip -tq "$apk"
+      - name: Upload to a draft prerelease and verify downloaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v0.9.9-rc.1
+          apk="$RUNNER_TEMP/patate-release/Institut-de-la-Patate-0.9.9-rc.1.apk"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create "$tag" "$apk" --draft --prerelease --target 90209d778373be8fc218911a0f18ab1dc2cdc470 --title 'Institut de la Patate 0.9.9 RC1' --notes-file release-transfer/release-notes.md
+          mkdir -p "$RUNNER_TEMP/patate-release/download"
+          gh release download "$tag" --pattern 'Institut-de-la-Patate-0.9.9-rc.1.apk' --dir "$RUNNER_TEMP/patate-release/download"
+          cmp "$apk" "$RUNNER_TEMP/patate-release/download/Institut-de-la-Patate-0.9.9-rc.1.apk"
+          gh release edit "$tag" --draft=false
+          gh release view "$tag" --json url,isDraft,isPrerelease,assets
+      - name: Remove only this disposable transfer branch after publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref="repos/$GITHUB_REPOSITORY/git/ref/heads/release-transfer/0.9.9-rc.1"
+          actual="$(gh api "$ref" --jq .object.sha)"
+          if [[ "$actual" == "$GITHUB_SHA" ]]; then
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/release-transfer/0.9.9-rc.1"
+          else
+            echo 'Transfer ref changed; leaving it untouched.'
+          fi
