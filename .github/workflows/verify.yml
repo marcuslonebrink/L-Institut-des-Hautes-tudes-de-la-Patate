@@ -59,6 +59,7 @@ jobs:
         run: |
           npm run build:revision
           node tests/revision-bundle-check.mjs
+          node tests/revision-bundle-migration-check.mjs
       - name: Standalone expansion preview (offline and visual assets)
         run: |
           node scripts/build-bank-preview.mjs "$RUNNER_TEMP/patate-expansion.html"

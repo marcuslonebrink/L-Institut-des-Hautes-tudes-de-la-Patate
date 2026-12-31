@@ -88,3 +88,13 @@ Samma privata certifikat, paket-ID och pilot, versionCode 7 (0.2.0-alpha.1). Of�
 ## 5D
 
 Android 0.3.0-alpha.2, versionCode 9, paket-ID och privata certifikatet oförändrade. 76 koncept, 330 frågor och lokala bilder; migreringsgrind mot båda tidigare scopes. Bygg och signera enligt samma låsta verktygskedja; `tests/verify-android-apk.py` verifierar 32 WebP och två PNG. CI bygger båda pinnade föregångarna och testar fräsch installation, direkt och sekventiell uppgradering, Androidomstart och non-debug release. Se [5D-verifiering](VALIDATION-STAGE-5D.md) för verifieringsstatus.
+
+## 5L.3 – Privat revisionskandidat 0.9.9-rc.1
+
+```bash
+npm run android:sync:revision
+(cd android && ./gradlew --no-daemon -PpatateRevisionCandidate :app:assembleRelease)
+bash scripts/sign-private-test-apk.sh --revision --check-only
+```
+
+Bygg med exakt verifierade källor, granska först den aktuella CI-körningen. När både web/core och Android är gröna får samma etablerade privata nyckel användas genom `scripts/sign-private-test-apk.sh --revision KEYSTORE PASSWORD_FILE OUTPUT_APK`. Kontroll av profil, innehåll, version, zipalign och certifikatpin är obligatorisk. Filen levereras privat. [5L.3:s valideringsprotokoll](VALIDATION-STAGE-5L3.md) beskriver grinden och fysisk acceptans.

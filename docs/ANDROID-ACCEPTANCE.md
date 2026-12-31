@@ -23,3 +23,7 @@ Första privata alfa och uppdaterad 4A-version rapporterades fungera bra på en 
 En debug-APK är inte en release. Första testdistributionen ska använda ett medvetet valt uppdaterings-/signeringsförfarande. Ingen automatisk nollställning vid förlust eller inkompatibilitet.
 
 4C-kandidaten utökar Androidprovet med systemtillbaka från läsvyer och aktivt pass, riktig textskala 2.0, smalare visningsyta, rotation samt kontrollerad avslutsdialog och exakt bevarad ledger. [Android CI godkänd](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52478369673): 6 → 7 med exakt 72 bevarade events, riktig systemtext 200 %, liten emulerad telefon, landskap, native systemtillbaka och dialog, 11/11 native, 74 svar efter non-debug release och force-stop. Fysisk 4C/TalkBack-acceptans återstår. Se [4C-checklista](VALIDATION-STAGE-4C.md).
+
+## 5L.3 – Revisionskandidat
+
+[Automatisk CI godkänd (16/16 native)](https://github.com/marcuslonebrink/L-Institut-des-Hautes-tudes-de-la-Patate/actions/runs/52878058756): verklig sekventiell uppgradering 7→8→9→10 med exakt bevarade 75 historiska eventrader, svar 76 i 0.9.9 och svar 77 i icke-debuggbar release efter byte och omstart offline. Privat 0.9.9-rc.1 levererad, fysisk acceptans kvar enligt [5L.3:s kontrollista](VALIDATION-STAGE-5L3.md).
